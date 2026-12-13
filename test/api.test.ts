@@ -271,3 +271,22 @@ test("event descriptions and pagination survive a round trip", async () => {
   );
   assert.equal((await get("events/search?page=2&limit=1")).body.length, 0);
 });
+test("three requests for the last seat and ten duplicate cancels conserve inventory",async()=>{
+ await book(4).expect(201)
+ const race=await Promise.all([book(1),book(1),book(1)])
+ assert.deepEqual(race.map(r=>r.status).sort(),[201,409,409])
+ const winner=race.find(r=>r.status===201)!
+ const cancellations=await Promise.all(Array.from({length:10},()=>cancel(winner.body.id)))
+ assert.equal(cancellations.filter(r=>r.status===200).length,1)
+ assert.equal(await seats(),1)
+})
+test("admin inventory changes cannot alter existing reservations",async()=>{
+ const {body:b}=await book(2).expect(201)
+ await update(id,{price:83}).expect(200)
+ await post("events/"+id+"/add-seats",{seats:50}).expect(200)
+ const stored=await db.booking.findUniqueOrThrow({where:{id:b.id}})
+ assert.equal(stored.unit,1001)
+ assert.equal(stored.total,2002n)
+ await cancel(b.id).expect(200)
+ assert.equal(await seats(),55)
+})
