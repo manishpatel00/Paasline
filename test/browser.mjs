@@ -40,6 +40,23 @@ try {
     name: "Delightful events start here",
   });
   await collage.waitFor();
+  assert.equal(await collage.locator(".wordmark,.explore").count(), 0);
+  await page.getByRole("img", { name: "Bengaluru code PL-BLR" }).waitFor();
+  for (const width of [390, 792, 1440]) {
+    await page.setViewportSize({ width, height: 744 });
+    assert(
+      await collage.evaluate((section) => {
+        const card = section.querySelector(".tile1").getBoundingClientRect();
+        const area = section.getBoundingClientRect();
+        return (
+          card.top >= area.top &&
+          card.bottom < section.querySelector("h2").getBoundingClientRect().top
+        );
+      }),
+      "BBQ must fit above the headline at " + width,
+    );
+  }
+  await page.setViewportSize({ width: 1440, height: 815 });
   assert(
     await page.evaluate(() => {
       const bill = document.querySelector(".bill").getBoundingClientRect();
@@ -84,7 +101,7 @@ try {
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot("landing-mobile");
-  await collage.getByRole("button", { name: "Discover Events" }).click();
+  await click("Discover Events");
   await page.getByRole("navigation").waitFor();
   await page.getByText("Indie Nights").first().waitFor();
   await page.setViewportSize({ width: 1440, height: 1040 });
@@ -127,6 +144,7 @@ try {
   await click("Hide password");
   await click("Create account");
   await page.waitForURL("**/#/register");
+  await page.locator(".welcome-pass").waitFor({ state: "attached" });
   await shot("register");
   await click("Sign up");
   await page.getByText("Enter your full name").waitFor();
