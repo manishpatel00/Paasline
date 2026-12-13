@@ -9,22 +9,38 @@ const lineup = [
   ["Live & Unplugged", "Phoenix Marketcity", "Music", 14, 999, 15, "19:30"],
   ["Summit Trail", "Nandi Hills", "Outdoors", 10, 899, 18, "07:00"],
 ] as const;
-export async function seed(db:import('@prisma/client').PrismaClient){
- if(await db.event.count())return
- const descriptions=[
- "Catch independent Bengaluru bands on an intimate stage. Doors open thirty minutes before the first set.",
- "Join engineers and founders for live product demos and technical talks across three tracks.",
- "A night of stand-up with rotating local comics and a surprise closing act.",
- "Run a 10 km loop with city runners. Meet near the park entrance for a group warm-up.",
- "A family secret comes to light on the last evening of a theatre troupe’s tour.",
- "Catch sunset DJ sets and live electronic acts across two open-air stages at Palace Grounds.",
- "An independent film screening followed by a conversation with the filmmakers.",
- "An acoustic evening of original songs and stories behind the music.",
- "Join a guided morning hike through the hills. Bring water and walking shoes."
- ]
- await db.event.createMany({data:lineup.map(([name,venue,category,image,price,days,time],i)=>{
- const day=new Date(Date.now()+days*86400000).toISOString().slice(0,10)
- const seats=image===5?0:120
- return {name,description:descriptions[i],venue:venue+', Bengaluru',category,image,cents:price*100,date:new Date(day+'T'+time+':00+05:30'),code:'BLR-'+image,seats,capacity:seats}
- }),skipDuplicates:true})
+export async function seed(db: import("@prisma/client").PrismaClient) {
+  if (await db.event.count()) return;
+  const descriptions = [
+    "Catch independent Bengaluru bands on an intimate stage. Doors open thirty minutes before the first set.",
+    "Join engineers and founders for live product demos and technical talks across three tracks.",
+    "A night of stand-up with rotating local comics and a surprise closing act.",
+    "Run a 10 km loop with city runners. Meet near the park entrance for a group warm-up.",
+    "A family secret comes to light on the last evening of a theatre troupe’s tour.",
+    "Catch sunset DJ sets and live electronic acts across two open-air stages at Palace Grounds.",
+    "An independent film screening followed by a conversation with the filmmakers.",
+    "An acoustic evening of original songs and stories behind the music.",
+    "Join a guided morning hike through the hills. Bring water and walking shoes.",
+  ];
+  await db.event.createMany({
+    data: lineup.map(([name, venue, category, image, price, days, time], i) => {
+      const day = new Date(Date.now() + days * 86400000)
+        .toISOString()
+        .slice(0, 10);
+      const seats = image === 5 ? 0 : 120;
+      return {
+        name,
+        description: descriptions[i],
+        venue: venue + ", Bengaluru",
+        category,
+        image,
+        cents: price * 100,
+        date: new Date(day + "T" + time + ":00+05:30"),
+        code: "BLR-" + image,
+        seats,
+        capacity: seats,
+      };
+    }),
+    skipDuplicates: true,
+  });
 }

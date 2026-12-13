@@ -1,10 +1,10 @@
-import {seed} from './seed.ts'
+import { seed } from "./seed.ts";
 import express from "express";
 import { createApp } from "./app.ts";
 const { app, db, createUser } = createApp();
 if (
   process.env.ADMIN_PASSWORD &&
-  !(await db.user.findFirst({where:{role:"ADMIN"}}))
+  !(await db.user.findFirst({ where: { role: "ADMIN" } }))
 ) {
   await createUser(
     {
@@ -15,7 +15,7 @@ if (
     "admin",
   );
 }
-if(process.env.SEED!=='0')await seed(db)
+if (process.env.SEED !== "0") await seed(db);
 app.use(express.static("dist"));
 const server = app.listen(Number(process.env.PORT || 3000), "0.0.0.0", () =>
   console.log(
