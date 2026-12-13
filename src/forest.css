@@ -16,32 +16,12 @@ header {
 .landing {
   background: linear-gradient(160deg, #06170e, #03120b);
 }
-.topline {
-  top: 18px;
-  left: 3%;
-  right: 3%;
-  font-size: 19px;
-  font-weight: 720;
-  letter-spacing: -0.04em;
-  color: white;
-}
-.topline > div,
 .pages,
 .inventory td div {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.topline button {
-  background: #133524;
-  color: #effff4;
-  font-size: 14px;
-}
-.topline button:first-child {
-  background: transparent;
-}
-.topline button:last-child,
-.create,
 .primary,
 .chips button[aria-pressed="true"],
 .heroBook,
@@ -52,28 +32,15 @@ header {
 }
 .primary:hover,
 .flow button.primary:hover,
-.create:hover,
 .heroBook:hover,
 .chips button[aria-pressed="true"]:hover {
   background: #78ffa5;
   color: #02190a;
 }
-.sunset {
-  background-image: linear-gradient(110deg, #6fead6, #1beb78 52%, #caef4c);
-}
-.wordmark,
-.pitch p,
-.explore,
 nav,
 .directory small,
 .right span {
   color: var(--muted);
-}
-.pitch p button {
-  text-decoration-color: #305b40;
-}
-.invite {
-  background: linear-gradient(#35513d, #102419);
 }
 .directory button,
 .outlineBtn,
@@ -447,25 +414,6 @@ dialog .danger {
   }
 }
 @media (max-width: 700px) {
-  .topline {
-    font-size: 16px;
-    top: 10px;
-  }
-  .topline > div {
-    gap: 4px;
-  }
-  .topline button {
-    font-size: 12px;
-    padding: 0.52em 0.75em;
-  }
-  .tile1 {
-    bottom: 80%;
-    --w: 23%;
-  }
-  .tile2,
-  .tile0 {
-    top: 9%;
-  }
   .hero:after {
     background:
       linear-gradient(90deg, #012813ef, #08462166),

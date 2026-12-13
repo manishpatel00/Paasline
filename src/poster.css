@@ -1,0 +1,481 @@
+.landing {
+  --accent: #55edb1;
+  --purple: var(--accent);
+  --mint: var(--accent);
+  --paper: #101110;
+  --hair: #393b39;
+  --muted: #afbab4;
+  font:
+    400 16px/1.5 "Geist Variable",
+    sans-serif;
+  background: var(--paper);
+  color: #f4f5f1;
+}
+.bill,
+.landing .wrap,
+.landing .directory,
+.supply {
+  width: min(91%, 1440px);
+  margin-inline: auto;
+}
+.bill {
+  container-type: inline-size;
+}
+.billbar,
+.billbar > *,
+.display,
+.sheet,
+.billactions,
+.ticks,
+.serial,
+.serial span,
+.supply {
+  display: flex;
+  align-items: center;
+}
+.billbar,
+.display,
+.ticks,
+.serial,
+.supply {
+  justify-content: space-between;
+}
+.billbar {
+  height: 76px;
+  border-bottom: 1px solid var(--hair);
+}
+.billbar strong {
+  font-size: 25px;
+  letter-spacing: -0.058em;
+  gap: 9px;
+  font-weight: 630;
+}
+.billbar strong svg {
+  width: 31px;
+  height: 31px;
+  transform: rotate(-30deg);
+  color: var(--accent);
+  stroke-width: 2.2;
+}
+.billbar button {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-weight: 470;
+  min-height: 42px;
+}
+.billbar .links {
+  gap: 32px;
+  color: #d5d7d5;
+}
+.billbar .links svg {
+  width: 15px;
+  margin-left: -5px;
+}
+.access {
+  gap: 22px;
+}
+.billbar .join {
+  border: 1px solid #585b58;
+  background: #222422;
+  padding: 0 21px;
+  border-radius: 8px;
+}
+.display {
+  padding: 2.2cqw 0 1.65cqw;
+}
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1.35cqw;
+  font-size: 21.5cqw;
+  line-height: 0.78;
+  letter-spacing: -0.065em;
+  font-weight: 430;
+  margin-left: -1.55cqw;
+}
+.masthead span {
+  transform: translateY(-0.003em);
+}
+.masthead svg {
+  width: 34.4cqw;
+  color: var(--accent);
+}
+.masthead sup {
+  font: 400 4.2cqw/1 "Geist Variable";
+  letter-spacing: normal;
+  top: 0;
+  align-self: flex-start;
+  margin-left: -0.6cqw;
+}
+.orbit {
+  width: 13cqw;
+  color: var(--accent);
+  transition: transform 0.38s ease-out;
+}
+.orbit:hover {
+  transform: rotate(18deg);
+}
+.ticks {
+  font: 300 19px/1 "Geist Mono Variable";
+  color: #a1a6a2;
+  margin-inline: -5px;
+  position: relative;
+}
+.ticks:before {
+  content: "";
+  position: absolute;
+  inset: 50% 5px auto;
+  background: var(--hair);
+  height: 1px;
+}
+.ticks span {
+  position: relative;
+  background: var(--paper);
+}
+.sheet {
+  align-items: stretch;
+  gap: 4cqw;
+  padding: 1cqw 0;
+}
+.waves {
+  width: 48%;
+  position: relative;
+  padding: 5px;
+  border: 1px solid #737874;
+}
+.waves canvas {
+  width: 100%;
+  border: 1px solid #686e69;
+}
+.waves button {
+  position: absolute;
+  bottom: 17px;
+  left: 17px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #101211e8;
+  color: white;
+}
+.waves button:hover {
+  background: #323834;
+}
+.waves button svg {
+  width: 15px;
+  fill: currentColor;
+}
+.billcopy {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  padding: 1cqw 0 0.4cqw;
+}
+.billcopy p {
+  color: #e8ebe8;
+  font-size: clamp(24px, 2.93cqw, 44px);
+  font-weight: 410;
+  line-height: 1.1;
+  letter-spacing: -0.049em;
+  text-wrap: balance;
+}
+.billactions {
+  gap: 12px;
+  margin: 2.1cqw 0;
+}
+.billactions button,
+.supply button,
+.parade button {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  border-radius: 8px;
+  border: 1px solid #494b49;
+  height: 52px;
+  padding: 0 21px;
+  background: #1b1d1b;
+}
+.billactions button:first-child {
+  background: var(--accent);
+  color: #0e1b16;
+  border-color: transparent;
+}
+.billactions button:hover,
+.billbar .join:hover,
+.supply button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.billactions button:first-child:hover {
+  background: #8af7cb;
+}
+.serial {
+  margin-top: auto;
+  color: #c0c4c1;
+  text-transform: uppercase;
+  font: 400 13px "Geist Mono Variable";
+  letter-spacing: 0.05em;
+}
+.serial span {
+  gap: 7px;
+}
+.serial svg {
+  width: 17px;
+  color: var(--accent);
+}
+.serial i {
+  width: 126px;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    #bdc1bd 0 1px,
+    transparent 1px 3px,
+    #bdc1bd 3px 6px,
+    transparent 6px 8px,
+    #bdc1bd 8px 10px,
+    transparent 10px 14px,
+    #bdc1bd 14px 15px,
+    transparent 15px 16px,
+    #bdc1bd 16px 20px,
+    transparent 20px 22px
+  );
+}
+.landing .wrap,
+.landing .directory {
+  margin-top: 66px;
+}
+.landing .directory button,
+.landing .search,
+.landing article,
+.landing .chips button:not([aria-pressed="true"]) {
+  background: #191b19;
+  border-color: var(--hair);
+}
+.landing .directory button:hover,
+.landing article:hover {
+  border-color: var(--accent);
+}
+.landing .directory h2,
+.supply h2 {
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.045em;
+  font-weight: 520;
+}
+.supply {
+  border-top: 1px solid var(--hair);
+  margin-top: 70px;
+  padding-block: 54px;
+}
+.supply p {
+  color: #aab0ad;
+  margin: 8px 0 24px;
+}
+.matrix {
+  width: 50%;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.matrix:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#24372f 35%, transparent 45%) 0 0/12px 12px;
+  mask-image: radial-gradient(ellipse, black, transparent 73%);
+}
+.matrix svg {
+  width: 65%;
+  height: 40%;
+  position: relative;
+}
+.parade {
+  text-align: center;
+  border-top: 7px solid #ff986e;
+  color: #232420;
+  background: #f7f3ea;
+  padding-top: 56px;
+}
+.parade h2 {
+  font:
+    490 clamp(32px, 3.2vw, 56px)/1.12 "Fraunces Variable",
+    serif;
+  letter-spacing: -0.04em;
+}
+.parade button {
+  background: #ff986e;
+  border: 1px solid #222;
+  box-shadow: 3px 3px #222;
+  margin: 26px auto 14px;
+}
+.parade button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px #222;
+  color: black;
+}
+.parade img {
+  width: 100%;
+}
+@media (max-width: 920px) {
+  .billbar .links {
+    display: none;
+  }
+  .billactions button {
+    font-size: 14px;
+    padding: 0 11px;
+    height: 44px;
+  }
+  .billactions {
+    gap: 7px;
+  }
+  .billcopy p {
+    font-size: 2.95cqw;
+  }
+  .waves canvas {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@media (max-width: 740px) {
+  .billbar {
+    height: 68px;
+  }
+  .billbar strong {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .billbar strong svg {
+    width: 26px;
+  }
+  .billbar button {
+    font-size: 14px;
+  }
+  .billbar .join {
+    padding: 0 13px;
+    min-height: 38px;
+  }
+  .access {
+    gap: 14px;
+  }
+  .display {
+    padding: 6cqw 0 4cqw;
+  }
+  .sheet,
+  .supply {
+    flex-direction: column;
+    padding-block: 15px;
+    gap: 23px;
+  }
+  .waves,
+  .billcopy,
+  .matrix {
+    width: 100%;
+  }
+  .waves canvas {
+    height: auto;
+  }
+  .billcopy p {
+    color: #e8ebe8;
+    font-size: clamp(24px, 7cqw, 35px);
+  }
+  .billactions {
+    margin: 21px 0 28px;
+    gap: 10px;
+  }
+  .billactions button {
+    height: 48px;
+    flex: 1;
+    padding: 0 5px;
+    gap: 5px;
+  }
+  .serial {
+    font-size: 11px;
+  }
+  .serial i {
+    height: 23px;
+    width: 90px;
+  }
+  .landing .wrap,
+  .landing .directory {
+    margin-top: 36px;
+  }
+  .matrix {
+    height: 150px;
+  }
+  .supply {
+    align-items: flex-start;
+    padding-top: 32px;
+  }
+  .parade img {
+    width: 180%;
+    max-width: none;
+    margin-left: -40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .landing button:hover,
+  .orbit:hover {
+    transform: none;
+  }
+}
+.pass.confirmed-pass {
+  font-family: "Geist Variable", sans-serif;
+  background: #4bebad;
+  border: 1px solid #6ff9c9;
+  color: #071e18;
+}
+.confirmed-pass .summary {
+  background: transparent;
+  position: relative;
+}
+.confirmed-pass .summary:after {
+  content: "✦";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font: 36px/1 "Geist Variable";
+  width: 48px;
+  height: 48px;
+  background: #ffad56;
+  border-radius: 50%;
+  box-shadow: 1px 3px #14231b;
+  border: 3px solid white;
+}
+.confirmed-pass .summary p,
+.confirmed-pass .summary svg,
+.confirmed-pass .pairline,
+.confirmed-pass .pairline b,
+.confirmed-pass .stub {
+  color: #092e23;
+}
+.confirmed-pass .stub {
+  border-color: #126744;
+  background: radial-gradient(#17674633 0.85px, transparent 1px) 0 0/6px 6px;
+  font-family: "Geist Mono Variable", monospace;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .billactions svg,
+  .billbar svg {
+    transition: transform 0.18s ease-out;
+  }
+  .billactions button:first-child:hover svg,
+  .links button:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .billactions button:nth-child(2):hover svg {
+    transform: rotate(90deg);
+  }
+  .confirmed-pass {
+    animation: issued 0.32s ease-out;
+  }
+  @keyframes issued {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}

@@ -1,4 +1,9 @@
+import { Globe as Orbit, Masthead, Waves, SeatDisplay } from "./poster";
 import {
+  ArrowUpRight,
+  Plus,
+  MapPin,
+  Ticket,
   ArrowRight,
   Music2,
   MicVocal,
@@ -92,22 +97,6 @@ type LandingProps = {
   book: (item: EventItem) => void;
   install: () => void;
 };
-function Invitations() {
-  return (
-    <div aria-hidden="true" className="invites">
-      {Array.from({ length: 11 }, (_, i) => (
-        <div key={i} className={"invite tile" + i}>
-          <div
-            style={{
-              backgroundPosition:
-                ((i % 4) * 100) / 3 + "% " + Math.floor(i / 4) * 50 + "%",
-            }}
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
 export function Landing({
   children,
   register,
@@ -124,37 +113,73 @@ export function Landing({
   ].slice(0, 12);
   return (
     <main className="landing">
-      <section className="opening">
-        <div className="topline">
-          <span>✦ Passline</span>
-          <div>
-            <button onClick={() => discover()}>Explore</button>
+      <section className="bill">
+        <div className="billbar">
+          <strong>
+            <Ticket />
+            Passline
+          </strong>
+          <div className="links">
+            <button onClick={() => discover()}>Explore events</button>
+            <button
+              onClick={() =>
+                document.getElementById("categories")?.scrollIntoView()
+              }
+            >
+              Categories
+            </button>
+            <button onClick={create}>
+              Create event <ArrowUpRight />
+            </button>
+          </div>
+          <div className="access">
             <button onClick={account}>{name || "Sign In"}</button>
-            {!name && <button onClick={register}>Sign up</button>}
+            {!name && (
+              <button className="join" onClick={register}>
+                Sign up
+              </button>
+            )}
           </div>
         </div>
-        <Invitations />
-        <div className="pitch">
-          <div className="wordmark">
-            Passline<sup>✦</sup>
+        <div className="display">
+          <Masthead />
+          <Orbit />
+        </div>
+        <div className="ticks" aria-hidden>
+          {"+"
+            .repeat(7)
+            .split("")
+            .map((_, i) => (
+              <span key={i}>+</span>
+            ))}
+        </div>
+        <div className="sheet">
+          <Waves />
+          <div className="billcopy">
+            <p>
+              Discover live music, comedy, sports and more in Bengaluru. Book
+              your next experience in seconds.
+            </p>
+            <div className="billactions">
+              <button onClick={() => discover()}>
+                Discover Events <ArrowUpRight />
+              </button>
+              <button onClick={create} aria-label="Create Your First Event">
+                <Plus /> Create Event
+              </button>
+            </div>
+            <div className="serial">
+              <span>
+                <MapPin /> Bengaluru, IN
+              </span>
+              <i aria-hidden />
+            </div>
           </div>
-          <h1>
-            Delightful
-            <br /> events
-            <br /> <span className="sunset">start here</span>
-          </h1>
-          <p>
-            From <button onClick={() => discover("Sports")}>run clubs</button>{" "}
-            to <button onClick={() => discover("Tech")}>launch parties</button>{" "}
-            and <button onClick={() => discover("Music")}>live shows,</button>{" "}
-            Passline makes every event feel effortless.
-          </p>
-          <button className="create" onClick={create}>
-            Create Your First Event
-          </button>
-          <button className="explore" onClick={() => discover()}>
-            Discover Events <ArrowRight />
-          </button>
+        </div>
+        <div className="ticks" aria-hidden>
+          {Array.from({ length: 7 }, (_, i) => (
+            <span key={i}>+</span>
+          ))}
         </div>
       </section>
       <div className="wrap">{children}</div>
@@ -202,7 +227,7 @@ export function Landing({
           </div>
         </section>
         <section>
-          <h2>Browse by Category</h2>
+          <h2 id="categories">Browse by Category</h2>
           <div className="directory-grid">
             {categories.map((category, i) => {
               const Icon = icons[category] ?? CalendarDays;
@@ -220,15 +245,28 @@ export function Landing({
           </div>
         </section>
       </div>
-      <section className="farewell">
-        <h2 className="sunset">
-          Your next unforgettable
-          <br /> memory awaits.
+      {events.length > 0 && (
+        <section className="supply">
+          <div>
+            <h2>Tickets available now</h2>
+            <p>Across {events.length} upcoming events in Bengaluru.</p>
+            <button onClick={() => discover()}>
+              Explore events <ArrowRight />
+            </button>
+          </div>
+          <SeatDisplay count={events.reduce((sum, e) => sum + e.seats, 0)} />
+        </section>
+      )}
+      <section className="parade">
+        <h2>
+          Good times are better
+          <br />
+          together.
         </h2>
-        <div>
-          <button onClick={() => discover()}>Discover Events</button>
-          <button onClick={install}>Get the App</button>
-        </div>
+        <button onClick={install}>
+          Get the App <ArrowRight />
+        </button>
+        <img src="/parade.svg" alt="" />
       </section>
     </main>
   );

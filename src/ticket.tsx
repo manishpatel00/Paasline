@@ -291,7 +291,7 @@ export function Pass({ b, history }: { b: Booking; history: () => void }) {
   const valid = b.status === "confirmed" && !started(b.date);
   return (
     <div className="flow">
-      <div className="pass">
+      <div className={valid ? "pass confirmed-pass" : "pass"}>
         <EventSummary item={b} />
         <div className="pairline">
           <span>{fullDate(b.date)}</span>

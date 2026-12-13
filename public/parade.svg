@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 430" stroke="#2d2e29" fill="#f7f3ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <g id="steps">
+  <path d="M-46 41 Q-24 97-59 151 Q-24 148 26 154 Q24 123 -18 127 Q4 92 5 57M14 65 Q61 85 84 133 L140 72 Q118 56 87 92 Q73 58 57 56"/>
+ </g>
+ <g id="stride">
+  <path d="M-45 52 Q-21 104-57 128 L8 163 Q16 143-22 128 Q22 104 9 72 M27 68 L90 140 L130 68 Q103 61 87 96 L60 44"/>
+ </g>
+ <g id="wave">
+  <path d="M-75 4 Q-127 -22-114 -85 Q-143 -135-131 -135 Q-125 -134-115 -120 Q-134 -160-118 -155 L-105 -129 Q-109 -165-98 -157 Q-93 -152-94 -130 Q-84 -162-77 -151 Q-74 -141-86 -116 Q-65 -136-60 -124 Q-61 -117-88 -96 Q-98 -62-66 -44"/>
+ </g>
+ <g id="fruit">
+  <path d="M-85 18 C-101 -62-49 -118 8 -102 C108 -103 114 75 31 96 Q-66 116-85 18Z"/>
+ </g>
+ <g id="leaf">
+  <path d="M-6 -99 Q-6 -133-18 -137 Q-5 -146 10 -139 L4 -104 Q42 -157 100 -121 Q58 -71 4 -104 Q-38 -142-93 -113 Q-50 -84 -5 -100 M6 -104 Q42 -114 72 -118 M-7 -100 L-58 -111"/>
+ </g>
+ <g id="eyes" fill="#2d2e29" stroke="none">
+  <ellipse cx="12" cy="-34" rx="4" ry="18"/><ellipse cx="39" cy="-35" rx="4" ry="18"/>
+ </g>
+ <g id="smile"><use href="#eyes"/><path d="M-3 -4 Q24 13 55 -4 Q37 51-3 -4Z"/></g>
+ <g id="hand">
+  <path d="M18 39 Q66 61 113 15 Q120 -13 127 -7 Q133 -4 127 11 Q162 -13 162 -3 L143 13 Q176 -2 171 11 L149 22 Q171 16 168 28 L129 40 Q79 96 22 73"/>
+ </g>
+ <g id="a"><use href="#steps"/><use href="#wave"/><use href="#fruit"/><use href="#leaf"/><use href="#smile" transform="rotate(-12)"/></g>
+ <g id="b"><use href="#stride"/><use href="#fruit"/><use href="#leaf" transform="rotate(-16 0 -102)"/><use href="#eyes"/><path d="M0 4Q-10 -10 8 -3Q24 7 47 4C77 4 33 50 0 4Z"/></g>
+ <g id="c"><use href="#steps"/><use href="#fruit"/><path d="M-11 -90Q-18 -129 -62 -139 Q-18 -157 -2 -108Q27 -161 81 -145 Q63 -102-11 -90 M-9 -91L45 -134"/><path d="M-4 -37Q8 -5 13 -37M29 -37Q39 -9 45 -39 M9 5Q25 25 46 1"/></g>
+</defs>
+<g transform="translate(36 223)">
+<use href="#c"/><use href="#b" transform="translate(203 7) rotate(-14)"/><use href="#a" transform="translate(406 2) rotate(9)"/><use href="#c" transform="translate(592 3) rotate(-5)"/>
+<use href="#b" transform="translate(780 0) scale(-1 1) rotate(12)"/><use href="#a" transform="translate(984 4) rotate(9)"/><use href="#a" transform="translate(1170 -8) scale(-1 1) rotate(10)"/><use href="#b" transform="translate(1368 8)"/>
+<use href="#hand" transform="translate(201 1) rotate(-17)"/><use href="#hand" transform="translate(587 8) rotate(-10)"/><use href="#hand" transform="translate(975 0) rotate(-7)"/>
+</g></svg>

@@ -45,6 +45,10 @@ import {
 } from "./ticket";
 import { Dashboard, Attendees } from "./dashboard";
 import "./forest.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/fraunces";
+import "./poster.css";
 const client = new QueryClient();
 const titles = {
   organizer: "Create an event",
