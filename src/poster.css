@@ -1,10 +1,10 @@
 .landing {
-  --accent: #55edb1;
+  --accent: var(--pass-green);
   --purple: var(--accent);
   --mint: var(--accent);
-  --paper: #101110;
-  --hair: #393b39;
-  --muted: #afbab4;
+  --paper: var(--forest);
+  --hair: #22452f;
+  --muted: #a5bcae;
   font:
     400 16px/1.5 "Geist Variable",
     sans-serif;
@@ -75,8 +75,8 @@
   gap: 22px;
 }
 .billbar .join {
-  border: 1px solid #585b58;
-  background: #222422;
+  border: 1px solid #31543e;
+  background: #103522;
   padding: 0 21px;
   border-radius: 8px;
 }
@@ -154,7 +154,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #101211e8;
+  background: #06170ee8;
   color: white;
 }
 .waves button:hover {
@@ -188,10 +188,10 @@
   font-size: 16px;
   letter-spacing: -0.02em;
   border-radius: 8px;
-  border: 1px solid #494b49;
+  border: 1px solid #31543e;
   height: 52px;
   padding: 0 21px;
-  background: #1b1d1b;
+  background: #0e281b;
 }
 .billactions button:first-child {
   background: var(--accent);
@@ -205,7 +205,7 @@
   border-color: var(--accent);
 }
 .billactions button:first-child:hover {
-  background: #8af7cb;
+  background: #78ffa5;
 }
 .serial {
   margin-top: auto;
@@ -246,7 +246,7 @@
 .landing .search,
 .landing article,
 .landing .chips button:not([aria-pressed="true"]) {
-  background: #191b19;
+  background: #0b2116;
   border-color: var(--hair);
 }
 .landing .directory button:hover,

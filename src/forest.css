@@ -1,9 +1,11 @@
 :root {
+  --forest: #06170e;
+  --pass-green: #33ea78;
   --purple: #52ec91;
   --line: #22452f;
   --muted: #a5bcae;
-  --mint: #33ea78;
-  background: #04120b;
+  --mint: var(--pass-green);
+  background: var(--forest);
   color: #f5fff8;
 }
 body {

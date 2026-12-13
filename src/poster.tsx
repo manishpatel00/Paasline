@@ -43,9 +43,9 @@ export function Globe() {
 }
 
 function paint(ctx: CanvasRenderingContext2D, t: number) {
-  ctx.fillStyle = "#101211";
+  ctx.fillStyle = "#06170e";
   ctx.fillRect(0, 0, 600, 360);
-  ctx.fillStyle = "#54edb1";
+  ctx.fillStyle = "#33ea78";
   for (let i = 0; i < 47; i++) {
     const x = (i * 197) % 597,
       y = (i * i * 13) % 160;
@@ -55,7 +55,7 @@ function paint(ctx: CanvasRenderingContext2D, t: number) {
       ctx.fillRect(x, y - 4, 1.5, 10);
     }
   }
-  ctx.strokeStyle = "#0c1711";
+  ctx.strokeStyle = "#022614";
   ctx.lineWidth = 1.6;
   for (let j = 0; j < 17; j++) {
     const r = 35 + j * 0.68;

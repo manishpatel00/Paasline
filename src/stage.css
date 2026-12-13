@@ -1,20 +1,20 @@
 body:has(.stage),
 body:has(.auth-page) {
-  background: #101110;
+  background: var(--forest);
 }
 .stage-header,
 .stage,
 .auth-page {
-  --mint: #55edb1;
+  --mint: var(--pass-green);
   --purple: var(--mint);
-  --muted: #a7afa9;
-  --line: #333834;
+  --muted: #a5bcae;
+  --line: #22452f;
   font-family: "Geist Variable", sans-serif;
   color: #fafbf9;
 }
 .stage-header {
-  background: #101110;
-  border-color: #303330;
+  background: var(--forest);
+  border-color: #22452f;
 }
 .stage-header .brand,
 .auth-brand {
@@ -23,7 +23,7 @@ body:has(.auth-page) {
 }
 .stage-header .brand svg,
 .auth-brand svg {
-  color: #55edb1;
+  color: var(--pass-green);
   width: 31px;
   height: 31px;
   stroke-width: 2.2;
@@ -51,8 +51,8 @@ body:has(.auth-page) {
 }
 .stage .hero:after {
   background:
-    linear-gradient(90deg, #0c0a16ee 0%, #110d1bb8 32%, #170f2611 75%),
-    linear-gradient(0deg, #0a0714ab, transparent 49%);
+    linear-gradient(90deg, #021509ee 0%, #022410b8 32%, #170f2611 75%),
+    linear-gradient(0deg, #03170aab, transparent 49%);
 }
 .stage .hero h1 {
   font-size: clamp(48px, 5.3vw, 80px);
@@ -161,8 +161,8 @@ body:has(.auth-page) {
 .stage .outlineBtn,
 .stage .chips button:not([aria-pressed="true"]),
 .stage .pages button {
-  background: #191b1a;
-  border-color: #333734;
+  background: #0b2116;
+  border-color: #254533;
 }
 .stage .chips button,
 .stage .outlineBtn {
@@ -179,7 +179,7 @@ body:has(.auth-page) {
 }
 .stage .tag {
   background: transparent;
-  color: #73ecc0;
+  color: #79f59f;
   padding: 0;
   font:
     500 12px "Geist Mono Variable",
@@ -207,7 +207,7 @@ body:has(.auth-page) {
   border-color: var(--line);
 }
 .auth-page {
-  background: #101110;
+  background: var(--forest);
 }
 .auth-page .auth-art {
   margin: 22px;
@@ -228,7 +228,7 @@ body:has(.auth-page) {
     #00101a96,
     transparent 35%,
     #030c1666 60%,
-    #050f16ed
+    #03180aed
   );
 }
 .auth-caption .pass-label:before {
@@ -237,7 +237,7 @@ body:has(.auth-page) {
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 12px #55edb1;
+  box-shadow: 0 0 12px var(--pass-green);
 }
 .auth-caption h2 {
   font-size: clamp(42px, 4.4vw, 76px);
@@ -275,8 +275,8 @@ body:has(.auth-page) {
   font-size: 15px;
 }
 .auth-field > div {
-  background: #1c1e1d;
-  border-color: #373b38;
+  background: #10251b;
+  border-color: #294736;
   border-radius: 10px;
   color: #abb3ad;
   transition: border-color 0.18s;
@@ -306,7 +306,7 @@ body:has(.auth-page) {
     height: clamp(144px, 24svh, 230px);
   }
   .auth-art:before {
-    background: linear-gradient(#07141b85, transparent 35%, #101110);
+    background: linear-gradient(#07141b85, transparent 35%, #06170e);
   }
   .auth-panel fieldset {
     margin: 24px 0;
@@ -317,7 +317,7 @@ body:has(.auth-page) {
     align-items: end;
   }
   .stage .hero:after {
-    background: linear-gradient(0deg, #0b0918 0%, #100b21a8 56%, #0d0a1921);
+    background: linear-gradient(0deg, #031409 0%, #032213a8 56%, #0d0a1921);
   }
   .stage .hero h1 {
     font-size: clamp(36px, 10vw, 50px);
