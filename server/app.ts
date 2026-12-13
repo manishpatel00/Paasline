@@ -38,8 +38,14 @@ export function createApp(file:string,clock=Date.now){
  const {id,name,role}=row
  res.json(session({id,name,email,role}))
  })
+ const guestToken=random()
+ app.post('/api/auth/guest',(_,res)=>{res.json({token:guestToken})})
  app.use('/api',(req,res,next)=>{
  const token=digest(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1]??'')
+ if(token===digest(guestToken)){
+ if(req.method!=="GET"||!["/events","/events/search"].includes(req.path))throw new Problem(403,"Sign in to continue")
+ next();return
+ }
  const user=db.prepare('SELECT id,name,email,role FROM sessions JOIN users ON users.id=userId WHERE token=? AND expires>?').get(token,clock())
  if(!user)throw new Problem(401,'Please sign in again')
  res.locals.user=user
