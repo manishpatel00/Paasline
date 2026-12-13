@@ -34,8 +34,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { AuthPage } from "./auth";
 import {
   Reservation,
   Confirmation,
@@ -47,16 +46,10 @@ import {
 import { Dashboard, Attendees } from "./dashboard";
 import "./forest.css";
 const client = new QueryClient();
-const credentials = z.object({
-  email: z.email(),
-  password: z.string().min(8),
-  name: z.string().trim().min(1).optional(),
-});
 const titles = {
   organizer: "Create an event",
   install: "Get Passline",
-  login: "Sign in",
-  register: "Create account",
+
   book: "Event details",
   review: "Review booking",
   checkout: "Checkout",
@@ -87,7 +80,7 @@ function App() {
     ) ?? "Home";
   const initialCategory = location.state?.group ?? "All events";
   const [key, checkoutKey] = useState("");
-  const { register, reset } = useForm<z.infer<typeof credentials>>();
+
   const [mode, modal] = useState<Mode | null>(null);
   const [selected, select] = useState<EventItem>(),
     [booking, setBooking] = useState<Booking>();
@@ -127,8 +120,20 @@ function App() {
     const timer = setInterval(() => refresh((v) => v + 1), 30000);
     return () => clearInterval(timer);
   }, []);
-  function open(m: Mode | null, e?: EventItem) {
-    reset();
+  function open(m: Mode | "login" | "register" | null, e?: EventItem) {
+    if (m === "login" || m === "register") {
+      modal(null);
+      navigate("/" + m, {
+        state: {
+          from: page,
+          group: initialCategory,
+          eventId: e?.id,
+          quantity: qty,
+        },
+      });
+      return;
+    }
+
     select(e);
     quantity(1);
     fail("");
@@ -164,21 +169,6 @@ function App() {
     const path = "events/" + e?.id;
     try {
       switch (mode) {
-        case "login":
-        case "register": {
-          const parsed = credentials.safeParse(data);
-          if (!parsed.success) throw Error(parsed.error.issues[0].message);
-          const result = await api("auth/" + mode, parsed.data);
-          localStorage.session = JSON.stringify(result);
-          auth(result);
-          if (e) {
-            modal("book");
-            return;
-          }
-          if (page === "Home")
-            go(result.user.role === "admin" ? "Manage" : "Discover");
-          break;
-        }
         case "account":
           await api("auth/logout", {});
           localStorage.removeItem("session");
@@ -252,6 +242,51 @@ function App() {
     } finally {
       working(false);
     }
+  }
+  const accountPage = pathName === "login" || pathName === "register";
+  useEffect(() => {
+    if (accountPage && session) navigate("/Discover", { replace: true });
+  }, [accountPage, session, navigate]);
+  if (accountPage) {
+    const {
+      eventId,
+      quantity: requested = 1,
+      from = "Discover",
+    } = location.state ?? {};
+    const pending = events.find((item) => item.id === eventId);
+    function leave(result?: Session) {
+      if (result) auth(result);
+      const dest =
+        from === "Home" && result && !eventId
+          ? result.user.role === "admin"
+            ? "Manage"
+            : "Discover"
+          : from;
+      navigate(dest === "Home" ? "/" : "/" + encodeURIComponent(dest), {
+        replace: true,
+        state: { group: initialCategory },
+      });
+      if (pending) {
+        open("book", pending);
+        quantity(Math.max(1, Math.min(requested, pending.seats)));
+      }
+    }
+    return (
+      <AuthPage
+        key={pathName}
+        signup={pathName === "register"}
+        feature={pending ?? events.find((e) => e.image === 14) ?? events[0]}
+        returning={!!pending}
+        finish={leave}
+        back={() => leave()}
+        switchMode={() =>
+          navigate(pathName === "register" ? "/login" : "/register", {
+            replace: true,
+            state: location.state,
+          })
+        }
+      />
+    );
   }
   const catalogue = (
     <Discover
@@ -477,53 +512,6 @@ function App() {
                   menu and choose Add to Home screen.
                 </p>
               )}
-              {(mode === "login" || mode === "register") && (
-                <>
-                  {mode === "register" && (
-                    <label>
-                      Full name
-                      <input
-                        {...register("name")}
-                        autoComplete="name"
-                        required
-                      />
-                    </label>
-                  )}
-                  <label>
-                    Email
-                    <input
-                      {...register("email")}
-                      type="email"
-                      required
-                      autoComplete="email"
-                    />
-                  </label>
-                  <label>
-                    Password
-                    <input
-                      {...register("password")}
-                      type="password"
-                      required
-                      minLength={8}
-                      placeholder="At least 8 characters"
-                      autoComplete={
-                        mode === "login" ? "current-password" : "new-password"
-                      }
-                    />
-                  </label>
-                  <button className="primary">
-                    {mode === "login" ? "Sign in" : "Sign up"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      modal(mode === "login" ? "register" : "login")
-                    }
-                  >
-                    {mode === "login" ? "Create account" : "Back to sign in"}
-                  </button>
-                </>
-              )}
               {mode === "account" && (
                 <>
                   <p>{session?.user.email}</p>
@@ -547,7 +535,7 @@ function App() {
                   stage={mode}
                   e={mode === "book" ? e : selected!}
                   signedIn={!!session}
-                  login={() => modal("login")}
+                  login={() => open("login", e)}
                   qty={qty}
                   set={quantity}
                   back={() => {
