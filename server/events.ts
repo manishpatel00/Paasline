@@ -115,7 +115,9 @@ export function catalogue(
 ) {
   const now = () => new Date(clock());
   app.get(["/api/events", "/api/events/search"], async (req, res) => {
-    const f = filters.parse(req.query);
+    // Vercel includes its rewrite capture in the original query.
+    const { path: routeCapture, ...query } = req.query;
+    const f = filters.parse(query);
     if (
       (f.from && f.to && f.from > f.to) ||
       (f.minPrice ?? 0) > (f.maxPrice ?? Infinity)
@@ -160,15 +162,13 @@ export function catalogue(
   });
   app.post("/api/events", admin, async (req, res) => {
     const { price, ...e } = create.parse(req.body);
-    res
-      .status(201)
-      .json(
-        show(
-          await db.event.create({
-            data: { ...e, cents: Math.round(price * 100), capacity: e.seats },
-          }),
-        ),
-      );
+    res.status(201).json(
+      show(
+        await db.event.create({
+          data: { ...e, cents: Math.round(price * 100), capacity: e.seats },
+        }),
+      ),
+    );
   });
   app.put("/api/events/:id", admin, async (req, res) => {
     const { price, ...patch } = details.partial().parse(req.body);
