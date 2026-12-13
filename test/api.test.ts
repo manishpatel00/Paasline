@@ -292,3 +292,10 @@ test("admin inventory changes cannot alter existing reservations", async () => {
   await cancel(b.id).expect(200);
   assert.equal(await seats(), 55);
 });
+test("Vercel rewrite metadata does not break strict search validation",async()=>{
+ const list=await get("events?path=events").expect(200)
+ assert.equal(list.body.length,1)
+ const result=await get("events/search?path=events%2Fsearch&venue=missing").expect(200)
+ assert.deepEqual(result.body,[])
+ await get("events/search?unknown=field").expect(400)
+})
