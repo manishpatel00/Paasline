@@ -74,13 +74,24 @@ try {
   await click("All events");
   await click("Book tickets");
   await shot("details");
+  await click("Add ticket")
   await click("Sign in to book");
+  await page.waitForURL("**/#/login")
+  await page.getByRole("heading",{name:"Welcome back"}).waitFor()
+  await shot("login-mobile")
+  await click("Show password")
+  assert.equal(await page.getByLabel("Password",{exact:true}).getAttribute("type"),"text")
+  await click("Hide password")
   await click("Create account");
+  await page.waitForURL("**/#/register")
+  await shot("register")
+  await click("Sign up")
+  await page.getByText("Enter your full name").waitFor()
   await fill("Full name", "Sam Lee");
   await fill("Email", "sam" + Date.now() + "@example.net");
   await fill("Password", "booking-test");
   await click("Sign up");
-  await click("Add ticket");
+  await page.locator("dialog .counter").filter({hasText:"2"}).waitFor();
   await click("Book tickets");
   await shot("review");
   await click("Continue to checkout");
@@ -151,9 +162,14 @@ try {
   await page.getByText("No matching events").waitFor();
   await click("Clear filters");
   await click("Sign in");
+  await page.waitForURL("**/#/login")
+  await shot("login")
   await fill("Email", "admin@passline.local");
+  await fill("Password","bad-test-value")
+  await click("Sign in")
+  await page.getByText("Incorrect email or password").waitFor()
   await fill("Password", process.env.ADMIN_PASSWORD);
-  await page.locator("dialog button.primary").click();
+  await click("Sign in");
   await click("Manage");
   await page.getByText("Total bookings").waitFor();
   await page
