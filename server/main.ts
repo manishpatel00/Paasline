@@ -1,3 +1,4 @@
+import { docs } from "./openapi.ts";
 import { seed } from "./seed.ts";
 import express from "express";
 import { createApp } from "./app.ts";
@@ -16,6 +17,7 @@ if (
   );
 }
 if (process.env.SEED !== "0") await seed(db);
+docs(app);
 app.use(express.static("dist"));
 const server = app.listen(Number(process.env.PORT || 3000), "0.0.0.0", () =>
   console.log(

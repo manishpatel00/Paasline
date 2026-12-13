@@ -1,0 +1,9 @@
+.git
+.env*
+node_modules
+*.db*
+coverage
+dist
+prompts
+screenshots
+docs

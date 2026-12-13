@@ -5,6 +5,16 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: local_ci
+          POSTGRES_DB: passline
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:local_ci@localhost:5432/passline
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -12,7 +22,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run coverage
       - run: npm run build
+      - run: npm run coverage
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - run: docker compose config --quiet
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: docker build -t passline:${{ github.sha }} . && docker save passline:${{ github.sha }} | gzip > /tmp/passline.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        with:
+          name: passline-image
+          path: /tmp/passline.tar.gz
+          retention-days: 3

@@ -15,7 +15,11 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(process.env.BASE_URL || "http://localhost:3001");
   const click = (name) =>
-    page.locator("dialog[open],body:not(:has(dialog[open]))").getByRole("button", { name, exact: true }).first().click();
+    page
+      .locator("dialog[open],body:not(:has(dialog[open]))")
+      .getByRole("button", { name, exact: true })
+      .first()
+      .click();
   const fill = (name, value) =>
     page.getByLabel(name, { exact: true }).fill(value);
   await page
@@ -72,7 +76,7 @@ try {
   await page.getByText("Booking confirmed", { exact: true }).waitFor();
   await shot("confirmation");
   await click("See your ticket");
-  await page.getByText("Your ticket",{exact:true}).waitFor()
+  await page.getByText("Your ticket", { exact: true }).waitFor();
   const qr = page.getByAltText("Booking QR code");
   await qr.waitFor();
   const { data, width, height } = PNG.sync.read(await qr.screenshot());
@@ -101,7 +105,7 @@ try {
   await verify.reload();
   await verify.getByText("Ticket cancelled", { exact: true }).waitFor();
   await verify.close();
-  console.log("PASS checkout and booking history")
+  console.log("PASS checkout and booking history");
   console.log("PASS scanned QR, downloaded PDF and verified revocation");
   console.log("PASS mobile discovery, registration, booking, cancellation");
   await click("Sam");
@@ -158,7 +162,8 @@ try {
   await page
     .getByText("Revised", { exact: true })
     .waitFor({ state: "detached" });
-  await page.getByText("Total bookings").waitFor(); assert.equal(await page.getByText("Revised",{exact:true}).count(),0)
+  await page.getByText("Total bookings").waitFor();
+  assert.equal(await page.getByText("Revised", { exact: true }).count(), 0);
   assert.deepEqual(errors, []);
   console.log(
     "PASS desktop search, saved list, filters, login, create, edit, seats, delete",

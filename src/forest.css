@@ -516,11 +516,21 @@ dialog .danger {
     color: #022614;
   }
 }
-@media(min-width:701px){
- .tile2{top:9%;right:15%}
- .topline{top:13px}
- .tile5{top:32%}
+@media (min-width: 701px) {
+  .tile2 {
+    top: 9%;
+    right: 15%;
+  }
+  .topline {
+    top: 13px;
+  }
+  .tile5 {
+    top: 32%;
+  }
 }
-@media(min-width:701px) and (max-width:1100px){
- .tile2{top:11%;right:16%}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .tile2 {
+    top: 11%;
+    right: 16%;
+  }
 }
