@@ -1,1 +1,14 @@
-{"compilerOptions":{"strict":true,"module":"ESNext","target":"ES2023","moduleResolution":"bundler","jsx":"react-jsx","skipLibCheck":true,"noEmit":true,"allowImportingTsExtensions":true,"types":["node","vite/client"]},"include":["server","src","test","vite.config.ts"]}
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "ESNext",
+    "target": "ES2023",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["server", "src", "test", "vite.config.ts"]
+}
