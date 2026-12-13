@@ -1,16 +1,11 @@
-import { test, before, after, beforeEach } from "node:test";
+import { test, beforeAll as before, afterAll as after, beforeEach } from "vitest";
 import assert from "node:assert/strict";
 import request from "supertest";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { createApp } from "../server/app.ts";
-const dir = mkdtempSync(tmpdir() + "/pass-");
-let now = Date.now();
-const { app, db, createUser } = createApp(dir + "/test.db", () => now);
-after(() => {
-  db.close();
-  rmSync(dir, { recursive: true });
-});
+if(!new URL(process.env.DATABASE_URL!).searchParams.get("schema")?.startsWith("suite_"))throw Error("Run via npm test in an isolated schema")
+let now=Date.now()
+const {app,db,createUser}=createApp(()=>now)
+after(async()=>{await db.$disconnect()})
 const api = request(app),
   password = "a good password";
 const person = { name: "Jane", email: "Jane@example.org", password };
@@ -39,7 +34,7 @@ test("register normalizes email and never accepts an elevated role", async () =>
     .post("/api/auth/register")
     .send({ ...person, role: "admin" })
     .expect(201);
-  assert.equal(body.user.role, "user");
+  assert.equal(body.user.role, "customer"); assert.equal(body.token.split(".").length,3); assert.equal(body.user.passwordHash,undefined);
   assert.equal(body.user.email, "jane@example.org");
 
   await api
@@ -99,7 +94,7 @@ let id: number;
 const start = now;
 beforeEach(async () => {
   now = start;
-  db.exec("DELETE FROM bookings; DELETE FROM events");
+  await db.booking.deleteMany(); await db.event.deleteMany();
   id = (await post("events", { ...event, seats: 5 }).expect(201)).body.id;
 });
 test("create and edit reject duplicate codes even with different case", async () => {
@@ -210,17 +205,47 @@ test("session survives reopening the database and logout revokes it", async () =
     "Bearer " +
     (await post("auth/login", { email: "customer@example.org", password })).body
       .token;
-  const second = createApp(dir + "/test.db", () => now);
+  const second = createApp(() => now);
   try {
     await request(second.app)
       .get("/api/events")
       .set("Authorization", token)
       .expect(200);
   } finally {
-    second.db.close();
+    await second.db.$disconnect();
   }
   await post("auth/logout", {}, token).expect(204);
   await get("events", token).expect(401);
   now += 7 * 86400000;
   await get().expect(401);
 });
+test('checkout retries return one booking and preserve the original price',async()=>{
+ const reserve=(tickets=2)=>post('events/'+id+'/book',{tickets},user).set('Idempotency-Key','order-1234')
+ const [a,b]=await Promise.all([reserve(),reserve()])
+ assert.deepEqual([a.status,b.status].sort(),[200,201])
+ assert.equal(a.body.reference,b.body.reference)
+ assert.equal(a.body.unitPrice,10.01)
+ assert.equal(await seats(),3)
+ await reserve(1).expect(409)
+ assert.equal((await get('bookings/me')).body.length,1)
+})
+test('only organizers can see attendees and a saved QR becomes invalid after cancellation',async()=>{
+ const {body:b}=await book(2).expect(201)
+ assert.match(b.reference,/^[a-f0-9-]{36}$/)
+ const path='events/'+id+'/bookings'
+ await get(path).expect(403)
+ await get('admin/overview').expect(403)
+ assert.equal((await get(path,admin)).body[0].reference,b.reference)
+ assert.equal((await get('admin/overview',admin)).body.available,3)
+ const check=()=>api.get('/api/tickets/'+b.reference)
+ assert.equal((await check()).body.valid,true)
+ const results=await Promise.all([cancel(b.id),cancel(b.id)])
+ assert.deepEqual(results.map(r=>r.status).sort(),[200,409])
+ assert.equal(await seats(),5)
+ assert.equal((await check()).body.valid,false)
+})
+test('event descriptions and pagination survive a round trip',async()=>{
+ await update(id,{description:"Live in the park"}).expect(200)
+ assert.equal((await get('events/'+id)).body.description,'Live in the park')
+ assert.equal((await get('events/search?page=2&limit=1')).body.length,0)
+})
