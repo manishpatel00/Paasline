@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build && if [ \"$VERCEL_ENV\" = production ]; then DATABASE_URL=\"${DIRECT_URL:-$DATABASE_URL}\" npm run migrate && npm run provision; fi",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.ts": { "includeFiles": "node_modules/.prisma/client/**" }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/openapi.json", "destination": "/api" },
+    { "source": "/docs/:path*", "destination": "/api" }
+  ]
+}

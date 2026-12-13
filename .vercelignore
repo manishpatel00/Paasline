@@ -1,0 +1,9 @@
+.env*
+*.db*
+prompts
+screenshots
+docs
+test
+coverage
+.git
+.github
