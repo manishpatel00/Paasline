@@ -1,3 +1,4 @@
+import { CityBarcode } from "./poster";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -129,36 +130,72 @@ export function AuthPage({
   }
   return (
     <main className="auth-page">
-      <section className="auth-art">
-        <img
-          className="venue-photo"
-          src={
-            returning && feature ? "/" + feature.image + ".jpg" : "/crowd.webp"
-          }
-          alt=""
-          fetchPriority="high"
-        />
-        <div className="auth-brand">
-          <Ticket />
-          Passline
-        </div>
-        {feature && (
-          <div className="auth-caption">
-            <span className="pass-label">
-              {returning ? "Your selection" : "Featured event"}
-            </span>
-            <h2>{feature.name}</h2>
-            <p>
-              <CalendarDays />
-              {day(feature.date)} · {time(feature.date)}
-            </p>
-            <p>
-              <MapPin />
-              {feature.venue}
-            </p>
+      {signup ? (
+        <section className="welcome-art">
+          <div className="auth-brand">
+            <Ticket />
+            Passline
           </div>
-        )}
-      </section>
+          <div className="welcome-pass">
+            <div className="pass-head">
+              <Ticket /> Passline <span>✦</span>
+            </div>
+            <img alt="" src={"/" + (feature?.image ?? 1) + ".jpg"} />
+            <div className="pass-event">
+              <small>{returning ? "Your selection" : "Featured event"}</small>
+              <h2>{feature?.name ?? "Live music"}</h2>
+              {feature && (
+                <p>
+                  {day(feature.date)} · {time(feature.date)}
+                  <br />
+                  {feature.venue}
+                </p>
+              )}
+            </div>
+            <div className="tear">
+              <span>
+                BENGALURU
+                <br />
+                IN
+              </span>
+              <CityBarcode />
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="auth-art">
+          <img
+            className="venue-photo"
+            src={
+              returning && feature
+                ? "/" + feature.image + ".jpg"
+                : "/crowd.webp"
+            }
+            alt=""
+            fetchPriority="high"
+          />
+          <div className="auth-brand">
+            <Ticket />
+            Passline
+          </div>
+          {feature && (
+            <div className="auth-caption">
+              <span className="pass-label">
+                {returning ? "Your selection" : "Featured event"}
+              </span>
+              <h2>{feature.name}</h2>
+              <p>
+                <CalendarDays />
+                {day(feature.date)} · {time(feature.date)}
+              </p>
+              <p>
+                <MapPin />
+                {feature.venue}
+              </p>
+            </div>
+          )}
+        </section>
+      )}
       <section className="auth-panel">
         <button
           className="auth-back"

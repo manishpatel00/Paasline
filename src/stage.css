@@ -377,3 +377,156 @@ body:has(.auth-page) {
     }
   }
 }
+.welcome-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin: 22px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 70% 60%, #117a45, transparent 64%), #0b3622;
+}
+.welcome-art:before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  transform: rotate(-30deg);
+  background: repeating-radial-gradient(
+    ellipse at 105% 55%,
+    transparent 0 16px,
+    #78ffa532 17px 18px
+  );
+}
+.welcome-art .auth-brand {
+  position: absolute;
+  top: 34px;
+  left: 8%;
+}
+.welcome-pass {
+  position: relative;
+  transform: rotate(-8deg);
+  margin: 110px 0 58px;
+  width: min(72%, 360px);
+  padding: 20px;
+  border-radius: 20px;
+  color: #06170e;
+  background: linear-gradient(145deg, #aaffb7, #45f797 72%, #4adf99);
+  box-shadow: 0 28px 55px #001d10a8;
+  mask:
+    radial-gradient(circle 11px at 0 calc(100% - 78px), transparent 98%, black)
+      left/51% 100% no-repeat,
+    radial-gradient(
+        circle 11px at 100% calc(100% - 78px),
+        transparent 98%,
+        black
+      )
+      right/51% 100% no-repeat;
+}
+.pass-head,
+.tear {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pass-head {
+  font-weight: 690;
+  font-size: 22px;
+  letter-spacing: -0.05em;
+  margin-bottom: 16px;
+}
+.pass-head svg {
+  transform: rotate(-25deg);
+}
+.pass-head span {
+  margin-left: auto;
+}
+.welcome-pass img {
+  width: 100%;
+  height: clamp(115px, 21vh, 196px);
+  object-fit: cover;
+  border-radius: 10px;
+}
+.pass-event {
+  padding: 18px 0;
+}
+.pass-event small,
+.tear span {
+  font:
+    500 11px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.pass-event h2 {
+  font-size: clamp(24px, 2.45vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 7px 0 12px;
+  font-weight: 610;
+}
+.pass-event p {
+  color: #0c462b;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tear {
+  border-top: 2px dashed #0d663989;
+  padding-top: 16px;
+  justify-content: space-between;
+  height: 58px;
+}
+.tear svg {
+  width: 58%;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 780px) {
+  .welcome-art {
+    margin: 0;
+    height: clamp(135px, 22svh, 190px);
+    border-radius: 0;
+    place-items: initial;
+    mask-image: linear-gradient(black 73%, transparent);
+  }
+  .welcome-art .auth-brand {
+    left: 6%;
+    top: 30px;
+  }
+  .welcome-pass {
+    width: 43%;
+    max-width: 205px;
+    position: absolute;
+    right: 5%;
+    top: 24px;
+    margin: 0;
+    padding: 11px;
+    border-radius: 12px;
+    transform: rotate(10deg);
+  }
+  .welcome-pass img {
+    height: 100px;
+  }
+  .pass-head {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .pass-head svg {
+    width: 17px;
+  }
+}
+@media (min-width: 781px) and (max-height: 820px) {
+  .welcome-art + .auth-panel {
+    padding-block: 74px 32px;
+  }
+  .welcome-art + .auth-panel .auth-back {
+    top: 24px;
+  }
+  .welcome-art + .auth-panel fieldset {
+    gap: 18px;
+    margin-block: 24px;
+  }
+}
