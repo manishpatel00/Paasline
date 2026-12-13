@@ -112,6 +112,7 @@ export function EventFields({ event: e }: { event?: EventItem }) {
           <input name="category" required defaultValue={e?.category} />
         </label>
       </div>
+      <label>Description<textarea name="description" maxLength={1500} defaultValue={e?.description}/></label>
       <label>
         Venue and city
         <input name="venue" required defaultValue={e?.venue} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import {
   Sparkles,
   CalendarDays,
@@ -124,6 +124,8 @@ export function Discover({
 }: Props) {
   const [q, query] = useState(""),
     [category, choose] = useState(initialCategory);
+  const [index,turn]=useState(0)
+  useEffect(()=>turn(0),[q,category,f])
   const filtered = events.filter((e) => {
     const date = local(e.date).slice(0, 10);
     return (
@@ -142,6 +144,8 @@ export function Discover({
   });
   if (f.sort)
     filtered.sort((a, b) => (a.price - b.price) * (f.sort === "asc" ? 1 : -1));
+  const pages=Math.ceil(filtered.length/6)
+  const current=Math.max(0,Math.min(index,pages-1))
   const count = Object.values(f).filter(Boolean).length;
   const extra = [
     ...new Set([initialCategory, ...events.map((e) => e.category)]),
@@ -196,7 +200,7 @@ export function Discover({
           ))}
         </div>
         <div className="cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((e) => {
+          {filtered.slice(current*6,current*6+6).map((e) => {
             const liked = saved.includes(e.id);
             return (
               <article key={e.id}>
@@ -217,7 +221,7 @@ export function Discover({
                 </div>
                 <div className="info">
                   <div className="tag">{e.category}</div>
-                  <h3>{e.name}</h3>
+                  <h3><button className="event-link" onClick={()=>book(e)}>{e.name}</button></h3>
                   <p>
                     <CalendarDays />
                     {day(e.date)} · {time(e.date)}
@@ -245,6 +249,7 @@ export function Discover({
             );
           })}
         </div>
+        {pages>1&&<div className="pages"><button disabled={!current} onClick={()=>turn(current-1)}>Previous page</button>{current+1} / {pages}<button disabled={current+1===pages} onClick={()=>turn(current+1)}>Next page</button></div>}
         {!filtered.length && (
           <div className="empty">
             {onlySaved && !saved.length ? (
