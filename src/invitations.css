@@ -6,35 +6,11 @@
   place-items: center;
   overflow: hidden;
 }
-.topline {
-  position: absolute;
-  top: 2.5%;
-  left: 1.35%;
-  right: 1.2%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #979797;
-  font-size: clamp(23px, 2vw, 38px);
-  z-index: 2;
-}
-.topline button {
-  border-radius: 50px;
-  background: #282828;
-  color: #b3b3b3;
-  padding: 0.42em 0.85em;
-  font-size: clamp(14px, 1.08vw, 22px);
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-.topline button:hover {
-  background: #383838;
-  color: #fff;
-}
+
 .invites {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   mask-image: linear-gradient(black 73%, transparent 100%);
   pointer-events: none;
 }
@@ -49,14 +25,6 @@
     inset 0 -1px 2px #ffffff38,
     0 1.6vw 2vw #0004;
   filter: saturate(0.84);
-}
-.invite > div {
-  position: absolute;
-  inset: 5.7%;
-  background: url(/invitations.png) no-repeat;
-  background-size: 400% 300%;
-  border-radius: 6%;
-  overflow: hidden;
 }
 .tile0 {
   --w: 11%;
@@ -114,6 +82,7 @@
   right: 27%;
 }
 .pitch {
+  position: relative;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -240,11 +209,6 @@
   }
 }
 @media (max-width: 700px) {
-  .topline {
-    left: 5%;
-    right: 5%;
-    top: 14px;
-  }
   .opening {
     --unit: min(2.48vw, 1.35svh);
     height: max(700px, 100svh);
@@ -279,19 +243,19 @@
     --w: 22%;
   }
   .tile3 {
-    left: -15%;
+    left: -12%;
     top: 33%;
   }
   .tile5 {
-    right: -15%;
+    right: -12%;
     top: 30%;
   }
   .tile4 {
-    left: -16%;
+    left: -12%;
     top: 57%;
   }
   .tile6 {
-    right: -16%;
+    right: -12%;
     top: 60%;
   }
   .tile8,
@@ -318,43 +282,25 @@
 }
 .opening {
   margin-top: clamp(36px, 5vw, 90px);
-  background: #06170e;
+  background: var(--forest);
   font-family: "Inter Variable", sans-serif;
   height: clamp(640px, 56.25vw, 1150px);
   --unit: min(1vw, 20px);
 }
-.topline {
-  top: 18px;
-  left: 2.5%;
-  right: 3%;
-  font-size: clamp(17px, 1.35vw, 26px);
-  font-weight: 730;
-  color: #fff;
-  letter-spacing: -0.04em;
-}
-.topline > div {
-  display: flex;
-  gap: 12px;
-}
-.topline button:first-child {
-  background: transparent;
-  color: white;
-}
-.topline button:last-child,
-.pitch .create {
-  background: #33ea78;
-  color: #022614;
-}
-.topline button:hover,
-.pitch .create:hover {
-  background: #78ffa5;
-  color: #02190a;
-}
+
 .invite {
   background: linear-gradient(#35513d, #102419);
 }
 .opening .sunset {
   background-image: linear-gradient(110deg, #6fead6, #1beb78 52%, #caef4c);
+}
+.pitch .create {
+  background: var(--mint);
+  color: #022614;
+}
+.pitch .create:hover {
+  background: #78ffa5;
+  color: #02190a;
 }
 .opening .wordmark,
 .opening .explore,
@@ -379,41 +325,17 @@
     --unit: min(2.4vw, 12px);
     height: clamp(720px, 180vw, 860px);
   }
-  .topline {
-    left: 5%;
-    right: 5%;
-    font-size: 16px;
-  }
-  .topline button:first-child {
-    display: none;
-  }
-  .topline > div {
-    gap: 3px;
-  }
-  .topline button {
-    font-size: 13px;
-  }
+
   .pitch p {
     max-width: min(76vw, 21em);
   }
 }
 
-.topline button:last-child {
-  display: block;
-  max-width: 24vw;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
 @media (min-width: 701px) and (max-width: 1030px) {
   .tile2 {
     right: 12%;
     top: 12%;
     width: 14%;
-  }
-}
-@media (min-width: 1031px) {
-  .topline button:last-child {
-    max-width: 8.5vw;
   }
 }
 @media (min-width: 1900px) {

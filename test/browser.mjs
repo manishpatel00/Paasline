@@ -57,9 +57,9 @@ try {
     await collage.screenshot({ path: "screenshots/invitations.png" });
   assert.equal(await collage.locator("button.invite").count(), 11);
   await click("Preview Poker Night");
-  await page.getByRole("dialog", {name:"Poker Night"}).waitFor();
+  await page.getByRole("dialog", { name: "Poker Night" }).waitFor();
   await click("Next invitation");
-  await page.getByRole("dialog", {name:"Run Club"}).waitFor();
+  await page.getByRole("dialog", { name: "Run Club" }).waitFor();
   await click("Create a similar event");
   await page.getByText(/Only Passline admins/).waitFor();
   await page.keyboard.press("Escape");
@@ -204,6 +204,9 @@ try {
   await click("Apply filters");
   await page.getByText("No matching events").waitFor();
   await click("Clear filters");
+  await click("Passline");
+  await click("Preview Poker Night");
+  await click("Create a similar event");
   await click("Sign in");
   await page.waitForURL("**/#/login");
   await shot("login");
@@ -213,6 +216,13 @@ try {
   await page.getByText("Incorrect email or password").waitFor();
   await fill("Password", process.env.ADMIN_PASSWORD);
   await click("Sign in");
+  await page.getByLabel("Event name").waitFor();
+  assert.equal(await page.getByLabel("Event name").inputValue(), "Poker Night");
+  assert.equal(
+    await page.getByLabel("Category", { exact: true }).inputValue(),
+    "Games",
+  );
+  await click("Close");
   await click("Manage");
   await page.getByText("Total bookings").waitFor();
   await page

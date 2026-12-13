@@ -1,3 +1,4 @@
+import type { Idea } from "./invites";
 import { useState, useEffect, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -86,6 +87,7 @@ function App() {
   const initialCategory = location.state?.group ?? "All events";
   const [key, checkoutKey] = useState("");
 
+  const [idea, setIdea] = useState<Idea>();
   const [mode, modal] = useState<Mode | null>(null);
   const [selected, select] = useState<EventItem>(),
     [booking, setBooking] = useState<Booking>();
@@ -126,11 +128,13 @@ function App() {
     return () => clearInterval(timer);
   }, []);
   function open(m: Mode | "login" | "register" | null, e?: EventItem) {
+    if (m === null || m === "account" || m === "add") setIdea(undefined);
     if (m === "login" || m === "register") {
       modal(null);
       navigate("/" + m, {
         state: {
           from: page,
+          preset: mode === "organizer" ? idea : undefined,
           group: initialCategory,
           eventId: e?.id,
           quantity: qty,
@@ -271,9 +275,14 @@ function App() {
         replace: true,
         state: { group: initialCategory },
       });
-      if (pending) {
+      if (location.state?.preset && result?.user.role === "admin") {
+        setIdea(location.state.preset);
+        modal("add");
+      } else if (pending) {
         open("book", pending);
         quantity(Math.max(1, Math.min(requested, pending.seats)));
+      } else {
+        setIdea(undefined);
       }
     }
     return (
@@ -321,7 +330,10 @@ function App() {
           events={events}
           name={session?.user.name}
           account={() => open(session ? "account" : "login")}
-          create={() => open(admin ? "add" : "organizer")}
+          create={(preset) => {
+            open(admin ? "add" : "organizer");
+            setIdea(preset);
+          }}
           discover={(group) => go("Discover", group)}
           book={(item) => open("book", item)}
           install={() => open("install")}
@@ -479,6 +491,12 @@ function App() {
               {mode === "organizer" && (
                 <>
                   <p>
+                    {idea && (
+                      <strong>
+                        {idea.name} · {idea.category}
+                        <br />
+                      </strong>
+                    )}
                     Only Passline admins can publish events.{" "}
                     {session
                       ? "Sign out and use an admin account to continue."
@@ -559,7 +577,9 @@ function App() {
                   </button>
                 </>
               )}
-              {(mode === "add" || mode === "edit") && <EventFields event={e} />}
+              {(mode === "add" || mode === "edit") && (
+                <EventFields event={e} idea={idea} />
+              )}
               {mode === "seats" && (
                 <>
                   <label>

@@ -1,3 +1,4 @@
+import type { Idea } from "./invites";
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { local, type Filters, type EventItem } from "./lib";
@@ -95,12 +96,18 @@ export function FilterFields({
     </>
   );
 }
-export function EventFields({ event: e }: { event?: EventItem }) {
+export function EventFields({
+  event: e,
+  idea,
+}: {
+  event?: EventItem;
+  idea?: Idea;
+}) {
   return (
     <>
       <label>
         Event name
-        <input required name="name" defaultValue={e?.name} />
+        <input required name="name" defaultValue={e?.name ?? idea?.name} />
       </label>
       <div className="pair">
         <label>
@@ -109,7 +116,11 @@ export function EventFields({ event: e }: { event?: EventItem }) {
         </label>
         <label>
           Category
-          <input name="category" required defaultValue={e?.category} />
+          <input
+            name="category"
+            required
+            defaultValue={e?.category ?? idea?.category}
+          />
         </label>
       </div>
       <label>
@@ -153,7 +164,7 @@ export function EventFields({ event: e }: { event?: EventItem }) {
         )}
         <label>
           Photo
-          <select name="image" defaultValue={e?.image}>
+          <select name="image" defaultValue={e?.image ?? idea?.image}>
             {[
               "Concert",
               "Crowd",
