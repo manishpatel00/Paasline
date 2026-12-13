@@ -1,5 +1,7 @@
 # Passline
 
+[Live demo](https://passline-tau.vercel.app) · [Sign in](https://passline-tau.vercel.app/#/login) · [Create an account](https://passline-tau.vercel.app/#/register)
+
 [![Check Passline](https://github.com/manishpatel00/Paasline/actions/workflows/check.yml/badge.svg)](https://github.com/manishpatel00/Paasline/actions/workflows/check.yml)
 
 Passline lets people find events, reserve general admission tickets, and cancel before the start time. Organizers can publish events, adjust inventory and review attendee lists. A downloaded PDF carries a QR code that checks the current booking status, including after cancellation.
@@ -7,6 +9,10 @@ Passline lets people find events, reserve general admission tickets, and cancel 
 ![Passline event catalogue](screenshots/discover.png)
 
 The Bengaluru lineup is fictional. Prices use INR and the interface displays IST. **Demo checkout makes a real database reservation without charging money.** The QR represents the entire group. It verifies a reservation until the event starts and does not track admission or prevent a second scan.
+
+## Deploy on Vercel
+
+Import the repository with the Vite preset and Node.js 24. Configure encrypted production variables for `DATABASE_URL` (pooled PostgreSQL), `DIRECT_URL` (direct migration connection), `JWT_SECRET` (at least 32 random characters), `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Set `SEED=0` for an empty catalogue. Production builds apply migrations and provision the first admin and sample events. Use a separate database and secrets for previews and migrate those separately. Never expose these variables with the VITE_ prefix.
 
 ## Quick start
 
@@ -67,7 +73,7 @@ The new database starts independently of the prototype's SQLite file. Earlier de
 | --- | --- | --- | --- |
 | ![Home](screenshots/landing-mobile.png) | ![Ticket](screenshots/ticket.png) | ![Bookings](screenshots/bookings.png) | ![Cancellation](screenshots/cancel.png) |
 
-[Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
+[Sign in](screenshots/login.png) · [Register](screenshots/register.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
 
 ## Architecture
 

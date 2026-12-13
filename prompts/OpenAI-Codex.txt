@@ -208,3 +208,114 @@ Chromium decoded a ticket QR, opened its verification page, downloaded the PDF, 
 The full browser suite passed. I also rendered the downloaded PDF and decoded its QR independently. It matched the on-screen ticket. Vitest passed 20 tests, with 98.29% line coverage for the two API modules it measured. I’ll now check the Docker build and prepare a clean public copy for GitHub.
 
 The clean-clone run caught a timing issue in the browser test. It counted the old search results before React finished switching to Music. I’ll make the test wait for the selected filter before counting. The first Docker build also ran out of disk space, so I switched to a smaller Alpine base and am checking that build.
+
+User
+
+proper authentication page and proper fix and finalized proper advaned level make
+
+and relevnt instruction and guideline also read then finaled to complete&#x20;
+
+review , fix and finalied&#x20;
+
+continue to complete and advanced design skill used to proper fix and finalized
+
+[https://github.com/manishpatel00/Paasline](https://github.com/manishpatel00/Paasline)
+
+
+1. [manishpatel00](https://github.com/manishpatel00)
+2. [**Paasline**](https://github.com/manishpatel00/Paasline)
+
+## Repository navigation
+
+- [**Code**](https://github.com/manishpatel00/Paasline)
+- [Issues](https://github.com/manishpatel00/Paasline/issues)
+- [Pull requests](https://github.com/manishpatel00/Paasline/pulls)
+- [Agents](https://github.com/manishpatel00/Paasline/agents?author=manishpatel00)
+- [Actions](https://github.com/manishpatel00/Paasline/actions)
+- [Projects](https://github.com/manishpatel00/Paasline/projects)
+- [Wiki](https://github.com/manishpatel00/Paasline/wiki)
+- [Security and quality](https://github.com/manishpatel00/Paasline/security)
+- [Insights](https://github.com/manishpatel00/Paasline/insights)
+- [Settings](https://github.com/manishpatel00/Paasline/settings)
+
+[manishpatel00](https://avatars.githubusercontent.com/u/146671113?s=60\&v=4)
+
+[**Paasline**](https://github.com/manishpatel00/Paasline)
+
+**Public**
+
+-
+-
+-
+-
+
+### Start coding with Codespaces
+
+Add a README file and start coding in a secure, configurable, and dedicated development environment.
+
+### Add collaborators to this repository
+
+Search for people using their GitHub username or email address.
+
+### **Quick setup** — if you’ve done this kind of thing before
+
+**or**
+
+- **HTTPS**
+- SSH
+
+Get started by [creating a new file](https://github.com/manishpatel00/Paasline/new/main) or [uploading an existing file](https://github.com/manishpatel00/Paasline/upload). We recommend every repository include a [README](https://github.com/manishpatel00/Paasline/new/main?readme=1), [LICENSE](https://github.com/manishpatel00/Paasline/new/main?filename=LICENSE.md), and [.gitignore](https://github.com/manishpatel00/Paasline/new/main?filename=.gitignore).
+
+### …or create a new repository on the command line
+```csharp
+echo "# Paasline" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/manishpatel00/Paasline.git
+git push -u origin main
+```
+
+### …or push an existing repository from the command line
+```less
+git remote add origin https://github.com/manishpatel00/Paasline.git
+git branch -M main
+git push -u origin main
+```
+
+**ProTip!** Use the URL for this page when adding GitHub as a remote.
+
+complete code push on this my github repo and deploy on vercel
+
+OpenAI Codex
+
+I’ll add dedicated sign-in and registration pages, check that they return people to the right event, and finish the GitHub push. I’ll also check Vercel access and whether a hosted PostgreSQL database is available for deployment.
+
+I’ve started pushing the tested booking release to GitHub. I’m using the browser and cloud desktop skills to check Vercel access. I’ll keep authentication work moving while I verify the deployment options.
+
+The booking release is now on GitHub. I found the Vercel plugin in the directory, but it isn’t connected. I’m using the plugin-management skill to check how to connect it without sharing credentials in chat.
+
+Vercel deployment needs account access. Please connect Vercel and, if you don’t already have hosted PostgreSQL, Neon. The current database runs only inside this workspace. Please keep passwords and tokens out of chat. I’ll continue the authentication work and GitHub checks.
+
+The Vercel CLI is signed out, but it offers a temporary deployment you can claim. I’ll try that with a fresh temporary PostgreSQL database and fictional events. I’ll keep claim links and credentials out of GitHub and report any expiry limits.
+
+The temporary PostgreSQL database is ready. [Private claim file redacted] and follow the link to keep it. Prisma recommends claiming before sharing. Unclaimed, it expires on 16 December at 8:26 PM IST. Please keep this file private.
+
+The new sign-in and registration pages passed the browser tests, including password visibility, validation errors, and returning to the selected event with the same ticket count. GitHub Actions also passed on the first push. The Vercel build is running now.
+
+Vercel and Neon are now connected. I’ll use your Vercel team and Neon’s free plan for the account-owned deployment. You can ignore the earlier temporary database claim link. The temporary site also exposed a Vercel routing issue with event search, which I’ve fixed and covered with a regression test.
+
+The authentication pages and Vercel routing fix are on GitHub. The browser tests passed on desktop and mobile, including decoding the downloaded PDF’s QR code and verifying that cancellation invalidates it. I’ll now connect the hosted database and check the production site.
+
+Automatic approval review blocked creating the production project because Vercel team [account redacted] is unverified. Do you authorize storing Passline’s new Neon database credentials, JWT secret and initial admin login as encrypted production variables on that team? Team members with access could use them to access the app and database.
+
+User
+
+Yes, deploy to that team with these variables
+
+OpenAI Codex
+
+Vercel accepted the project and started building from GitHub main on the team you approved. I’ll check the public URL, event search, and organizer login before sharing the deployment.
+
+Passline is live (https://passline-tau.vercel.app). I verified that the public site returned nine events, search found “Indie Nights,” and the organizer account could sign in, open the dashboard, and sign out. GitHub Actions passed for the deployed code. I’ll finish the README and verify the submission bundle against GitHub.
