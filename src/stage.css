@@ -1,0 +1,379 @@
+body:has(.stage),
+body:has(.auth-page) {
+  background: #101110;
+}
+.stage-header,
+.stage,
+.auth-page {
+  --mint: #55edb1;
+  --purple: var(--mint);
+  --muted: #a7afa9;
+  --line: #333834;
+  font-family: "Geist Variable", sans-serif;
+  color: #fafbf9;
+}
+.stage-header {
+  background: #101110;
+  border-color: #303330;
+}
+.stage-header .brand,
+.auth-brand {
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+.stage-header .brand svg,
+.auth-brand svg {
+  color: #55edb1;
+  width: 31px;
+  height: 31px;
+  stroke-width: 2.2;
+  transform: rotate(-30deg);
+}
+.stage-header .active {
+  color: var(--mint);
+}
+.stage-header .right .primary,
+.stage .heroBook,
+.stage footer button,
+.auth-panel .primary {
+  border-radius: 10px;
+}
+.stage .hero {
+  min-height: clamp(380px, 32vw, 465px);
+  background: #111117;
+  padding: 42px 4.5% 64px;
+  border: 1px solid #ffffff1f;
+}
+.stage .hero img {
+  width: 100%;
+  object-position: center 53%;
+  filter: none;
+}
+.stage .hero:after {
+  background:
+    linear-gradient(90deg, #0c0a16ee 0%, #110d1bb8 32%, #170f2611 75%),
+    linear-gradient(0deg, #0a0714ab, transparent 49%);
+}
+.stage .hero h1 {
+  font-size: clamp(48px, 5.3vw, 80px);
+  max-width: 12ch;
+  line-height: 0.96;
+  letter-spacing: -0.062em;
+  font-weight: 610;
+  margin: 20px 0 24px;
+  text-wrap: balance;
+}
+.stage .featured,
+.auth-caption .pass-label {
+  font:
+    500 12px/1.4 "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  color: var(--mint);
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.stage .featured svg {
+  color: currentColor;
+}
+.stage .heroBook {
+  height: 50px;
+  margin-top: 27px;
+  font-size: 16px;
+  gap: 21px;
+}
+.stage .heroBook svg,
+.auth-panel .primary svg {
+  transition: transform 0.18s;
+}
+.stage .heroBook:hover svg,
+.auth-panel .primary:hover svg {
+  transform: translateX(3px);
+}
+.stage .metadata {
+  gap: 14px;
+  font-size: 15px;
+}
+.stage .metadata svg {
+  color: #b6ffde;
+}
+.stage .arrows {
+  bottom: 25px;
+  right: 3%;
+}
+.stage .arrows button {
+  width: 44px;
+  height: 44px;
+  background: #0c0c0d6e;
+}
+.stage .arrows button:hover {
+  color: black;
+  background: white;
+}
+.slide-index {
+  font:
+    500 14px "Geist Mono Variable",
+    monospace;
+  margin-right: 10px;
+}
+.slide-index span {
+  color: #ccc;
+}
+.stage .dots {
+  gap: 0;
+  bottom: 20px;
+}
+.stage .dots button {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+}
+.stage .dots button:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #ffffff83;
+  border-radius: 8px;
+  transition: width 0.2s;
+}
+.stage .dots .current {
+  width: 35px;
+}
+.stage .dots .current:after {
+  background: var(--mint);
+  width: 30px;
+}
+.stage .listing {
+  margin-top: 46px;
+}
+.stage h2 {
+  font-weight: 570;
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: -0.048em;
+}
+.stage article,
+.stage .search,
+.stage .outlineBtn,
+.stage .chips button:not([aria-pressed="true"]),
+.stage .pages button {
+  background: #191b1a;
+  border-color: #333734;
+}
+.stage .chips button,
+.stage .outlineBtn {
+  font-weight: 490;
+}
+.stage .chips button:hover,
+.stage .search:focus-within,
+.stage .outlineBtn:hover,
+.stage article:hover {
+  border-color: var(--mint);
+}
+.stage .poster {
+  background: #202422;
+}
+.stage .tag {
+  background: transparent;
+  color: #73ecc0;
+  padding: 0;
+  font:
+    500 12px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stage .info h3 {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.stage .dateBadge,
+.stage .heart {
+  background: #ffffffed;
+  color: #171917;
+  backdrop-filter: blur(8px);
+}
+.stage .heart[aria-pressed="true"] {
+  color: #dc244e;
+}
+.stage .info p {
+  color: var(--muted);
+}
+.stage .info footer {
+  border-color: var(--line);
+}
+.auth-page {
+  background: #101110;
+}
+.auth-page .auth-art {
+  margin: 22px;
+  border-radius: 20px;
+  padding: clamp(32px, 3.4vw, 76px);
+}
+.venue-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.auth-art:before {
+  background: linear-gradient(
+    #00101a96,
+    transparent 35%,
+    #030c1666 60%,
+    #050f16ed
+  );
+}
+.auth-caption .pass-label:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px #55edb1;
+}
+.auth-caption h2 {
+  font-size: clamp(42px, 4.4vw, 76px);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 16px 0 26px;
+}
+.auth-caption p {
+  color: white;
+}
+.auth-caption p svg {
+  color: var(--mint);
+}
+.auth-panel form {
+  width: min(100%, 420px);
+}
+.auth-panel h1 {
+  font-size: clamp(40px, 4.1vw, 58px);
+  font-weight: 560;
+  letter-spacing: -0.06em;
+}
+.auth-panel h1 span {
+  color: var(--mint);
+}
+.auth-panel form > p {
+  font-size: 16px;
+  color: #afb3b0;
+}
+.auth-panel fieldset {
+  margin: 36px 0 26px;
+}
+.auth-field label {
+  font-weight: 490;
+  font-size: 15px;
+}
+.auth-field > div {
+  background: #1c1e1d;
+  border-color: #373b38;
+  border-radius: 10px;
+  color: #abb3ad;
+  transition: border-color 0.18s;
+}
+.auth-field input::placeholder {
+  color: #909993;
+}
+.auth-panel .auth-field button {
+  color: #abb3ad;
+  min-width: 32px;
+}
+.auth-panel .auth-field button:hover,
+.auth-panel .auth-toggle button {
+  color: var(--mint);
+}
+.auth-panel .auth-toggle button:hover {
+  text-decoration: underline;
+}
+.auth-panel .primary {
+  font-weight: 590;
+}
+@media (max-width: 780px) {
+  .auth-page .auth-art {
+    padding: 23px;
+    margin: 0;
+    border-radius: 0;
+    height: clamp(144px, 24svh, 230px);
+  }
+  .auth-art:before {
+    background: linear-gradient(#07141b85, transparent 35%, #101110);
+  }
+  .auth-panel fieldset {
+    margin: 24px 0;
+  }
+  .stage .hero {
+    padding: 100px 22px 54px;
+    min-height: 360px;
+    align-items: end;
+  }
+  .stage .hero:after {
+    background: linear-gradient(0deg, #0b0918 0%, #100b21a8 56%, #0d0a1921);
+  }
+  .stage .hero h1 {
+    font-size: clamp(36px, 10vw, 50px);
+    margin: 12px 0 15px;
+  }
+  .stage .metadata {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .stage .featured {
+    font-size: 10px;
+  }
+  .stage .arrows {
+    bottom: 54px;
+    right: 17px;
+  }
+  .stage .arrows button {
+    width: 40px;
+    height: 40px;
+  }
+  .slide-index {
+    display: none;
+  }
+  .stage .heroBook {
+    height: 43px;
+    font-size: 14px;
+    gap: 10px;
+    margin-top: 21px;
+  }
+  .stage .dots {
+    bottom: 12px;
+  }
+  .stage .listing {
+    margin-top: 32px;
+  }
+  .stage .search {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage .hero img,
+  .auth-panel form {
+    animation: appear 0.32s ease-out;
+  }
+  .stage .hero .relative {
+    animation: rise 0.3s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(6px);
+      opacity: 0.4;
+    }
+  }
+}

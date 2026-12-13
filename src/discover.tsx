@@ -63,8 +63,13 @@ function Hero({ events, book }: Pick<Props, "events" | "book">) {
     e = slides[n];
   return (
     <section className="hero" aria-label="Featured events">
-      <img src={"/" + e.image + ".jpg"} alt="" />
-      <div className="relative">
+      <img
+        key={e.id}
+        src={"/" + e.image + ".jpg"}
+        fetchPriority="high"
+        alt=""
+      />
+      <div className="relative" key={"caption-" + e.id}>
         <span className="featured">
           <Sparkles size={15} fill="currentColor" />
           Featured event
@@ -91,12 +96,17 @@ function Hero({ events, book }: Pick<Props, "events" | "book">) {
               <button
                 key={item.id}
                 aria-label={"Show " + item.name}
+                aria-current={i === n ? "true" : undefined}
                 className={i === n ? "current" : ""}
                 onClick={() => set(i)}
               />
             ))}
           </div>
           <div className="arrows">
+            <span className="slide-index" aria-live="polite">
+              {String(n + 1).padStart(2, "0")}{" "}
+              <span>/ {String(slides.length).padStart(2, "0")}</span>
+            </span>
             <button
               aria-label="Previous event"
               onClick={() => set((n + slides.length - 1) % slides.length)}
@@ -207,7 +217,7 @@ export function Discover({
             return (
               <article key={e.id}>
                 <div className="poster">
-                  <img src={"/" + e.image + ".jpg"} alt="" />
+                  <img loading="lazy" src={"/" + e.image + ".jpg"} alt="" />
                   <span className="dateBadge">
                     {format(e.date, { month: "short" })}
                     <b>{format(e.date, { day: "2-digit" })}</b>

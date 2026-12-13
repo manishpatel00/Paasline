@@ -129,17 +129,24 @@ export function AuthPage({
   }
   return (
     <main className="auth-page">
-      <section
-        className="auth-art"
-        style={{ backgroundImage: "url(/" + (feature?.image ?? 14) + ".jpg)" }}
-      >
+      <section className="auth-art">
+        <img
+          className="venue-photo"
+          src={
+            returning && feature ? "/" + feature.image + ".jpg" : "/crowd.webp"
+          }
+          alt=""
+          fetchPriority="high"
+        />
         <div className="auth-brand">
           <Ticket />
           Passline
         </div>
         {feature && (
           <div className="auth-caption">
-            <span>{returning ? "Your selection" : "Featured event"}</span>
+            <span className="pass-label">
+              {returning ? "Your selection" : "Featured event"}
+            </span>
             <h2>{feature.name}</h2>
             <p>
               <CalendarDays />
@@ -162,7 +169,10 @@ export function AuthPage({
           <ArrowLeft /> {returning ? "Back to event" : "Back to events"}
         </button>
         <form noValidate onSubmit={submit}>
-          <h1>{title}</h1>
+          <h1>
+            {title}
+            <span aria-hidden="true">.</span>
+          </h1>
           <p>
             {returning
               ? "Continue to your reservation for " + feature?.name + "."

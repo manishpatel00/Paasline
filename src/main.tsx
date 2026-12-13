@@ -49,6 +49,7 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/fraunces";
 import "./poster.css";
+import "./stage.css";
 const client = new QueryClient();
 const titles = {
   organizer: "Create an event",
@@ -337,31 +338,10 @@ function App() {
         </Landing>
       ) : (
         <>
-          <header>
+          <header className="stage-header">
             <div className="wrap bar">
               <button className="brand" onClick={() => go("Home")}>
-                <svg width="37" height="37" viewBox="0 0 40 40" fill="none">
-                  <g transform="rotate(-16 20 20)">
-                    <rect
-                      x="2"
-                      y="6"
-                      width="31"
-                      height="23"
-                      rx="6"
-                      fill="#9bfeb4"
-                    />
-                    <path
-                      d="M8 12h26q4 0 4 4v4a4 4 0 0 0 0 8v3q0 4-4 4H8q-4 0-4-4v-3a4 4 0 0 0 0-8v-4q0-4 4-4"
-                      fill="#00ac5a"
-                    />
-                    <path
-                      d="M26 15v17"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeDasharray="3 3"
-                    />
-                  </g>
-                </svg>
+                <Ticket />
                 Passline
               </button>
               <nav>
@@ -408,7 +388,11 @@ function App() {
               </div>
             </div>
           </header>
-          <main className="wrap">
+          <main
+            className={
+              "wrap " + (page === "Discover" || page === "Saved" ? "stage" : "")
+            }
+          >
             {loadError && (
               <button className="error" onClick={() => refresh((v) => v + 1)}>
                 {loadError} · Retry

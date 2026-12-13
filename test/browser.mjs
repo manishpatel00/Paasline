@@ -27,7 +27,10 @@ try {
   await page.waitForLoadState("networkidle");
   const shot = async (name) => {
     if (process.env.SHOTS)
-      await page.screenshot({ path: "screenshots/" + name + ".png" });
+      await page.screenshot({
+        path: "screenshots/" + name + ".png",
+        animations: "disabled",
+      });
   };
   await page.setViewportSize({ width: 1440, height: 815 });
   await shot("landing");
@@ -81,6 +84,16 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await shot("mobile");
+  await click("Next event");
+  await page
+    .locator(".hero")
+    .getByRole("heading", { name: "Live & Unplugged" })
+    .waitFor();
+  await click("Previous event");
+  await page
+    .locator(".hero")
+    .getByRole("heading", { name: "Soundwave Festival" })
+    .waitFor();
   await click("Next page");
   await page.getByRole("button", { name: "Sold out" }).waitFor();
   assert.equal(await page.locator("article").count(), 3);
