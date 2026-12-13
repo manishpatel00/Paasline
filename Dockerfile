@@ -1,6 +1,6 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY . .
+COPY --chown=node:node . .
 RUN --mount=type=cache,target=/root/.npm \
     --mount=type=secret,id=build_ca \
     if [ -f /run/secrets/build_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/build_ca; fi && \
