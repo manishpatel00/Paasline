@@ -319,3 +319,25 @@ OpenAI Codex
 Vercel accepted the project and started building from GitHub main on the team you approved. I’ll check the public URL, event search, and organizer login before sharing the deployment.
 
 Passline is live (https://passline-tau.vercel.app). I verified that the public site returned nine events, search found “Indie Nights,” and the organizer account could sign in, open the dashboard, and sign out. GitHub Actions passed for the deployed code. I’ll finish the README and verify the submission bundle against GitHub.
+
+User
+
+[https://github.com/Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills)
+
+used design skill and proper advanced level design and font and animation to improve component and give image design impletement exact
+
+[Four design reference images supplied in chat.]
+
+OpenAI Codex
+
+I’ll read the designer-skills repository and check the current Passline components. I’ll use the references for typography, illustration, and motion while keeping the booking flow intact.
+
+I’m using Owl-Listener’s typography-scale and animation-principles skills. I’ll adapt the oversized pixel lettering and framed wave artwork to Passline’s dark theme, use the green dot matrix for live seat counts, and place the cream illustrated section near the footer.
+
+The new masthead pairs Geist with custom pixel lettering. I’ve also built the wave animation with a pause button, support for reduced motion, and automatic suspension when it scrolls offscreen. I’ll check the proportions on desktop and mobile next.
+
+The hero, event links, and seat counter are in place. The first build caught a naming collision between the new globe artwork and an existing category icon. I’ve fixed it and am checking screenshots at five screen widths.
+
+The screenshots showed the original letter spacing was too tight, so I opened it up and shortened the desktop hero. I’m applying the fourth reference’s green treatment to confirmed tickets, then I’ll recheck the booking flow and decode the PDF’s QR code.
+
+All 21 automated tests passed, along with the desktop and mobile booking flows. The downloaded PDF’s QR code matched the on-screen ticket and showed cancellation correctly. I’ll push the redesign and check the new Vercel release.

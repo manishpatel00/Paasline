@@ -6,7 +6,7 @@
 
 Passline lets people find events, reserve general admission tickets, and cancel before the start time. Organizers can publish events, adjust inventory and review attendee lists. A downloaded PDF carries a QR code that checks the current booking status, including after cancellation.
 
-![Passline event catalogue](screenshots/discover.png)
+![Passline landing page](screenshots/landing.png)
 
 The Bengaluru lineup is fictional. Prices use INR and the interface displays IST. **Demo checkout makes a real database reservation without charging money.** The QR represents the entire group. It verifies a reservation until the event starts and does not track admission or prevent a second scan.
 
@@ -131,7 +131,7 @@ Vitest measures modules imported by Supertest and React Testing Library. Browser
 
 ## My AI Usage
 
-OpenAI Codex read the brief, researched event platforms, wrote tests and application code, ran PostgreSQL and browser checks, reviewed screenshots, fixed defects and prepared this repository. OpenAI image generation produced the invitation artwork. This was substantial AI authorship across the stack. The prompts directory contains supplied text and a manual copy of the visible conversation because the workspace lacked a native export. Personal contact information and private preview identifiers are redacted for publication.
+OpenAI Codex read the brief, researched event platforms, wrote tests and application code, ran PostgreSQL and browser checks, reviewed screenshots, fixed defects and prepared this repository. OpenAI image generation produced the original invitation artwork. The redesigned homepage uses custom SVG and Canvas artwork, drawing on the supplied reference images and [Owl-Listener’s typography and animation skills](https://github.com/Owl-Listener/designer-skills). This was substantial AI authorship across the stack. The prompts directory contains supplied text and a manual copy of the visible conversation because the workspace lacked a native export. Personal contact information and private preview identifiers are redacted for publication.
 
 Running the generated tests against real services exposed mistakes that visual inspection missed. One early implementation let organizers increase available seats without counting previously sold tickets. Cancelling later could then exceed the limit. A regression test led to explicit capacity accounting. An early catalogue commit also claimed green before two failures were fixed in the following commit. Re-running tests provided stronger evidence than relying on the commit label.
 
