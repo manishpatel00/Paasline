@@ -60,6 +60,8 @@ The new database starts independently of the prototype's SQLite file. Earlier de
 
 ## Try the journeys
 
+On the homepage, open any poster and use the arrows to browse designs. **Create a similar event** prefills an editable name, category and photo for admins. Publishing still requires the full event form.
+
 1. Select **Discover Events** or scroll to the catalogue. Search by venue, filter by category, date, price and availability, or save an event in this browser.
 2. Open an event and choose a ticket count. Sign in or register to review the total and confirm. Open **See your ticket**, then download the PDF.
 3. Scan the QR on a device that can reach the same app origin. A localhost URL only works on the machine running the service. Open **My bookings**, cancel the reservation and check the same QR again.
@@ -73,7 +75,7 @@ The new database starts independently of the prototype's SQLite file. Earlier de
 | --- | --- | --- | --- |
 | ![Home](screenshots/landing-mobile.png) | ![Ticket](screenshots/ticket.png) | ![Bookings](screenshots/bookings.png) | ![Cancellation](screenshots/cancel.png) |
 
-[Invitation collage](screenshots/invitations.png) · [Discover](screenshots/discover.png) · [Sign in](screenshots/login.png) · [Register](screenshots/register.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
+[Interactive invitations](screenshots/invitations.png) · [Poster preview](screenshots/invitation-preview.png) · [Discover](screenshots/discover.png) · [Sign in](screenshots/login.png) · [Register](screenshots/register.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
 
 ## Architecture
 
@@ -131,10 +133,10 @@ Vitest measures modules imported by Supertest and React Testing Library. Browser
 
 ## My AI Usage
 
-OpenAI Codex read the brief, researched event platforms, wrote tests and application code, ran PostgreSQL and browser checks, reviewed screenshots, fixed defects and prepared this repository. OpenAI image generation produced the original invitation artwork. The redesigned homepage uses custom SVG and Canvas artwork, drawing on the supplied reference images and [Owl-Listener’s typography and animation skills](https://github.com/Owl-Listener/designer-skills). This was substantial AI authorship across the stack. The prompts directory contains supplied text and a manual copy of the visible conversation because the workspace lacked a native export. Personal contact information and private preview identifiers are redacted for publication.
+OpenAI Codex read the brief, researched event platforms, wrote tests and application code, ran PostgreSQL and browser checks, reviewed screenshots, fixed defects and prepared this repository. The original AI-generated poster sheet is archived in docs. The eleven interactive designs now use live text, CSS and inline SVG. The redesigned homepage uses custom SVG and Canvas artwork, drawing on the supplied reference images and [Owl-Listener’s typography and animation skills](https://github.com/Owl-Listener/designer-skills). This was substantial AI authorship across the stack. The prompts directory contains supplied text and a manual copy of the visible conversation because the workspace lacked a native export. Personal contact information and private preview identifiers are redacted for publication.
 
 Running the generated tests against real services exposed mistakes that visual inspection missed. One early implementation let organizers increase available seats without counting previously sold tickets. Cancelling later could then exceed the limit. A regression test led to explicit capacity accounting. An early catalogue commit also claimed green before two failures were fixed in the following commit. Re-running tests provided stronger evidence than relying on the commit label.
 
 The candidate should review the code and be able to explain these choices. Before a public rollout, prioritize rate limiting, stronger browser token storage, monitoring and a deployment-specific admission policy. Saved hearts are local to a browser profile. Community cards are category shortcuts.
 
-The event catalogue uses [Unsplash](https://unsplash.com/license) photos. Line N in [photos.txt](docs/photos.txt) identifies public/N.jpg at https://images.unsplash.com/photo-{id}. The login image is [an Unsplash concert photo](https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d). Inter, Geist, Geist Mono and Fraunces are distributed through Fontsource. Research references are listed in the implementation plan.
+The event catalogue uses [Unsplash](https://unsplash.com/license) photos. Line N in [photos.txt](docs/photos.txt) identifies public/N.jpg at https://images.unsplash.com/photo-{id}. The login image is [an Unsplash concert photo](https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d). Anton, Caveat, Inter, Geist, Geist Mono and Fraunces are distributed through Fontsource. Research references are listed in the implementation plan.

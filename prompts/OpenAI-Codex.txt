@@ -365,3 +365,17 @@ I found the original collage artwork in the project, so I can restore the same p
 The collage is back in the requested position. Discover now has a larger featured event, clearer slide controls, and higher-contrast cards. Login uses a full-height concert photo and keeps the selected event visible when someone signs in during checkout. I’m checking the rendered pages and the booking flow now.
 
 I caught a small-screen overlap between the Explore link and a poster. On narrow screens, the collage now keeps the account button and the main Discover Events action. The browser tests passed, including carousel navigation, sign-in during checkout, QR verification, and cancellation.
+
+User
+
+direct image nhi proper page design krna tha and geen colour same rakhna
+
+[Passline screenshot supplied in chat.]
+
+OpenAI Codex
+
+Samajh gaya. Main poster section ko proper interactive page components banaunga aur landing, Discover aur login par screenshot wala dark green background aur bright green buttons rakhunga.
+
+Pehle heading aur buttons React mein the, lekin saare posters ek hi image se aate the. Ab 11 posters alag components hain. Har poster ko kholkar preview dekh sakte hain, aur admin usse event ka naam aur category prefill kar sakta hai.
+
+320px se 1440px tak maine chaar screen sizes par check kiya. Har size par saare 11 posters clickable hain. Maine duplicate navigation bhi hata diya hai, taaki section main page ka hi hissa lage. Ab admin sign-in ke baad prefilled form verify kar raha hoon.
