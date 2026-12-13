@@ -40,6 +40,7 @@ const categories = [
   ["Outdoors", Trees],
 ] as const;
 type Props = {
+  compact?: boolean;
   initialCategory: string;
   events: EventItem[];
   saved: number[];
@@ -112,6 +113,7 @@ function Hero({ events, book }: Pick<Props, "events" | "book">) {
   );
 }
 export function Discover({
+  compact,
   events,
   saved,
   onlySaved,
@@ -152,7 +154,7 @@ export function Discover({
   ].filter((c) => !categories.some(([name]) => name === c));
   return (
     <>
-      {!onlySaved && category === "All events" && (
+      {!compact && !onlySaved && category === "All events" && (
         <Hero events={events} book={book} />
       )}
       <section className="listing">

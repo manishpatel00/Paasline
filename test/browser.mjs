@@ -36,9 +36,12 @@ try {
   await click("Create Your First Event");
   await page.getByRole("dialog").waitFor();
   await page.keyboard.press("Escape");
-  await fill("Search events","BIEC")
-  assert.equal(await page.locator("article").count(),1)
-  await page.locator(".directory").getByRole("button",{name:"Music",exact:true}).click()
+  await fill("Search events", "BIEC");
+  assert.equal(await page.locator("article").count(), 1);
+  await page
+    .locator(".directory")
+    .getByRole("button", { name: "Music", exact: true })
+    .click();
   assert.equal(await page.locator("article").count(), 3);
   await page.goBack();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -97,12 +100,19 @@ try {
       .toString(),
     "%PDF",
   );
-  if(process.env.CHECK_PDF){
-    const {execFileSync}=await import('node:child_process')
-    const rendered=execFileSync('pdftoppm',['-singlefile','-png','-r','110',await download.path()],{maxBuffer:5_000_000})
-    const pdf=PNG.sync.read(rendered)
-    assert.equal(jsQR(new Uint8ClampedArray(pdf.data),pdf.width,pdf.height)?.data,code.data)
-    console.log('PASS decoded matching QR from rendered PDF')
+  if (process.env.CHECK_PDF) {
+    const { execFileSync } = await import("node:child_process");
+    const rendered = execFileSync(
+      "pdftoppm",
+      ["-singlefile", "-png", "-r", "110", await download.path()],
+      { maxBuffer: 5_000_000 },
+    );
+    const pdf = PNG.sync.read(rendered);
+    assert.equal(
+      jsQR(new Uint8ClampedArray(pdf.data), pdf.width, pdf.height)?.data,
+      code.data,
+    );
+    console.log("PASS decoded matching QR from rendered PDF");
   }
   await click("View my bookings");
   await page.getByText("Confirmed", { exact: true }).waitFor();

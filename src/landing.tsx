@@ -82,6 +82,7 @@ const groups = [
   ["Trail Seekers", "Spend a weekend exploring the outdoors.", "Outdoors"],
 ];
 type LandingProps = {
+  children: import("react").ReactNode;
   register: () => void;
   events: EventItem[];
   name?: string;
@@ -108,6 +109,7 @@ function Invitations() {
   );
 }
 export function Landing({
+  children,
   register,
   events,
   name,
@@ -155,6 +157,7 @@ export function Landing({
           </button>
         </div>
       </section>
+      <div className="wrap">{children}</div>
       <div className="directory">
         {events.length > 0 && (
           <section>

@@ -80,7 +80,11 @@ function App() {
     [bookings, orders] = useState<Booking[]>([]);
   const navigate = useNavigate(),
     location = useLocation();
-  const page = decodeURIComponent(location.pathname.slice(1)) || "Home";
+  const pathName = location.pathname.slice(1);
+  const page =
+    ["Manage", "Discover", "Saved", "My bookings"].find(
+      (tab) => tab === pathName || encodeURIComponent(tab) === pathName,
+    ) ?? "Home";
   const initialCategory = location.state?.group ?? "All events";
   const [key, checkoutKey] = useState("");
   const { register, reset } = useForm<z.infer<typeof credentials>>();
@@ -98,6 +102,9 @@ function App() {
     JSON.parse(localStorage.saved || "[]"),
   );
   const admin = session?.user.role === "admin";
+  useEffect(() => {
+    if (page === "Manage" && !admin) navigate("/Discover", { replace: true });
+  }, [page, admin, navigate]);
   useEffect(() => {
     let live = true;
     Promise.all([api("events"), session ? api("bookings/me") : []])
@@ -246,6 +253,21 @@ function App() {
       working(false);
     }
   }
+  const catalogue = (
+    <Discover
+      key={page + initialCategory}
+      compact={page === "Home"}
+      initialCategory={initialCategory}
+      events={events}
+      onlySaved={page === "Saved"}
+      saved={saved}
+      toggle={toggle}
+      filters={filters}
+      filter={() => open("filters")}
+      reset={() => filter({})}
+      book={(item) => open("book", item)}
+    />
+  );
   const tabs = [
     ["Discover", Compass],
     ["My bookings", Ticket],
@@ -263,7 +285,17 @@ function App() {
           discover={(group) => go("Discover", group)}
           book={(item) => open("book", item)}
           install={() => open("install")}
-        />
+        >
+          {loadError ? (
+            <button className="error" onClick={() => refresh((v) => v + 1)}>
+              {loadError} · Retry
+            </button>
+          ) : ready ? (
+            catalogue
+          ) : (
+            <p>Loading events…</p>
+          )}
+        </Landing>
       ) : (
         <>
           <header>
@@ -408,18 +440,7 @@ function App() {
             ) : page === "Manage" && admin ? (
               <Dashboard open={open} version={version} />
             ) : (
-              <Discover
-                key={page}
-                initialCategory={initialCategory}
-                events={events}
-                onlySaved={page === "Saved"}
-                saved={saved}
-                toggle={toggle}
-                filters={filters}
-                filter={() => open("filters")}
-                reset={() => filter({})}
-                book={(item) => open("book", item)}
-              />
+              catalogue
             )}
           </main>
         </>
