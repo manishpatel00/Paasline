@@ -55,6 +55,14 @@ try {
   );
   if (process.env.SHOTS)
     await collage.screenshot({ path: "screenshots/invitations.png" });
+  assert.equal(await collage.locator("button.invite").count(), 11);
+  await click("Preview Poker Night");
+  await page.getByRole("dialog", {name:"Poker Night"}).waitFor();
+  await click("Next invitation");
+  await page.getByRole("dialog", {name:"Run Club"}).waitFor();
+  await click("Create a similar event");
+  await page.getByText(/Only Passline admins/).waitFor();
+  await page.keyboard.press("Escape");
   await collage
     .getByRole("button", { name: "Create Your First Event" })
     .click();
