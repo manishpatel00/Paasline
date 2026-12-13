@@ -73,7 +73,7 @@ The new database starts independently of the prototype's SQLite file. Earlier de
 | --- | --- | --- | --- |
 | ![Home](screenshots/landing-mobile.png) | ![Ticket](screenshots/ticket.png) | ![Bookings](screenshots/bookings.png) | ![Cancellation](screenshots/cancel.png) |
 
-[Sign in](screenshots/login.png) · [Register](screenshots/register.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
+[Invitation collage](screenshots/invitations.png) · [Discover](screenshots/discover.png) · [Sign in](screenshots/login.png) · [Register](screenshots/register.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
 
 ## Architecture
 
@@ -137,4 +137,4 @@ Running the generated tests against real services exposed mistakes that visual i
 
 The candidate should review the code and be able to explain these choices. Before a public rollout, prioritize rate limiting, stronger browser token storage, monitoring and a deployment-specific admission policy. Saved hearts are local to a browser profile. Community cards are category shortcuts.
 
-The event catalogue uses [Unsplash](https://unsplash.com/license) photos. Line N in [photos.txt](docs/photos.txt) identifies public/N.jpg at https://images.unsplash.com/photo-{id}. Inter is distributed through Fontsource. Research references are listed in the implementation plan.
+The event catalogue uses [Unsplash](https://unsplash.com/license) photos. Line N in [photos.txt](docs/photos.txt) identifies public/N.jpg at https://images.unsplash.com/photo-{id}. The login image is [an Unsplash concert photo](https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d). Inter, Geist, Geist Mono and Fraunces are distributed through Fontsource. Research references are listed in the implementation plan.
