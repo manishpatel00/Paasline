@@ -15,13 +15,28 @@ try {
     page.getByRole("button", { name, exact: true }).first().click();
   const fill = (name, value) =>
     page.getByLabel(name, { exact: true }).fill(value);
-  await page.getByText("Indie Nights").first().waitFor();
+  await page.getByRole("heading",{name:/Delightful events start here/i}).waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState("networkidle");
   const shot = async (name) => {
     if (process.env.SHOTS)
       await page.screenshot({ path: "docs/" + name + ".png" });
   };
+  await page.setViewportSize({width:1440,height:815})
+  await shot("landing")
+  await click("Create Your First Event")
+  await page.getByRole("dialog").waitFor()
+  await page.keyboard.press("Escape")
+  await click("Music")
+  assert.equal(await page.locator("article").count(),3)
+  await page.goBack()
+  await page.setViewportSize({width:390,height:844})
+  await page.getByRole("heading",{name:/Delightful events start here/i}).waitFor()
+  assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth))
+  await shot("landing-mobile")
+  await click("Discover Events")
+  await page.getByText("Indie Nights").first().waitFor()
+  await page.setViewportSize({width:1440,height:1040})
   await shot("discover");
   await page.setViewportSize({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
