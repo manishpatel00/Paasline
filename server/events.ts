@@ -41,7 +41,8 @@ export function catalogue(app:Express,db:DatabaseSync,clock:()=>number,admin:Req
  app.put('/api/events/:id',admin,(req,res)=>{
  const patch=details.partial().parse(req.body)
  if(!Object.keys(patch).length)throw new Problem(400,'No fields to change')
- const e=create.parse({...find(req.params.id),...patch})
+ const {id,...current}=find(req.params.id)
+ const e=create.parse({...current,...patch})
  const row=db.prepare('UPDATE OR IGNORE events SET code=?,name=?,venue=?,category=?,date=?,cents=?,image=? WHERE id=? RETURNING '+fields).get(e.code,e.name,e.venue,e.category,e.date,Math.round(e.price*100),e.image,req.params.id)
  if(!row)throw new Problem(409,'Event code already exists')
  res.json(row)

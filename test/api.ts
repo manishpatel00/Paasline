@@ -46,7 +46,7 @@ test('create and edit reject duplicate codes even with different case',async()=>
  id=(await post('events',event).expect(201)).body.id
  await post('events',{...event,code:' live '}).expect(409)
  const other=(await post('events',{...event,code:'B'}).expect(201)).body.id
- await update(other,event).expect(409)
+ await update(other,{code:event.code}).expect(409)
  await update(other,{name:'Changed'}).expect(200)
  await remove(other).expect(204)
  await remove(other).expect(404)
