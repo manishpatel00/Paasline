@@ -23,7 +23,7 @@ try {
   const fill = (name, value) =>
     page.getByLabel(name, { exact: true }).fill(value);
   await page
-    .getByRole("heading", { name: /Delightful events start here/i })
+    .getByRole("heading", { name: /^Passline$/i })
     .waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState("networkidle");
@@ -33,6 +33,8 @@ try {
   };
   await page.setViewportSize({ width: 1440, height: 815 });
   await shot("landing");
+  await click("Pause animation");
+  await click("Play animation");
   await click("Create Your First Event");
   await page.getByRole("dialog").waitFor();
   await page.keyboard.press("Escape");
@@ -49,7 +51,7 @@ try {
   await page.goBack();
   await page.setViewportSize({ width: 390, height: 844 });
   await page
-    .getByRole("heading", { name: /Delightful events start here/i })
+    .getByRole("heading", { name: /^Passline$/i })
     .waitFor();
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await page.evaluate(() => window.scrollTo(0, 0));
