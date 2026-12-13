@@ -4,7 +4,7 @@ import {randomBytes,scrypt,timingSafeEqual,createHash} from 'node:crypto'
 import {promisify} from 'node:util'
 import {z} from 'zod'
 
-class Problem extends Error {constructor(public status:number,message:string){super(message)}}
+import {Problem,catalogue} from './events.ts'
 const random=()=>randomBytes(32).toString('hex')
 const digest=(value:string)=>createHash('sha256').update(value).digest('hex')
 const hash=async(password:string,salt:string)=> (await promisify(scrypt)(password,salt,64)) as Buffer
@@ -51,10 +51,7 @@ export function createApp(file:string,clock=Date.now){
  if(res.locals.user.role!=='admin')throw new Problem(403,'Admin access required')
  next()
  }
- app.get('/api/events',(_,res)=>{res.json([])})
- app.post(['/api/events','/api/events/:id/add-seats'],admin)
- app.put('/api/events/:id',admin)
- app.delete('/api/events/:id',admin)
+ catalogue(app,db,clock,admin)
  app.use('/api',()=>{throw new Problem(404,'Unknown route')})
  const errors:ErrorRequestHandler=(err,_req,res,_next)=>{
  if(err instanceof z.ZodError){const x=err.issues[0];res.status(400).json({error:x.path.join('.')+' '+x.message});return}
