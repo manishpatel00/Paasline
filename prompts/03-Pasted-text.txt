@@ -1,0 +1,479 @@
+# Build Passline – Premium Event Ticket Booking Platform
+
+Act as a Senior Full-Stack Engineer, Product Designer, Software Architect and TDD specialist.
+
+Build a complete, functional, production-minded event ticket booking platform named **Passline**, inspired by Luma's event discovery experience and the uploaded green ticket-booking UI reference.
+
+This is a technical hiring assessment. Every feature must satisfy the supplied TDD Event Ticket Booking System requirements.
+
+## 1. First: Research and Planning
+
+Before writing code:
+
+1. Inspect the complete existing project and its Git status.
+2. Study the uploaded reference image carefully.
+3. Study Luma (https://lu.ma/) for event discovery, event pages, registration and organizer experience.
+4. Research relevant open-source event booking implementations for architecture and testing patterns.
+5. Review repository licences before using any third-party code.
+6. Understand the complete assessment requirements.
+7. Create an implementation plan and technical architecture.
+8. Identify all required API endpoints, database entities, validation rules and test cases.
+
+Do not copy proprietary code, branding or assets.
+
+## 2. Technology Stack
+
+Frontend:
+- React
+- TypeScript
+- Tailwind CSS
+- React Router
+- TanStack Query
+- React Hook Form
+- Zod
+- Lucide icons
+
+Backend:
+- Node.js
+- TypeScript
+- Express.js
+- PostgreSQL
+- Prisma ORM
+- JWT authentication
+- bcrypt password hashing
+- Zod validation
+
+Testing:
+- Vitest
+- Supertest
+- React Testing Library
+- Playwright
+
+Infrastructure:
+- Docker
+- Docker Compose
+- GitHub Actions CI/CD
+- Swagger / OpenAPI
+
+## 3. Product Design Direction
+
+Use the uploaded screenshot as the visual reference for the ticket booking flow.
+
+Visual identity:
+- Deep forest green background.
+- Bright emerald green primary buttons.
+- Dark green cards.
+- Subtle borders and separators.
+- White primary typography.
+- Muted green secondary typography.
+- Rounded event cards and buttons.
+- Premium event photography.
+- Minimal, clean, modern design.
+- Consistent spacing and typography.
+- Responsive desktop, tablet and mobile layouts.
+
+Do not simply reproduce the mobile screenshot as a static page. Build a complete responsive website with a consistent design system.
+
+Use Luma-inspired event discovery and the uploaded screenshot's green checkout and ticket presentation.
+
+## 4. Required Website Pages
+
+### A. Public Homepage
+
+Build:
+- Premium navigation bar.
+- Passline logo and branding.
+- Search events.
+- Explore events.
+- Category filters.
+- Featured events.
+- Upcoming events.
+- Event cards with cover image, title, date, venue and ticket price.
+- Responsive grid.
+- Login and registration actions.
+
+### B. Event Discovery
+
+Implement:
+- Search by event name.
+- Venue search.
+- Category filtering.
+- Date range filtering.
+- Ticket price filtering.
+- Pagination.
+- Empty and loading states.
+
+### C. Event Details
+
+Display:
+- Large event cover image.
+- Event title and description.
+- Date and time.
+- Venue and location.
+- Category.
+- Ticket price.
+- Available seats.
+- Number-of-ticket selector.
+- Book Tickets button.
+
+Disable booking when:
+- Event is sold out.
+- Event has already started.
+- User is not authenticated (show login action).
+
+### D. Authentication
+
+Implement:
+- Registration.
+- Login.
+- JWT-based authentication.
+- Password hashing.
+- Role-based authorization.
+- Protected routes.
+- Logout.
+
+Roles:
+- CUSTOMER
+- ADMIN
+
+### E. Booking Flow
+
+Implement the four stages from the uploaded reference.
+
+Stage 1: Review Booking
+
+Display:
+- Event cover image.
+- Event title.
+- Event date and location.
+- Number of tickets.
+- Ticket price.
+- Subtotal.
+- Applicable charges only if explicitly implemented.
+- Final total.
+- Continue to Checkout button.
+
+Stage 2: Checkout
+
+Display:
+- Booking summary.
+- Selected ticket quantity.
+- Total amount.
+- Payment method interface if implemented.
+
+Important: A real payment gateway is not required by the assessment. Do not pretend to process real payments. The booking operation must use the actual backend booking API. Any mock checkout must be clearly labelled as a demonstration.
+
+Stage 3: Confirmation
+
+After successful booking:
+- Display successful booking confirmation.
+- Show booking reference.
+- Show event information.
+- Provide See Your Ticket action.
+- Provide Go to Home action.
+
+Stage 4: Your Ticket
+
+Create a digital ticket displaying:
+- Event cover image.
+- Event name.
+- Booking reference.
+- Event date and time.
+- Venue.
+- Ticket quantity.
+- Total amount.
+- Booking status.
+- QR code or barcode representing a unique ticket reference, if implemented.
+- Download Ticket action.
+
+Use a real downloadable PDF or ticket document if implementing download. Do not make a non-functional download button.
+
+### F. My Bookings
+
+Implement:
+- All bookings belonging to the authenticated user.
+- Confirmed bookings.
+- Cancelled bookings.
+- Event information.
+- Ticket quantity.
+- Booking date.
+- Total price.
+- Booking reference.
+- Cancel action when eligible.
+
+A customer must never access another customer's bookings.
+
+### G. Admin Dashboard
+
+Implement:
+- Admin overview.
+- Total events.
+- Total bookings.
+- Available inventory.
+- Create event.
+- Update event.
+- Delete event.
+- Add seats.
+- View event bookings.
+- Event management table.
+- Form validation.
+- Confirmation dialogs.
+
+Admin-only APIs must be protected on the backend, not merely hidden in the frontend.
+
+## 5. Backend API Requirements
+
+Implement the exact assessment endpoints:
+
+Authentication:
+POST /api/auth/register
+POST /api/auth/login
+
+Events:
+POST /api/events
+GET /api/events
+GET /api/events/search
+PUT /api/events/:id
+DELETE /api/events/:id
+
+Bookings:
+POST /api/events/:id/book
+POST /api/events/:id/add-seats
+GET /api/bookings/me
+POST /api/bookings/:id/cancel
+
+Implement request validation, consistent response formats, authentication middleware, authorization middleware and centralized error handling.
+
+## 6. Database Design
+
+Create appropriate PostgreSQL models:
+
+User:
+- id
+- name
+- email (unique)
+- passwordHash
+- role
+- createdAt
+- updatedAt
+
+Event:
+- id
+- eventCode (unique)
+- name
+- description
+- venue
+- category
+- eventDate
+- ticketPrice
+- availableSeats
+- coverImage
+- createdAt
+- updatedAt
+
+Booking:
+- id
+- bookingReference (unique)
+- userId
+- eventId
+- tickets
+- totalPrice
+- ticketPriceSnapshot
+- bookedAt
+- status (CONFIRMED / CANCELLED)
+
+Use proper foreign keys, indexes, constraints and migrations.
+
+## 7. Critical Business Logic
+
+These rules are mandatory.
+
+1. Event codes must be unique.
+2. Ticket quantity must be a whole number greater than or equal to one.
+3. Booking quantity cannot exceed available seats.
+4. Past events cannot be booked.
+5. Every successful booking must create a persistent booking record.
+6. Total price must be calculated using the price at booking time.
+7. Only the booking owner can cancel.
+8. Cancellation is allowed only before the event starts.
+9. A booking cannot be cancelled twice.
+10. Cancelled tickets must be restored to event inventory.
+
+### Concurrency Protection
+
+This is particularly important.
+
+Use PostgreSQL transactions and atomic conditional inventory updates.
+
+Prevent two simultaneous booking requests from purchasing the same remaining seats.
+
+Cancellation and inventory restoration must happen atomically.
+
+Use idempotency protection where appropriate to prevent accidental duplicate booking requests.
+
+Do not rely on frontend validation for business rules.
+
+## 8. Test-Driven Development
+
+Follow Red-Green-Refactor.
+
+Write failing tests before implementing each feature.
+
+Required test cases include:
+
+Authentication:
+- Successful registration.
+- Duplicate email.
+- Invalid credentials.
+- Unauthorized access.
+
+Events:
+- Create event as admin.
+- Reject customer event creation.
+- Duplicate event code.
+- Update event.
+- Delete event.
+- Search and filters.
+- Upcoming events only.
+
+Bookings:
+- Successful booking.
+- Invalid ticket count.
+- Insufficient seats.
+- Booking a past event.
+- Price snapshot.
+- Simultaneous booking requests.
+- Inventory consistency.
+
+Cancellation:
+- Successful cancellation.
+- Unauthorized cancellation.
+- Cancellation after event start.
+- Double cancellation.
+- Inventory restoration.
+
+Frontend:
+- Registration and login.
+- Event discovery.
+- Event search and filtering.
+- Booking journey.
+- Confirmation screen.
+- Ticket display.
+- Booking cancellation.
+- Admin event management.
+
+Add meaningful integration and E2E tests.
+
+Measure coverage and report actual results. Do not fabricate coverage numbers.
+
+## 9. Git Workflow
+
+Start with a fresh repository.
+
+Use meaningful incremental commits:
+
+chore: initialize project architecture
+test: add authentication test cases
+feat: implement authentication
+test: add event management tests
+feat: implement event management
+test: add booking inventory tests
+feat: implement transactional booking
+test: add cancellation tests
+feat: implement booking cancellation
+feat: implement responsive event discovery
+feat: implement checkout and digital tickets
+feat: implement admin dashboard
+test: add end-to-end booking journeys
+docs: complete project documentation
+
+For every AI-assisted commit, include the appropriate AI co-author trailer with two blank lines before it.
+
+Never claim a test passed unless it was actually executed.
+
+## 10. Documentation and Deliverables
+
+Create:
+
+README.md:
+- Project overview.
+- Features.
+- Architecture.
+- Tech stack.
+- Database setup.
+- Environment variables.
+- Installation instructions.
+- Local development.
+- Docker instructions.
+- API documentation.
+- Testing commands.
+- Screenshots.
+- My AI Usage.
+
+prompts/:
+- Complete AI chat histories.
+- Preserve original exported formats.
+- Do not summarize or modify conversation history.
+- Clearly identify the AI tool used.
+
+screenshots/:
+- Homepage.
+- Event details.
+- Booking review.
+- Checkout.
+- Confirmation.
+- Digital ticket.
+- My bookings.
+- Admin dashboard.
+
+Also provide:
+- Prisma migrations.
+- Seed data.
+- Test report.
+- Docker configuration.
+- GitHub Actions workflow.
+- Verified Git bundle.
+
+## 11. Development Execution Rules
+
+Work in the following order:
+
+1. Research and architecture.
+2. Fresh project setup.
+3. Database schema and migrations.
+4. Backend TDD.
+5. Authentication and authorization.
+6. Event management.
+7. Transaction-safe booking.
+8. Cancellation.
+9. Frontend design system.
+10. Event discovery and details.
+11. Booking flow.
+12. Digital ticket.
+13. Admin dashboard.
+14. Integration and E2E testing.
+15. Documentation.
+16. Fresh clone verification.
+17. Git bundle verification.
+
+Do not stop after creating a frontend mockup.
+
+Do not leave buttons non-functional.
+
+Do not use fake data as a replacement for required backend functionality.
+
+Do not implement unnecessary features before completing assessment requirements.
+
+At the end, provide a clear summary of implemented features, test results, coverage, known limitations and exact submission instructions.
+
+## Final Objective
+
+Deliver Passline as a complete, polished, responsive and tested event ticket booking platform.
+
+The result should combine:
+- Luma-inspired event discovery.
+- The uploaded screenshot's premium green booking experience.
+- Correct backend business logic.
+- Reliable PostgreSQL inventory management.
+- Professional engineering practices.
+- Transparent AI-assisted development.

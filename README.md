@@ -1,40 +1,113 @@
 # Passline
 
-A Bengaluru event marketplace for the Incubyte ticket booking kata. Browse shows, save interesting events, reserve tickets and manage cancellations. Organizers can create and edit listings, release additional seats and remove events. The catalogue is fictional. Booking confirms a reservation without processing a payment.
+[![Check Passline](https://github.com/manishpatel00/Paasline/actions/workflows/check.yml/badge.svg)](https://github.com/manishpatel00/Paasline/actions/workflows/check.yml)
 
-![Passline home](docs/landing.png)
+Passline lets people find events, reserve general admission tickets, and cancel before the start time. Organizers can publish events, adjust inventory and review attendee lists. A downloaded PDF carries a QR code that checks the current booking status, including after cancellation.
 
-The dark homepage uses [Luma](https://luma.com/) as a design reference supplied by the user. Open **Discover Events** for the full catalogue, or select a category or community to start with filtered results. Community cards are curated category shortcuts. The organizer button requires admin access. Get the App explains how to add the website to a phone’s home screen.
+![Passline event catalogue](screenshots/discover.png)
 
-[Mobile homepage](docs/landing-mobile.png) · [Event discovery](docs/discover.png)
+The Bengaluru lineup is fictional. Prices use INR and the interface displays IST. **Demo checkout makes a real database reservation without charging money.** The QR represents the entire group. It verifies a reservation until the event starts and does not track admission or prevent a second scan.
 
-## Run locally
+## Quick start
 
-Use Node.js 24.16+ (tested on 24.22.3) and npm. SQLite ships with Node. From the folder containing the bundle, run the following in a POSIX shell.
+Clone the GitHub repository or replace the first command with `git clone Manish-Kumar.bundle passline`. The GitHub path is spelled **Paasline**. The product is **Passline**.
 
 ```sh
-git clone Manish-Kumar.bundle passline
+git clone https://github.com/manishpatel00/Paasline.git passline
 cd passline
-npm ci
-npm run build
-ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='replace-with-a-long-local-password' npm start
+cp .env.example .env
+openssl rand -hex 32
 ```
 
-Visit http://localhost:3000. Express serves both the built SPA and the API. Sign in with the supplied admin details to see **Manage**. For a customer account select **Sign in → Create account**. You can also start with just `npm start` for customer use. The admin variables create the first administrator on startup only. Changing them later won't reset the existing account.
+Set JWT_SECRET in .env to the generated value. For access to **Manage**, set ADMIN_PASSWORD to a unique local password (8–72 bytes). Keep the file private. Use Docker with the Compose v2 plugin.
 
-For hot reload keep the API running on port 3000 and use `npm run dev` in a second terminal. Open Vite's printed URL. It proxies /api to Express.
+```sh
+docker compose up --build
+```
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| PORT | 3000 | HTTP port |
-| DB_FILE | passline.db | Persistent SQLite file. Use a new path for a fresh catalogue |
-| SEED | 1 | Set to 0 for an empty database. Fixtures load only when the events table is empty |
-| ADMIN_EMAIL | admin@passline.local | Initial administrator email |
-| ADMIN_PASSWORD | unset | At least eight characters. Omit to skip admin creation |
+Open [Passline](http://localhost:3000), [Swagger UI](http://localhost:3000/docs/) or the [OpenAPI document](http://localhost:3000/openapi.json). Compose waits for PostgreSQL, applies the migration and starts the app. Stop it with `docker compose down`. The named volume retains the data.
 
-Sample shows start 3–18 days after initialization. The browser shows India time and INR. Saved hearts are shared by users of the same browser profile. Bookings belong to the authenticated account.
+### Local Node development
 
-## Verification
+Use Node 24.16+ and npm. Instead of starting the web container, run the following with the same .env.
+
+```sh
+docker compose up -d --wait db
+npm ci
+npm run migrate
+npm run build
+npm start
+```
+
+In another terminal, run `npm run dev` for Vite hot reload. Vite proxies the API to port 3000. Tests run against a real PostgreSQL instance, so keep the database running. A separate PostgreSQL 16 instance also works. Set DATABASE_URL and grant the test user permission to create disposable schemas.
+
+| Variable | Purpose |
+| --- | --- |
+| DATABASE_URL | Prisma connection string. Defaults in .env.example are for the local development database on port 5438. Compose uses its internal service name |
+| JWT_SECRET | Required. At least 32 random characters, shared across app instances |
+| ADMIN_EMAIL | Initial administrator email, default admin@passline.local |
+| ADMIN_PASSWORD | Optional. Creates the first admin during startup. Subsequent restarts do not reset the password |
+| SEED | Set to 0 to skip fixtures. An empty database otherwise receives nine upcoming events with relative dates |
+| PORT | HTTP port, normally 3000 |
+
+The new database starts independently of the prototype's SQLite file. Earlier demo users and bookings are not imported. The included Compose settings are for local development. Use managed credentials, TLS, backups and durable storage before operating a public service.
+
+## Try the journeys
+
+1. Select **Discover Events** or scroll to the catalogue. Search by venue, filter by category, date, price and availability, or save an event in this browser.
+2. Open an event and choose a ticket count. Sign in or register to review the total and confirm. Open **See your ticket**, then download the PDF.
+3. Scan the QR on a device that can reach the same app origin. A localhost URL only works on the machine running the service. Open **My bookings**, cancel the reservation and check the same QR again.
+4. Sign in with the configured admin identity. Open **Manage** for event counts, total bookings including cancellations, remaining upcoming inventory, attendee lists, editing, adding seats and deletion.
+
+| Details | Review | Checkout | Confirmation |
+| --- | --- | --- | --- |
+| ![Details](screenshots/details.png) | ![Review](screenshots/review.png) | ![Checkout](screenshots/checkout.png) | ![Success](screenshots/confirmation.png) |
+
+| Mobile home | Digital ticket | My bookings | Cancellation |
+| --- | --- | --- | --- |
+| ![Home](screenshots/landing-mobile.png) | ![Ticket](screenshots/ticket.png) | ![Bookings](screenshots/bookings.png) | ![Cancellation](screenshots/cancel.png) |
+
+[Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
+
+## Architecture
+
+- **src/** contains a React SPA using TypeScript, Tailwind, Lucide, React Router, React Hook Form and Zod. TanStack Query handles organizer queries and live ticket verification. The small catalogue is filtered and paginated locally. The API can also filter and paginate for larger clients.
+- **server/app.ts** configures Express, JWT verification, bcrypt, role checks and error responses. Sessions are revocable on logout and expire in seven days. Customer signup cannot assign an admin role. Guest tokens permit only catalogue reads.
+- **server/events.ts** implements the catalogue, inventory and booking transactions. **prisma/** defines PostgreSQL relations, indexes, unique constraints and checks. Admin views include historical events. Public lists contain upcoming events only.
+- **src/ticket.tsx** renders review, checkout, confirmation and PDF tickets. A UUID identifies each booking. The QR status endpoint returns event details, quantity and status without customer identity or price. Treat the QR as private. The verification page refreshes every ten seconds.
+
+### Why the last seat is safe
+
+Each booking transaction locks its event row, checks any previous checkout key, validates the start time and quote, and conditionally decrements inventory only when enough seats remain. The database writes the booking, unit price and total in the same transaction. Amounts are stored in integer paise. A failed insert rolls back the seat change. Repeating a successful request with the same customer, key and payload returns the original record.
+
+Cancellation obtains the same event lock, then conditionally changes **CONFIRMED** to **CANCELLED**. Only the owner can perform that transition, and only before the event starts. Only one competing request can restore the seats. Available inventory cannot exceed capacity. Deletion is soft, preserves cancelled history, reserves the normalized event code and refuses events with confirmed tickets.
+
+## HTTP API
+
+Prefix paths with /api. Send JSON and use `Authorization: Bearer <token>`. Registration and login return a user and a token. The [interactive contract](http://localhost:3000/docs/) lists schemas and parameters.
+
+| Route | Access and inputs |
+| --- | --- |
+| POST /auth/register · POST /auth/login | Email and password, plus name for registration |
+| POST /auth/guest · POST /auth/logout | Read-only discovery token or revoke current account session |
+| GET /events · GET /events/:id | Catalogue list and details |
+| GET /events/search | q, name, venue, category, from, to, minPrice, maxPrice, page and limit. Use inclusive ISO timestamps with offsets and INR amounts |
+| POST /events · PUT /events/:id | Admin create or partial update. Seats can only be set on creation |
+| DELETE /events/:id · POST /events/:id/add-seats | Admin removal or capacity increase with a positive integer seats |
+| POST /events/:id/book | Customer or admin. Positive integer tickets, optional expectedPrice and optional Idempotency-Key header |
+| GET /bookings/me · POST /bookings/:id/cancel | Owner history and cancellation |
+| GET /admin/overview · GET /events/:id/bookings | Admin metrics and attendee list |
+| GET /tickets/:reference | Public status lookup by opaque UUID |
+
+Example event body
+
+```json
+{"code":"BLR-MIC","name":"Open Mic","description":"An evening of new voices.","venue":"Town Hall, Bengaluru","category":"Comedy","date":"2030-12-18T19:00:00+05:30","price":349.50,"seats":80,"image":8}
+```
+
+The image index selects one of 15 bundled photos. Errors contain an error string. Validation returns 400, missing or expired authentication 401, permission failures 403, missing resources 404 and conflicts 409.
+
+## Tests and delivery
 
 ```sh
 npm test
@@ -44,65 +117,18 @@ npx playwright install chromium
 npm run e2e
 ```
 
-On Linux you can use `npx playwright install --with-deps chromium` or provide an installed executable with `CHROMIUM=/usr/bin/chromium npm run e2e`. Set SHOTS=1 to refresh the screenshots. Both suites use disposable disk databases. Browser tests start their own server on an ephemeral port. GitHub Actions runs these checks on push and pull request.
+Use `CHROMIUM=/usr/bin/chromium` for a system browser. Set `SHOTS=1` to update screenshots. Set `CHECK_PDF=1` with Poppler's pdftoppm installed to compare the PDF's QR with the browser QR. Browser tests use their own server and random admin password. Each run migrates an isolated PostgreSQL schema and drops it on completion.
 
-[Recorded test output](docs/test-report.txt) includes 14 passing HTTP tests, the production build and two passing Chromium journeys. The coverage figure applies to app.ts and events.ts. The browser suite exercises startup and UI separately. It checks mobile overflow at 390 pixels, account creation, two-ticket checkout, cancellation, search, favourites, price filtering and all four administrator actions.
+[Measured test output](docs/test-report.txt) · [Implementation plan and research](docs/plan.md) · [GitHub Actions](.github/workflows/check.yml)
 
-## Contract
-
-POST /api/auth/register accepts name, email and password. POST /api/auth/login accepts email and password. Both return a user and an opaque token. Send `Authorization: Bearer <token>` on protected requests. Registered sessions expire after seven days. POST /api/auth/logout revokes a session. POST /api/auth/guest supplies a read-only catalogue token for browsing before sign-in.
-
-| Method and path under /api | Access | Inputs |
-| --- | --- | --- |
-| GET /events | Catalogue | Upcoming events by start time |
-| GET /events/search | Catalogue | q, name, venue, category, from, to, minPrice, maxPrice. Bounds are inclusive ISO timestamps and INR amounts |
-| POST /events | Admin | Event JSON below |
-| PUT /events/:id | Admin | Any editable fields except seats and id |
-| DELETE /events/:id | Admin | Removes a listing without confirmed bookings |
-| POST /events/:id/add-seats | Admin | Positive integer seats |
-| POST /events/:id/book | Account | Positive integer tickets, optional expectedPrice |
-| GET /bookings/me | Account | Most recent first, including cancellations |
-| POST /bookings/:id/cancel | Owner | Before the event begins, once |
-
-```json
-{
-  "code": "BLR-DEMO",
-  "name": "Open Mic",
-  "venue": "Town Hall, Bengaluru",
-  "category": "Comedy",
-  "date": "2030-12-18T19:00:00+05:30",
-  "price": 349.50,
-  "seats": 80,
-  "image": 8
-}
-```
-
-Image is an optional index from 1 to 15. Errors have an error string. Validation returns 400, missing authentication 401, forbidden actions 403, missing records 404 and state conflicts 409.
-
-## Engineering notes
-
-- Express handles HTTP, Zod checks payloads, and prepared SQLite queries store accounts, sessions, inventory and booking history. Passwords use salted scrypt. Only token digests are persisted on the server.
-- A booking acquires a SQLite write transaction, checks the start time and quoted price, decrements available seats conditionally, then writes the booking. An exception rolls back both changes. Totals are recorded in integer paise. Cancellation checks ownership, status and time under the same lock before restoring seats.
-- Event codes are trimmed and uppercased. Soft deletion preserves history and reserves codes. Confirmed bookings block deletion. Capacity is capped at ten million seats including confirmed tickets. Clients cannot overwrite inventory through event edits.
-- The SPA filters a small catalogue locally and refreshes every 30 seconds and after mutations. The API independently supports combined filters. For a larger catalogue, move the UI to paginated server queries. Before public production use, plan HTTPS, session storage hardening, throttling, backups, idempotent retries and operational monitoring. SQLite here targets a single persistent host.
-- Git history records failing tests, implementations and corrections. The first catalogue implementation commit was labelled green prematurely. Two failures remained until the next fix removed the read-only ID from validation and isolated the duplicate-code test.
-
-## Screenshots
-
-| Mobile discovery | Ticket selector | Booking history |
-| --- | --- | --- |
-| ![Mobile](docs/mobile.png) | ![Reserve](docs/reserve.png) | ![History](docs/bookings.png) |
-
-![Organizer controls](docs/manage.png)
-
-## References
-
-[SQLite transaction modes](https://sqlite.org/lang_transaction.html) informed the write-lock choice. [RETURNING](https://www.sqlite.org/lang_returning.html) supports returning the changed record without another lookup. The [W3C dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) informed the native modal implementation. [Eventbrite Bengaluru](https://www.eventbrite.com/d/india--bengaluru/events/) was a discovery reference. Photos come from [Unsplash](https://unsplash.com/license). Line N in [the photo list](docs/photos.txt) identifies public/N.jpg at https://images.unsplash.com/photo-{id}. Inter is distributed through Fontsource and icons through Lucide.
+Vitest measures modules imported by Supertest and React Testing Library. Browser-only screens and startup are exercised separately by Playwright and excluded from those percentages. CI builds the project and runs both suites. Successful main pushes also package the Docker image as a short-lived workflow artifact. Public hosting is not configured.
 
 ## My AI Usage
 
-OpenAI image generation produced the homepage invitation artwork. OpenAI Codex was the development agent for this session. It read the supplied assessment, looked up references, wrote the tests and implementation, selected demo imagery, ran the browser checks, inspected screenshots, corrected defects, prepared documentation and created the commits. This was substantial AI authorship across the stack. The user provided the goals and assessment materials.
+OpenAI Codex read the brief, researched event platforms, wrote tests and application code, ran PostgreSQL and browser checks, reviewed screenshots, fixed defects and prepared this repository. OpenAI image generation produced the invitation artwork. This was substantial AI authorship across the stack. The prompts directory contains supplied text and a manual copy of the visible conversation because the workspace lacked a native export. Personal contact information and private preview identifiers are redacted for publication.
 
-The most useful feedback came from running tests against a real database. One example was a capacity check that ignored previously reserved tickets. A failing regression test demonstrated why the constraint had to include both available and booked seats. The premature green commit also shows why a commit label alone is weak evidence. Review the diff and rerun the checks. A candidate should personally review and understand this work before submission.
+Running the generated tests against real services exposed mistakes that visual inspection missed. One early implementation let organizers increase available seats without counting previously sold tickets. Cancelling later could then exceed the limit. A regression test led to explicit capacity accounting. An early catalogue commit also claimed green before two failures were fixed in the following commit. Re-running tests provided stronger evidence than relying on the commit label.
 
-The prompts directory contains the supplied texts and a manual copy of the user-facing Codex conversation. No native chat export was available in this workspace.
+The candidate should review the code and be able to explain these choices. Before a public rollout, prioritize rate limiting, stronger browser token storage, monitoring and a deployment-specific admission policy. Saved hearts are local to a browser profile. Community cards are category shortcuts.
+
+The event catalogue uses [Unsplash](https://unsplash.com/license) photos. Line N in [photos.txt](docs/photos.txt) identifies public/N.jpg at https://images.unsplash.com/photo-{id}. Inter is distributed through Fontsource. Research references are listed in the implementation plan.
