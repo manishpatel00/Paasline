@@ -1,0 +1,215 @@
+Act as an advanced developer and advanced thinking. Relevant skill used to build complete assessment and give final submission. Deep read and deep test and deep review and then audit then final review and then fix test and finalize the solution and first approach the problem statement and instruction read to build the complete assessment and relevant skill used to build complete and deep research skill used and relevant GitHub skills and advanced developer thinking approach used to build complete and first implementation plan then build the complete and relevant design implementations and approach to the solution of this problem statement and deep research to improve fix test audit and finalize the solution. 
+
+Software Craftsperson Apprentice Job Description
+
+About Us
+We are a company where the ‘HOW’ of building software is just as important as the
+‘WHAT.’ We partner with large organizations to modernize legacy codebases and
+collaborate with startups to launch MVPs, scale, or act as extensions of their teams.
+Guided by Software Craftsmanship values and eXtreme Programming Practices, we
+deliver high-quality, reliable software solutions tailored to our clients' needs.
+We thrive to:
+• Bring our clients' dreams to life by being their trusted engineering partners,
+crafting innovative software solutions.
+• Challenge offshore development stereotypes by delivering exceptional quality,
+and proving the value of craftsmanship.
+• Empower clients to deliver value quickly and frequently to their end users.
+• Ensure long-term success for our clients by building reliable, sustainable, and
+impactful solutions.
+• Raise the bar of software craft by setting a new standard for the community.
+
+Our Core Values
+• Quality with Pragmatism: We aim for excellence with a focus on practical
+solutions.
+• Extreme Ownership: We own our work and its outcomes fully.
+• Proactive Collaboration: Teamwork elevates us all.
+• Pursuit of Mastery: Continuous growth drives us.
+• Effective Feedback: Honest, constructive feedback fosters improvement.
+• Client Success: Our clients’ success is our success.
+
+Internship Overview
+If you’re a Software Craftsperson who takes pride in clean, test-driven code and
+believes in Extreme Programming principles, we’d love to meet you. At Incubyte, we’re a
+DevOps organization where developers own the entire
+
+• A keen interest in learning technologies like Bootstrap, JavaScript, HTML5,
+CSS3, Python, and Angular.D
+• Comfort or curiosity around AI-assisted development tools (e.g., Claude Code,
+GitHub Copilot), used thoughtfully alongside strong testing discipline.
+• Foundational knowledge of object-oriented programming, data structures,
+algorithms, and software engineering methodologies.
+• Familiarity or willingness to learn Agile and Extreme Programming
+methodologies in a continuous deployment environment.
+• Curiosity to explore tools and technologies like web server ecosystems,
+relational DBMS, CI tools (e.g., Jenkins, Hudson, Bamboo), web frameworks,
+front-end technologies, complexity analysis, and performance optimization.
+• Basic understanding of source control, bug tracking systems, and how to write
+user stories or create technical documentation.
+
+Benefits
+What We Offer
+• Dedicated Learning & Development Budget: Fuel your growth with a budget
+dedicated solely to learning.
+• Conference Talks Sponsorship: Amplify your voice! If you’re speaking at a
+conference, we’ll fully sponsor and support your talk.
+• Cutting-Edge Projects: Work on exciting projects with the latest AI technologies
+• Employee-Friendly Leave Policy: Recharge with ample leave options designed
+for a healthy work-life balance.
+• Comprehensive Medical & Term Insurance: Full coverage for you and your
+family’s peace of mind.
+• And More: Extra perks to support your well-being and professional growth.
+
+Work Environment
+• Remote-First Culture: At Incubyte, we thrive on a culture of structured flexibility
+— while you have control over where and how you work, everyone commits to a
+consistent rhythm that supports their team during core working hours for smooth
+collaboration and timely project delivery. By striking the perfect balance between
+freedom and responsibility, we enable ourselves to deliver high-quality
+
+standards our customers recognize us by. With asynchronous tools and push for
+active participation, we foster a vibrant, hands-on environment where each team
+member’s engagement and contributions drive impactful results.
+• Work-In-Person: Twice a year, we come together for two-week sprints to
+collaborate in person, foster stronger team bonds, and align on goals.
+Additionally, we host an annual retreat to recharge and connect as a team. All
+travel expenses are covered.
+• Proactive Collaboration: Collaboration is central to our work. Through daily pair
+programming sessions, we focus on mentorship, continuous learning, and
+shared problem-solving. This hands-on approach keeps us innovative and
+aligned as a team.
+
+Incubyte is an equal opportunity employer. We celebrate diversity and are committed to
+creating an inclusive environment for all employees.
+
+
+Incubyte | Software Craftsperson Apprenticeship – Assessment Form
+Congratulations on being shortlisted for the next step of the Incubyte Software Craftsperson Apprenticeship selection process.
+Please complete this form and submit all the required details along with your assessment response.
+Submission Deadline: 13th December, 10:00 PM IST.
+Ensure that the information provided is accurate and that all links shared are accessible.
+For any queries or clarifications, please reach out to us at hiring@incubyte.co.
+Please note that all fields marked with an asterisk (*) are mandatory.
+[personal email redacted] [Switch account](https://accounts.google.com/AccountChooser?continue=https://docs.google.com/forms/d/e/1FAIpQLScDN55NKKVnnVQkPQ9hxgoYeRpdRvWS3io501muZa7ngHzmnw/viewform?usp%3Dsend_form&service=wise)
+ 
+Draft saved
+The name, email, and photo associated with your Google account will be recorded when you upload files and submit this form
+* Indicates required question
+Full Name*
+E-mail*
+Contact Number*
+  Diploma/Bachelor's CGPI  *
+Post Graduation CGPI
+  GitHub Profile Link  *
+Assessment Submission Link  (git hub or git bundle link of the assessment)*
+Any Other Relevant Link (Link relevant to assessment as in demo link etc.)  
+Show us one function, class, file or project you've written that you're proud of (git hub link). Why are you proud of it, and what would you still improve?
+*
+A feature works on your laptop but fails for 1 in 20 users in production, and there are no error messages. How would you investigate?*
+You're given a task in a language or framework you have never used, and it's due in 3 days. Describe how you'd spend the first day.*
+  Resume  *
+Upload 1 supported file: PDF or document. Max 100 MB.
+Manish.pdf
+Never submit passwords through Google Forms.
+This content is neither c
+
+reated nor endorsed by Google. - Contact form owner - [Terms of Service](https://policies.google.com/terms) - [Privacy Policy](https://policies.google.com/privacy)
+Does this form look suspicious? [Report](https://docs.google.com/forms/u/0/d/e/1FAIpQLScDN55NKKVnnVQkPQ9hxgoYeRpdRvWS3io501muZa7ngHzmnw/abuse)
+[ Forms](https://www.google.com/forms/about/?utm_source=product&utm_medium=forms_logo&utm_campaign=forms)
+
+
+None selected
+
+[Skip to content](https://mail.google.com/mail/u/0/)
+[Using Gmail with screen readers](https://mail.google.com/mail/u/0/)
+1 of 16,019
+Last Day to Submit: Software Craftsperson Apprenticeship Assessment | Incubyte
+Inbox
+Due today (Dec 13) - Submit assessment form
+
+Incubyte Hiring Team <hiring@incubyte.co>
+12:27 PM (29 minutes ago)
+to me
+
+Hi Manish Kumar,
+
+Today is the last day to submit your assessment. The submission form closes tonight, 13th December 2026, at 10:00 PM IST, and we won't be able to accept submissions after that. If you haven't submitted yet, please make sure you do so before the deadline.
+
+A quick note on the tech stack: there's no fixed tech stack for the assessment. You can complete it in any language or framework you're comfortable with. We're more interested in your approach, your thinking and the quality of your solution than in the stack you choose.
+
+- Job Description: For details about the role, stipend, responsibilities and location, please refer to the [Software Craftsperson Apprenticeship Job Description](https://drive.google.com/file/d/1K4OURj6Zkt5MPm2tYGdkazFcOF_FaN49/view?usp=sharing).
+- FAQs: Answers to the questions asked during the talk are in the [Incubyte Pre-Placement Talk FAQ](https://drive.google.com/file/d/16K41vTQ96NzyTrzGdbOph4ecxp9UVBBF/view?usp=sharing).
+
+Assessment Details
+
+- Assessment Link: [Assessment Link](https://drive.google.com/file/d/1x8nSpj2sd33phGl0xCqrxhf4jz1_SXQr/view?usp=sharing)
+- Submission Form: [Form Link](https://forms.gle/DJWQJkLJSkimkq5RA)
+- Deadline: Today, 13th December 2026, 10:00 PM IST
+
+Next Steps
+
+The interview process will begin once the assessment submissions have been reviewed. Our HR team will contact shortlisted candidates with details of the interview process.
+
+If you've already submitted, thank you! You can ignore this email.
+
+Best regards,
+Incubyte
+
+
+
+
+
+Disclaimer: "At Incubyte, our clients' security is the highest priority for us. Therefore, we work towards ensuring that emails are error and virus-free. However, despite this, full security cannot be guaranteed as the data included in emails could be infected, intercepted, or corrupted. Therefore, the recipient should check the email for threats using relevant software as the sender does not accept liability for any damage inflicted by viewing the content of this email. "
+chatgpt. Press tab to insert.
+
+
+
+Incubyte pre-placement talk FAQ
+1. How will the assessment be evaluated, and what makes a strong submission?
+Assessments are reviewed by our developers, supported by internal tools.
+What makes a strong submission:
+We tell you what to build; it's up to you to make the HOW as strong as possible, and we
+evaluate it very closely. Avoid dumping or copy-pasting code, as it's easy to spot.
+A live deployment and a CI/CD pipeline are good to have and can help your submission
+stand out.
+A clear folder structure, well-organized code, clean code and SOLID principles are
+always a plus.
+2. What happens after the call, and how will we get the assessment?
+The assessment has been shared with you by email, and the deadline is 13th December, 10
+PM. We will review all submissions, and if yours is shortlisted, we will reach out to you for
+the next rounds.
+3. How long does hiring take?
+We aim to complete the process within 10–15 days.
+4. How many openings are there?
+We have around 5–10 openings.
+5. What happens in the technical rounds? Is there a DSA round?
+There is no dedicated DSA round. If the interviewer sees that you're strong in DSA, or you
+ask for it, they may include it. Otherwise, the interview is tailored to your resume and
+projects, along with some basics we expect every candidate to know.
+6. What is the craft round?
+The craft round looks at your thought process: how you approach a problem, what
+questions you ask about a requirement, and how much you care about what you build.
+7. Are travel and accommodation covered for the in-person bootcamp?
+The bootcamp (in-person training) will take place in Ahmedabad. We will cover your travel
+expenses both ways, while accommodation will need to be arranged and covered by you.
+8. Do interns work on real projects or only practice ones?
+
+1 / 2
+
+Yes. Once the training is complete, interns work on real projects.
+9. How are interns assigned to projects and mentors?
+It depends on the feedback we receive at the end of the one-month training. We also ask
+interns about their preferences, and based on both, they are assigned to a project and
+mentors.
+10. What qualities lead to a full-time offer after the internship?
+How well you align with the values we shared, and how you perform during the training
+and across the six-month internship.
+11. Is there a standard process for building a new feature?
+Each team follows its own SOP, but every team works by Incubyte's shared values.
+12. Can freshers challenge senior people and suggest better approaches?
+Absolutely. Our seniors are happy to be challenged, and we strongly encourage it. If you
+believe your approach is better, go for it.
+13. How is the role of a software craftsperson changing now that AI writes code?
+The focus has shifted from syntax to the human touch. Writing code is no longer the hard
+part; what matters is understanding why you write it a certain way and why you choose
+one option over another. It's about thinking with a product mindset and finding better
+approaches while staying pragmatic.
