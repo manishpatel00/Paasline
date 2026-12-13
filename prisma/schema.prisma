@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum Status {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(CUSTOMER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  bookings     Booking[]
+}
+
+model Session {
+  id      String   @id @default(uuid())
+  userId  Int
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires DateTime
+
+  @@index([expires])
+}
+
+model Event {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique @map("eventCode")
+  name        String
+  description String    @default("")
+  venue       String
+  category    String
+  date        DateTime  @map("eventDate") @db.Timestamptz(3)
+  cents       Int       @map("ticketPrice")
+  seats       Int       @map("availableSeats")
+  capacity    Int
+  image       Int       @map("coverImage")
+  deleted     Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  bookings    Booking[]
+
+  @@index([deleted, date, id])
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  reference String   @unique @default(uuid()) @map("bookingReference")
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  eventId   Int
+  event     Event    @relation(fields: [eventId], references: [id])
+  tickets   Int
+  unit      Int      @map("ticketPriceSnapshot")
+  total     BigInt   @map("totalPrice")
+  bookedAt  DateTime @default(now()) @db.Timestamptz(3)
+  status    Status   @default(CONFIRMED)
+  key       String?
+
+  @@unique([userId, key])
+  @@index([eventId, status])
+  @@index([userId, id])
+}

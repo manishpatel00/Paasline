@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: passline
+      POSTGRES_USER: passline
+      POSTGRES_PASSWORD: passline
+    ports: ["127.0.0.1:5438:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U passline"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://passline:passline@db:5432/passline
+      JWT_SECRET: ${JWT_SECRET:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@passline.local}
+      SEED: ${SEED:-1}
+    ports: ["3000:3000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres:
