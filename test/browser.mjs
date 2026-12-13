@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import jsQR from "jsqr";import {PNG} from "pngjs";import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 const browser = await chromium.launch(
   process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {},
@@ -22,7 +23,7 @@ try {
   await page.waitForLoadState("networkidle");
   const shot = async (name) => {
     if (process.env.SHOTS)
-      await page.screenshot({ path: "docs/" + name + ".png" });
+      await page.screenshot({ path: "screenshots/" + name + ".png" });
   };
   await page.setViewportSize({ width: 1440, height: 815 });
   await shot("landing");
@@ -46,24 +47,52 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await shot("mobile");
+  await click("Next page")
+  assert.equal(await page.locator('article').count(),3)
+  assert(await page.getByRole('button',{name:'Sold out'}).isDisabled())
   await click("Comedy");
   assert.equal(await page.locator("article").count(), 1);
   await click("All events");
   await click("Book tickets");
+  await shot("details")
+  await click("Sign in to book")
   await click("Create account");
   await fill("Full name", "Sam Lee");
   await fill("Email", "sam" + Date.now() + "@example.net");
   await fill("Password", "booking-test");
   await click("Sign up");
   await click("Add ticket");
-  await shot("reserve");
+  await click("Book tickets")
+  await shot("review")
+  await click("Continue to checkout")
+  await shot("checkout")
   await click("Confirm booking");
+  await page.getByText('Booking confirmed',{exact:true}).waitFor()
+  await shot("confirmation")
+  await click('See your ticket')
+  const qr=page.getByAltText("Booking QR code")
+  await qr.waitFor()
+  const {data,width,height}=PNG.sync.read(await qr.screenshot())
+  const code=jsQR(new Uint8ClampedArray(data),width,height)
+  assert(code)
+  const verify=await browser.newPage()
+  await verify.goto(code.data)
+  await verify.getByText("Valid ticket",{exact:true}).waitFor()
+  await shot("ticket")
+  const downloading=page.waitForEvent('download')
+  await click("Download ticket")
+  const download=await downloading
+  assert.equal(readFileSync(await download.path()).subarray(0,4).toString(),'%PDF')
   await click("View my bookings");
   await page.getByText("Confirmed", { exact: true }).waitFor();
   await shot("bookings");
   await click("Cancel booking");
-  await click("Yes, cancel");
+  await shot("cancel");await click("Yes, cancel");
   await page.getByText("Cancelled", { exact: true }).waitFor();
+  await verify.reload()
+  await verify.getByText("Ticket cancelled",{exact:true}).waitFor()
+  await verify.close()
+  console.log("PASS scanned QR, downloaded PDF and verified revocation")
   console.log("PASS mobile discovery, registration, booking, cancellation");
   await click("Sam");
   await click("Sign out");
@@ -84,6 +113,10 @@ try {
   await fill("Password", process.env.ADMIN_PASSWORD);
   await page.locator("dialog button.primary").click();
   await click("Manage");
+  await page.getByText('Total bookings').waitFor()
+  await page.locator('tr').filter({hasText:'Soundwave Festival'}).getByRole('button',{name:'Bookings'}).click()
+  await page.getByText('Sam Lee').waitFor()
+  await click('Close')
   await click("Add event");
   await fill("Event name", "Demo");
   await fill("Code", "DEMO" + Date.now());

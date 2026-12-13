@@ -1,14 +1,10 @@
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { once } from "node:events";
 import { randomBytes } from "node:crypto";
-const dir = mkdtempSync(tmpdir() + "/pass-browser-");
 const password = randomBytes(16).toString("hex");
 const server = spawn(process.execPath, ["--import", "tsx", "server/main.ts"], {
   env: {
     ...process.env,
-    DB_FILE: dir + "/test.db",
     ADMIN_EMAIL: "admin@passline.local",
     ADMIN_PASSWORD: password,
     SEED: "1",
@@ -29,5 +25,4 @@ try {
   server.kill();
   if (server.exitCode === null && server.signalCode === null)
     await once(server, "exit");
-  rmSync(dir, { recursive: true });
 }
