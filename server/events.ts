@@ -56,7 +56,43 @@ export function catalogue(app:Express,db:DatabaseSync,clock:()=>number,admin:Req
  })
  app.delete('/api/events/:id',admin,(req,res)=>{
  find(req.params.id)
- db.prepare('UPDATE events SET deleted=1 WHERE id=?').run(req.params.id)
+ if(!db.prepare("UPDATE events SET deleted=1 WHERE id=? AND NOT EXISTS(SELECT 1 FROM bookings WHERE eventId=events.id AND status='confirmed')").run(req.params.id).changes)throw new Problem(409,'Events with confirmed bookings cannot be deleted')
  res.sendStatus(204)
+ })
+ db.exec(`CREATE TABLE IF NOT EXISTS bookings(id INTEGER PRIMARY KEY,userId INTEGER NOT NULL REFERENCES users,eventId INTEGER NOT NULL REFERENCES events,tickets INTEGER CHECK(tickets>0),totalCents INTEGER NOT NULL,bookedAt TEXT,status TEXT DEFAULT 'confirmed' CHECK(status IN ('confirmed','cancelled')));
+ CREATE INDEX IF NOT EXISTS byUser ON bookings(userId,id);
+ CREATE INDEX IF NOT EXISTS byEvent ON bookings(eventId,status);`)
+ // Keep all work synchronous while the connection owns the write lock.
+ function transaction<T>(work:()=>T){
+ db.exec('BEGIN IMMEDIATE')
+ try{const result=work();db.exec('COMMIT');return result}
+ catch(err){db.exec('ROLLBACK');throw err}
+ }
+ app.post('/api/events/:id/book',(req,res)=>{
+ const {tickets,expectedPrice}=z.object({tickets:count,expectedPrice:price.optional()}).parse(req.body)
+ const booking=transaction(()=>{
+ const id=req.params.id,e=find(id),at=now()
+ if(String(e.date)<=at)throw new Problem(409,'Event has already started')
+ if(expectedPrice!==undefined&&e.price!==expectedPrice)throw new Problem(409,'Price changed. Please review the new price.')
+ const row=db.prepare('UPDATE events SET seats=seats-? WHERE id=? AND seats>=? RETURNING cents').get(tickets,id,tickets)
+ if(!row)throw new Problem(409,'Not enough seats available')
+ return db.prepare('INSERT INTO bookings(userId,eventId,tickets,totalCents,bookedAt) VALUES(?,?,?,?,?) RETURNING id,tickets,totalCents/100.0 total,bookedAt,status').get(res.locals.user.id,id,tickets,Number(row.cents)*tickets,at)
+ })
+ res.status(201).json(booking)
+ })
+ app.get('/api/bookings/me',(_,res)=>{
+ res.json(db.prepare(`SELECT b.id,eventId,tickets,totalCents/100.0 total,bookedAt,status,name,venue,category,date,image,code FROM bookings b JOIN events e ON e.id=b.eventId WHERE userId=? ORDER BY b.id DESC`).all(res.locals.user.id))
+ })
+ app.post('/api/bookings/:id/cancel',(req,res)=>{
+ const booking=transaction(()=>{
+ const row=db.prepare('SELECT b.*,e.date FROM bookings b JOIN events e ON b.eventId=e.id WHERE b.id=?').get(req.params.id)
+ if(!row)throw new Problem(404,'Booking not found')
+ if(row.userId!==res.locals.user.id)throw new Problem(403,'Only the owner can cancel')
+ if(row.status==='cancelled')throw new Problem(409,'Already cancelled')
+ if(String(row.date)<=now())throw new Problem(409,'Event has already started')
+ db.prepare('UPDATE events SET seats=seats+? WHERE id=?').run(row.tickets,row.eventId)
+ return db.prepare("UPDATE bookings SET status='cancelled' WHERE id=? RETURNING id,status").get(row.id)
+ })
+ res.json(booking)
  })
 }
