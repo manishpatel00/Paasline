@@ -42,6 +42,9 @@ try {
     .locator(".directory")
     .getByRole("button", { name: "Music", exact: true })
     .click();
+  await page
+    .getByRole("button", { name: "Music", pressed: true, exact: true })
+    .waitFor();
   assert.equal(await page.locator("article").count(), 3);
   await page.goBack();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -52,6 +55,7 @@ try {
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot("landing-mobile");
   await click("Discover Events");
+  await page.getByRole("navigation").waitFor();
   await page.getByText("Indie Nights").first().waitFor();
   await page.setViewportSize({ width: 1440, height: 1040 });
   await shot("discover");
@@ -59,9 +63,13 @@ try {
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await shot("mobile");
   await click("Next page");
+  await page.getByRole("button", { name: "Sold out" }).waitFor();
   assert.equal(await page.locator("article").count(), 3);
   assert(await page.getByRole("button", { name: "Sold out" }).isDisabled());
   await click("Comedy");
+  await page
+    .getByRole("button", { name: "Comedy", pressed: true, exact: true })
+    .waitFor();
   assert.equal(await page.locator("article").count(), 1);
   await click("All events");
   await click("Book tickets");
@@ -135,6 +143,7 @@ try {
   assert.equal(await page.locator("article").count(), 1);
   await click("Save Bengaluru Tech Summit");
   await click("Saved");
+  await page.getByRole("heading", { name: "Saved events" }).waitFor();
   await page.getByText("Bengaluru Tech Summit").waitFor();
   await click("Filters");
   await fill("Max price (₹)", "500");
