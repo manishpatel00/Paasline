@@ -148,7 +148,7 @@ export function catalogue(
     find(req.params.id);
     const row = db
       .prepare(
-        "UPDATE events SET seats=seats+? WHERE id=? AND seats+?<=10000000 RETURNING " +
+        "UPDATE events SET seats=seats+? WHERE id=? AND seats+?+(SELECT coalesce(sum(tickets),0) FROM bookings WHERE eventId=events.id AND status='confirmed')<=10000000 RETURNING " +
           fields,
       )
       .get(seats, req.params.id, seats);

@@ -16,7 +16,14 @@ const api = request(app),
 const person = { name: "Jane", email: "Jane@example.org", password };
 let admin: string, user: string;
 before(async () => {
-  user="Bearer "+(await api.post("/api/auth/register").send({...person,email:"customer@example.org"}).expect(201)).body.token
+  user =
+    "Bearer " +
+    (
+      await api
+        .post("/api/auth/register")
+        .send({ ...person, email: "customer@example.org" })
+        .expect(201)
+    ).body.token;
   await createUser({ ...person, email: "team@test.com" }, "admin");
   admin =
     "Bearer " +
@@ -49,7 +56,10 @@ test("login validates credentials and payload", async () => {
     .post("/api/auth/register")
     .send({ ...person, password: "short" })
     .expect(400);
-  await api.post("/api/auth/login").send({...person,email:"customer@example.org"}).expect(200);
+  await api
+    .post("/api/auth/login")
+    .send({ ...person, email: "customer@example.org" })
+    .expect(200);
 });
 test("events require login and only admins may change inventory", async () => {
   await api.get("/api/events").expect(401);
@@ -85,15 +95,14 @@ const remove = (id: number) =>
   api.delete("/api/events/" + id).set("Authorization", admin);
 const seats = async () =>
   (await get()).body.find((e: any) => e.code === "LIVE").seats;
-let id:number
-const start=now
-beforeEach(async()=>{
- now=start
- db.exec("DELETE FROM bookings; DELETE FROM events")
- id=(await post("events",{...event,seats:5}).expect(201)).body.id
-})
+let id: number;
+const start = now;
+beforeEach(async () => {
+  now = start;
+  db.exec("DELETE FROM bookings; DELETE FROM events");
+  id = (await post("events", { ...event, seats: 5 }).expect(201)).body.id;
+});
 test("create and edit reject duplicate codes even with different case", async () => {
-
   await post("events", { ...event, code: " live " }).expect(409);
   const other = (await post("events", { ...event, code: "B" }).expect(201)).body
     .id;
@@ -177,27 +186,41 @@ test("guest access permits discovery only", async () => {
   await post("events/1/book", { tickets: 1 }, token).expect(403);
   await get("bookings/me", token).expect(403);
 });
-test('price mismatch rejects without deducting seats',async()=>{
- await post('events/'+id+'/book',{tickets:1,expectedPrice:9},user).expect(409)
- assert.equal(await seats(),5)
-})
-test('capacity accounts for existing tickets even before they are returned',async()=>{
- const b=await book(5).expect(201)
- await post('events/'+id+'/add-seats',{seats:10000000}).expect(409)
- await cancel(b.body.id).expect(200)
- assert.equal(await seats(),5)
-})
-test('malformed prices and inverted search ranges are rejected',async()=>{
- for(const price of [-1,1.111,'10'])await update(id,{price}).expect(400)
- await get('events/search?minPrice=5&maxPrice=1').expect(400)
-})
-test('session survives reopening the database and logout revokes it',async()=>{
- const token='Bearer '+(await post('auth/login',{email:'customer@example.org',password})).body.token
- const second=createApp(dir+'/test.db',()=>now)
- try{await request(second.app).get('/api/events').set('Authorization',token).expect(200)}
- finally{second.db.close()}
- await post('auth/logout',{},token).expect(204)
- await get('events',token).expect(401)
- now+=7*86400000
- await get().expect(401)
-})
+test("price mismatch rejects without deducting seats", async () => {
+  await post(
+    "events/" + id + "/book",
+    { tickets: 1, expectedPrice: 9 },
+    user,
+  ).expect(409);
+  assert.equal(await seats(), 5);
+});
+test("capacity accounts for existing tickets even before they are returned", async () => {
+  const b = await book(5).expect(201);
+  await post("events/" + id + "/add-seats", { seats: 10000000 }).expect(409);
+  await cancel(b.body.id).expect(200);
+  assert.equal(await seats(), 5);
+});
+test("malformed prices and inverted search ranges are rejected", async () => {
+  for (const price of [-1, 1.111, "10"])
+    await update(id, { price }).expect(400);
+  await get("events/search?minPrice=5&maxPrice=1").expect(400);
+});
+test("session survives reopening the database and logout revokes it", async () => {
+  const token =
+    "Bearer " +
+    (await post("auth/login", { email: "customer@example.org", password })).body
+      .token;
+  const second = createApp(dir + "/test.db", () => now);
+  try {
+    await request(second.app)
+      .get("/api/events")
+      .set("Authorization", token)
+      .expect(200);
+  } finally {
+    second.db.close();
+  }
+  await post("auth/logout", {}, token).expect(204);
+  await get("events", token).expect(401);
+  now += 7 * 86400000;
+  await get().expect(401);
+});

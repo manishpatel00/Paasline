@@ -116,16 +116,14 @@ export function createApp(file: string, clock = Date.now) {
     }
     const status = err.status ?? 500;
     if (status === 500) console.error(err);
-    res
-      .status(status)
-      .json({
-        error:
-          err instanceof Problem
-            ? err.message
-            : status === 500
-              ? "Internal error"
-              : "Invalid request",
-      });
+    res.status(status).json({
+      error:
+        err instanceof Problem
+          ? err.message
+          : status === 500
+            ? "Internal error"
+            : "Invalid request",
+    });
   };
   app.use(errors);
   return { app, db, createUser };

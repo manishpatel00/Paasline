@@ -49,6 +49,9 @@ if (
   }
 }
 app.use(express.static("dist"));
-app.listen(Number(process.env.PORT || 3000), "0.0.0.0", () =>
-  console.log("Passline ready"),
+const server = app.listen(Number(process.env.PORT || 3000), "0.0.0.0", () =>
+  console.log(
+    "Passline ready",
+    (server.address() as import("node:net").AddressInfo).port,
+  ),
 );

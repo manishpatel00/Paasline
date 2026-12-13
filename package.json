@@ -1,16 +1,15 @@
 {
   "name": "passline",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Passline event discovery and ticket booking",
   "scripts": {
     "test": "tsx --test test/*.ts",
     "build": "tsc && vite build",
-    "start": "tsx server/main.ts"
+    "start": "tsx server/main.ts",
+    "e2e": "node test/e2e.mjs",
+    "coverage": "node --import tsx --experimental-test-coverage --test-coverage-include=\"server/*.ts\" --test test/*.ts",
+    "dev": "vite"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -34,5 +33,8 @@
     "prettier": "^3.10.2",
     "supertest": "^7.3.2",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24.16"
   }
 }

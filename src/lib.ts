@@ -52,7 +52,11 @@ export async function api(
   };
   if (!path.startsWith("auth/") || path === "auth/logout") {
     const session = JSON.parse(localStorage.session || "null");
-    guest ??= session ? undefined : api("auth/guest", {});
+    if (!session)
+      guest ??= api("auth/guest", {}).catch((err) => {
+        guest = undefined;
+        throw err;
+      });
     headers.Authorization = "Bearer " + (session ?? (await guest!)).token;
   }
   const r = await fetch("/api/" + path, {

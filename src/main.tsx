@@ -102,7 +102,7 @@ function App() {
     localStorage.saved = JSON.stringify(next);
     save(next);
   }
-  const e = selected!;
+  const e = (events.find((item) => item.id === selected?.id) ?? selected)!;
   async function submit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     if (busy) return;
@@ -445,7 +445,10 @@ function App() {
                     </div>
                   </div>
                   <strong>Total · {money(qty * e.price)}</strong>
-                  <button className="primary" disabled={started(e.date)}>
+                  <button
+                    className="primary"
+                    disabled={started(e.date) || qty > e.seats}
+                  >
                     Confirm booking
                   </button>
                 </>
