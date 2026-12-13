@@ -27,7 +27,19 @@ import { Modal, FilterFields, EventFields } from "./forms";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
 
+import { Landing } from "./landing";
+import "./landing.css";
+function route() {
+  const hash = location.hash.slice(1);
+  return (
+    ["Discover", "My bookings", "Saved", "Manage"].find(
+      (tab) => encodeURIComponent(tab) === hash,
+    ) || "Home"
+  );
+}
 const titles = {
+  organizer: "Create an event",
+  install: "Get Passline",
   login: "Sign in",
   register: "Create account",
   book: "Book tickets",
@@ -47,7 +59,7 @@ function App() {
   );
   const [events, list] = useState<EventItem[]>([]),
     [bookings, orders] = useState<Booking[]>([]);
-  const [page, navigate] = useState("Discover"),
+  const [page, navigate] = useState(route),
     [mode, modal] = useState<Mode | null>(null);
   const [selected, select] = useState<EventItem>(),
     [booking, setBooking] = useState<Booking>();
@@ -90,7 +102,28 @@ function App() {
     fail("");
     modal(m);
   }
-  function go(dest: string) {
+  const [initialCategory, category] = useState<string>(
+    history.state?.group ?? "All events",
+  );
+  useEffect(() => {
+    function back() {
+      open(null);
+      navigate(route());
+      category(history.state?.group ?? "All events");
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  function go(dest: string, group = "All events") {
+    history.pushState(
+      { group },
+      "",
+      location.pathname +
+        (dest === "Home" ? "" : "#" + encodeURIComponent(dest)),
+    );
+    category(group);
+    if (page === "Home") filter({});
     open(null);
     navigate(dest);
     window.scrollTo(0, 0);
@@ -124,6 +157,8 @@ function App() {
             open("book", e);
             return;
           }
+          if (page === "Home")
+            go(result.user.role === "admin" ? "Manage" : "Discover");
           break;
         }
         case "account":
@@ -189,167 +224,210 @@ function App() {
   ] as const;
   return (
     <>
-      <header>
-        <div className="wrap bar">
-          <button className="brand" onClick={() => go("Discover")}>
-            <svg width="37" height="37" viewBox="0 0 40 40" fill="none">
-              <g transform="rotate(-16 20 20)">
-                <rect
-                  x="2"
-                  y="6"
-                  width="31"
-                  height="23"
-                  rx="6"
-                  fill="#b298ff"
-                />
-                <path
-                  d="M8 12h26q4 0 4 4v4a4 4 0 0 0 0 8v3q0 4-4 4H8q-4 0-4-4v-3a4 4 0 0 0 0-8v-4q0-4 4-4"
-                  fill="#6939f5"
-                />
-                <path
-                  d="M26 15v17"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="3 3"
-                />
-              </g>
-            </svg>
-            Passline
-          </button>
-          <nav>
-            {tabs.map(([name, Icon]) => (
-              <button
-                key={name}
-                className={page === name ? "active" : ""}
-                onClick={() => go(name)}
-              >
-                <Icon />
-                {name}
+      {page === "Home" ? (
+        <Landing
+          events={events}
+          name={session?.user.name}
+          account={() => open(session ? "account" : "login")}
+          create={() => open(admin ? "add" : "organizer")}
+          discover={(group) => go("Discover", group)}
+          book={(item) => open(session ? "book" : "login", item)}
+          install={() => open("install")}
+        />
+      ) : (
+        <>
+          <header>
+            <div className="wrap bar">
+              <button className="brand" onClick={() => go("Home")}>
+                <svg width="37" height="37" viewBox="0 0 40 40" fill="none">
+                  <g transform="rotate(-16 20 20)">
+                    <rect
+                      x="2"
+                      y="6"
+                      width="31"
+                      height="23"
+                      rx="6"
+                      fill="#b298ff"
+                    />
+                    <path
+                      d="M8 12h26q4 0 4 4v4a4 4 0 0 0 0 8v3q0 4-4 4H8q-4 0-4-4v-3a4 4 0 0 0 0-8v-4q0-4 4-4"
+                      fill="#6939f5"
+                    />
+                    <path
+                      d="M26 15v17"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeDasharray="3 3"
+                    />
+                  </g>
+                </svg>
+                Passline
               </button>
-            ))}
-            {admin && (
-              <button
-                className={page === "Manage" ? "active" : ""}
-                onClick={() => go("Manage")}
-              >
-                Manage
-              </button>
-            )}
-          </nav>
-          <div className="right">
-            <span>
-              <MapPin />
-              Bengaluru
-            </span>
-            <button
-              className="primary"
-              onClick={() => open(session ? "account" : "login")}
-            >
-              {session ? (
-                <>
-                  {session.user.name.split(" ")[0]}
-                  <ChevronDown />
-                </>
-              ) : (
-                <>
-                  <UserRound />
-                  Sign in
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-      <main className="wrap">
-        {loadError && (
-          <button className="error" onClick={() => refresh((v) => v + 1)}>
-            {loadError} · Retry
-          </button>
-        )}
-        {!ready ? (
-          <div className="empty">Loading events…</div>
-        ) : page === "My bookings" ? (
-          <section className="listing">
-            <h2>My bookings</h2>
-            {!bookings.length && (
-              <div className="empty">
-                {session ? "No tickets yet." : "Sign in to view your tickets."}
-                <button
-                  className="primary"
-                  onClick={() => (session ? go("Discover") : open("login"))}
-                >
-                  {session ? "Discover events" : "Sign in"}
-                </button>
-              </div>
-            )}
-            {bookings.map((b) => (
-              <div key={b.id} className="row">
-                <img src={"/" + b.image + ".jpg"} alt="" />
-                <div className="grow">
-                  <div className="tag">
-                    {b.status === "confirmed" ? "Confirmed" : "Cancelled"}
-                  </div>
-                  <h3>{b.name}</h3>
-                  <p>
-                    {day(b.date)} · {time(b.date)} · {b.venue}
-                  </p>
-                  <p>
-                    #{b.id} · {b.tickets} ticket{b.tickets === 1 ? "" : "s"} ·{" "}
-                    {money(b.total)}
-                  </p>
-                </div>
-                {b.status === "confirmed" && !started(b.date) && (
+              <nav>
+                {tabs.map(([name, Icon]) => (
                   <button
-                    className="outlineBtn"
-                    onClick={() => {
-                      setBooking(b);
-                      open("cancel");
-                    }}
+                    key={name}
+                    className={page === name ? "active" : ""}
+                    onClick={() => go(name)}
                   >
-                    Cancel booking
+                    <Icon />
+                    {name}
+                  </button>
+                ))}
+                {admin && (
+                  <button
+                    className={page === "Manage" ? "active" : ""}
+                    onClick={() => go("Manage")}
+                  >
+                    Manage
                   </button>
                 )}
+              </nav>
+              <div className="right">
+                <span>
+                  <MapPin />
+                  Bengaluru
+                </span>
+                <button
+                  className="primary"
+                  onClick={() => open(session ? "account" : "login")}
+                >
+                  {session ? (
+                    <>
+                      {session.user.name.split(" ")[0]}
+                      <ChevronDown />
+                    </>
+                  ) : (
+                    <>
+                      <UserRound />
+                      Sign in
+                    </>
+                  )}
+                </button>
               </div>
-            ))}
-          </section>
-        ) : page === "Manage" && admin ? (
-          <section className="listing">
-            <div className="toolbar">
-              <h2>Manage events</h2>
-              <button className="primary" onClick={() => open("add")}>
-                Add event
-              </button>
             </div>
-            {events.map((item) => (
-              <div className="row" key={item.id}>
-                <div className="grow">
-                  <h3>{item.name}</h3>
-                  {item.code} · {item.seats} available · {money(item.price)}
+          </header>
+          <main className="wrap">
+            {loadError && (
+              <button className="error" onClick={() => refresh((v) => v + 1)}>
+                {loadError} · Retry
+              </button>
+            )}
+            {!ready ? (
+              <div className="empty">Loading events…</div>
+            ) : page === "My bookings" ? (
+              <section className="listing">
+                <h2>My bookings</h2>
+                {!bookings.length && (
+                  <div className="empty">
+                    {session
+                      ? "No tickets yet."
+                      : "Sign in to view your tickets."}
+                    <button
+                      className="primary"
+                      onClick={() => (session ? go("Discover") : open("login"))}
+                    >
+                      {session ? "Discover events" : "Sign in"}
+                    </button>
+                  </div>
+                )}
+                {bookings.map((b) => (
+                  <div key={b.id} className="row">
+                    <img src={"/" + b.image + ".jpg"} alt="" />
+                    <div className="grow">
+                      <div className="tag">
+                        {b.status === "confirmed" ? "Confirmed" : "Cancelled"}
+                      </div>
+                      <h3>{b.name}</h3>
+                      <p>
+                        {day(b.date)} · {time(b.date)} · {b.venue}
+                      </p>
+                      <p>
+                        #{b.id} · {b.tickets} ticket{b.tickets === 1 ? "" : "s"}{" "}
+                        · {money(b.total)}
+                      </p>
+                    </div>
+                    {b.status === "confirmed" && !started(b.date) && (
+                      <button
+                        className="outlineBtn"
+                        onClick={() => {
+                          setBooking(b);
+                          open("cancel");
+                        }}
+                      >
+                        Cancel booking
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </section>
+            ) : page === "Manage" && admin ? (
+              <section className="listing">
+                <div className="toolbar">
+                  <h2>Manage events</h2>
+                  <button className="primary" onClick={() => open("add")}>
+                    Add event
+                  </button>
                 </div>
-                <button onClick={() => open("edit", item)}>Edit</button>
-                <button onClick={() => open("seats", item)}>Add seats</button>
-                <button onClick={() => open("delete", item)}>Delete</button>
-              </div>
-            ))}
-          </section>
-        ) : (
-          <Discover
-            key={page}
-            events={events}
-            onlySaved={page === "Saved"}
-            saved={saved}
-            toggle={toggle}
-            filters={filters}
-            filter={() => open("filters")}
-            reset={() => filter({})}
-            book={(item) => open(session ? "book" : "login", item)}
-          />
-        )}
-      </main>
+                {events.map((item) => (
+                  <div className="row" key={item.id}>
+                    <div className="grow">
+                      <h3>{item.name}</h3>
+                      {item.code} · {item.seats} available · {money(item.price)}
+                    </div>
+                    <button onClick={() => open("edit", item)}>Edit</button>
+                    <button onClick={() => open("seats", item)}>
+                      Add seats
+                    </button>
+                    <button onClick={() => open("delete", item)}>Delete</button>
+                  </div>
+                ))}
+              </section>
+            ) : (
+              <Discover
+                key={page}
+                initialCategory={initialCategory}
+                events={events}
+                onlySaved={page === "Saved"}
+                saved={saved}
+                toggle={toggle}
+                filters={filters}
+                filter={() => open("filters")}
+                reset={() => filter({})}
+                book={(item) => open(session ? "book" : "login", item)}
+              />
+            )}
+          </main>
+        </>
+      )}
       {mode && (
         <Modal title={titles[mode]} close={() => !busy && open(null)}>
           <form onSubmit={submit}>
             <fieldset disabled={busy}>
+              {mode === "organizer" && (
+                <>
+                  <p>
+                    Only Passline admins can publish events.{" "}
+                    {session
+                      ? "Sign out and use an admin account to continue."
+                      : "Sign in with your admin account to create your first event."}
+                  </p>
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => open(session ? "account" : "login")}
+                  >
+                    {session ? "Your account" : "Sign in"}
+                  </button>
+                </>
+              )}
+              {mode === "install" && (
+                <p>
+                  Open Passline in Safari or Chrome on your phone. In Safari,
+                  tap Share and choose Add to Home Screen. In Chrome, open the
+                  menu and choose Add to Home screen.
+                </p>
+              )}
               {(mode === "login" || mode === "register") && (
                 <>
                   {mode === "register" && (

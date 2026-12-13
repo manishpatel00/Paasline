@@ -40,6 +40,7 @@ const categories = [
   ["Outdoors", Trees],
 ] as const;
 type Props = {
+  initialCategory: string;
   events: EventItem[];
   saved: number[];
   onlySaved: boolean;
@@ -114,6 +115,7 @@ export function Discover({
   events,
   saved,
   onlySaved,
+  initialCategory,
   toggle,
   book,
   filters: f,
@@ -121,7 +123,7 @@ export function Discover({
   reset,
 }: Props) {
   const [q, query] = useState(""),
-    [category, choose] = useState("All events");
+    [category, choose] = useState(initialCategory);
   const filtered = events.filter((e) => {
     const date = local(e.date).slice(0, 10);
     return (
@@ -141,12 +143,14 @@ export function Discover({
   if (f.sort)
     filtered.sort((a, b) => (a.price - b.price) * (f.sort === "asc" ? 1 : -1));
   const count = Object.values(f).filter(Boolean).length;
-  const extra = [...new Set(events.map((e) => e.category))].filter(
-    (c) => !categories.some(([name]) => name === c),
-  );
+  const extra = [
+    ...new Set([initialCategory, ...events.map((e) => e.category)]),
+  ].filter((c) => !categories.some(([name]) => name === c));
   return (
     <>
-      {!onlySaved && <Hero events={events} book={book} />}
+      {!onlySaved && category === "All events" && (
+        <Hero events={events} book={book} />
+      )}
       <section className="listing">
         <div className="toolbar">
           <h2>{onlySaved ? "Saved events" : "Upcoming events"}</h2>
