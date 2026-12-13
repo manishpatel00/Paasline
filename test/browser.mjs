@@ -22,9 +22,7 @@ try {
       .click();
   const fill = (name, value) =>
     page.getByLabel(name, { exact: true }).fill(value);
-  await page
-    .getByRole("heading", { name: /^Passline$/i })
-    .waitFor();
+  await page.getByRole("heading", { name: /^Passline$/i }).waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState("networkidle");
   const shot = async (name) => {
@@ -35,7 +33,28 @@ try {
   await shot("landing");
   await click("Pause animation");
   await click("Play animation");
-  await click("Create Your First Event");
+  const collage = page.getByRole("region", {
+    name: "Delightful events start here",
+  });
+  await collage.waitFor();
+  assert(
+    await page.evaluate(() => {
+      const bill = document.querySelector(".bill").getBoundingClientRect();
+      const collage = document
+        .querySelector(".opening")
+        .getBoundingClientRect();
+      return (
+        bill.bottom <= collage.top &&
+        collage.bottom <=
+          document.querySelector(".listing").getBoundingClientRect().top
+      );
+    }),
+  );
+  if (process.env.SHOTS)
+    await collage.screenshot({ path: "screenshots/invitations.png" });
+  await collage
+    .getByRole("button", { name: "Create Your First Event" })
+    .click();
   await page.getByRole("dialog").waitFor();
   await page.keyboard.press("Escape");
   await fill("Search events", "BIEC");
@@ -50,13 +69,11 @@ try {
   assert.equal(await page.locator("article").count(), 3);
   await page.goBack();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page
-    .getByRole("heading", { name: /^Passline$/i })
-    .waitFor();
+  await page.getByRole("heading", { name: /^Passline$/i }).waitFor();
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot("landing-mobile");
-  await click("Discover Events");
+  await collage.getByRole("button", { name: "Discover Events" }).click();
   await page.getByRole("navigation").waitFor();
   await page.getByText("Indie Nights").first().waitFor();
   await page.setViewportSize({ width: 1440, height: 1040 });
