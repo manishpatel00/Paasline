@@ -75,7 +75,7 @@ On the homepage, open any poster and use the arrows to browse designs. **Create 
 | --- | --- | --- | --- |
 | ![Home](screenshots/landing-mobile.png) | ![Ticket](screenshots/ticket.png) | ![Bookings](screenshots/bookings.png) | ![Cancellation](screenshots/cancel.png) |
 
-[Interactive invitations](screenshots/invitations.png) · [Poster preview](screenshots/invitation-preview.png) · [Discover](screenshots/discover.png) · [Sign in](screenshots/login.png) · [Register](screenshots/register.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
+[Interactive invitations](screenshots/invitations.png) · [Poster preview](screenshots/invitation-preview.png) · [Discover](screenshots/discover.png) · [Sign in](screenshots/login.png) · [Registration](screenshots/register-tablet.png) · [Mobile registration](screenshots/register.png) · [Event directory](screenshots/directory.png) · [Mobile sign-in](screenshots/login-mobile.png) · [Desktop landing page](screenshots/landing.png) · [Organizer dashboard](screenshots/manage.png)
 
 ## Architecture
 

@@ -379,3 +379,28 @@ Samajh gaya. Main poster section ko proper interactive page components banaunga 
 Pehle heading aur buttons React mein the, lekin saare posters ek hi image se aate the. Ab 11 posters alag components hain. Har poster ko kholkar preview dekh sakte hain, aur admin usse event ka naam aur category prefill kar sakta hai.
 
 320px se 1440px tak maine chaar screen sizes par check kiya. Har size par saare 11 posters clickable hain. Maine duplicate navigation bhi hata diya hai, taaki section main page ka hi hissa lage. Ab admin sign-in ke baad prefilled form verify kar raha hoon.
+
+User — browser comments with target names from the review
+
+1. Preview Backyard BBQ — full show this
+2. Indie Nights — chage high quality imaage match project theame
+3. The Comedy Club — chage high quality image
+4. City Run 10K — chage high quality image
+5. Bengaluru Tech Summit — change high quality image
+6. Passline ✦ — remove
+7. Discover Events — remove
+8. Browse by Category — improve font
+9. Explore Global Communities — improve design level and represtion also
+10. Upcoming Major Events — improve design and font
+11. BENGALURU, IN — improve quality of barcode
+12. Delightful events start here — improve design
+13. 958 available tickets — animation movement design use
+14. Registration artwork — use proper deifferent design
+
+OpenAI Codex
+
+I’ll work through all 14 comments, keep the green palette, and check the changes at the marked 792 × 744 viewport as well as on mobile and desktop.
+
+I found the BBQ card was positioned partly outside its section. I’ll move it fully into view, remove the two marked duplicates, and replace the four event photos with 2200-pixel-wide images. The Bengaluru barcode will use an SVG encoding PL-BLR so it stays sharp at different sizes.
+
+The BBQ poster now fits above the headline at all seven widths I checked. I also decoded the rendered barcode as PL-BLR and confirmed that the ticket counter animates on entry and stays still with reduced motion enabled. I’ll make one last check of the registration layout at 792 × 744.
