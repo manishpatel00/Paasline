@@ -1,5 +1,7 @@
 import { chromium } from "playwright";
-import jsQR from "jsqr";import {PNG} from "pngjs";import {readFileSync} from "node:fs";
+import jsQR from "jsqr";
+import { PNG } from "pngjs";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const browser = await chromium.launch(
   process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {},
@@ -13,7 +15,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(process.env.BASE_URL || "http://localhost:3001");
   const click = (name) =>
-    page.getByRole("button", { name, exact: true }).first().click();
+    page.locator("dialog[open],body:not(:has(dialog[open]))").getByRole("button", { name, exact: true }).first().click();
   const fill = (name, value) =>
     page.getByLabel(name, { exact: true }).fill(value);
   await page
@@ -47,52 +49,60 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   await shot("mobile");
-  await click("Next page")
-  assert.equal(await page.locator('article').count(),3)
-  assert(await page.getByRole('button',{name:'Sold out'}).isDisabled())
+  await click("Next page");
+  assert.equal(await page.locator("article").count(), 3);
+  assert(await page.getByRole("button", { name: "Sold out" }).isDisabled());
   await click("Comedy");
   assert.equal(await page.locator("article").count(), 1);
   await click("All events");
   await click("Book tickets");
-  await shot("details")
-  await click("Sign in to book")
+  await shot("details");
+  await click("Sign in to book");
   await click("Create account");
   await fill("Full name", "Sam Lee");
   await fill("Email", "sam" + Date.now() + "@example.net");
   await fill("Password", "booking-test");
   await click("Sign up");
   await click("Add ticket");
-  await click("Book tickets")
-  await shot("review")
-  await click("Continue to checkout")
-  await shot("checkout")
+  await click("Book tickets");
+  await shot("review");
+  await click("Continue to checkout");
+  await shot("checkout");
   await click("Confirm booking");
-  await page.getByText('Booking confirmed',{exact:true}).waitFor()
-  await shot("confirmation")
-  await click('See your ticket')
-  const qr=page.getByAltText("Booking QR code")
-  await qr.waitFor()
-  const {data,width,height}=PNG.sync.read(await qr.screenshot())
-  const code=jsQR(new Uint8ClampedArray(data),width,height)
-  assert(code)
-  const verify=await browser.newPage()
-  await verify.goto(code.data)
-  await verify.getByText("Valid ticket",{exact:true}).waitFor()
-  await shot("ticket")
-  const downloading=page.waitForEvent('download')
-  await click("Download ticket")
-  const download=await downloading
-  assert.equal(readFileSync(await download.path()).subarray(0,4).toString(),'%PDF')
+  await page.getByText("Booking confirmed", { exact: true }).waitFor();
+  await shot("confirmation");
+  await click("See your ticket");
+  await page.getByText("Your ticket",{exact:true}).waitFor()
+  const qr = page.getByAltText("Booking QR code");
+  await qr.waitFor();
+  const { data, width, height } = PNG.sync.read(await qr.screenshot());
+  const code = jsQR(new Uint8ClampedArray(data), width, height);
+  assert(code);
+  const verify = await browser.newPage();
+  await verify.goto(code.data);
+  await verify.getByText("Valid ticket", { exact: true }).waitFor();
+  await shot("ticket");
+  const downloading = page.waitForEvent("download");
+  await click("Download ticket");
+  const download = await downloading;
+  assert.equal(
+    readFileSync(await download.path())
+      .subarray(0, 4)
+      .toString(),
+    "%PDF",
+  );
   await click("View my bookings");
   await page.getByText("Confirmed", { exact: true }).waitFor();
   await shot("bookings");
   await click("Cancel booking");
-  await shot("cancel");await click("Yes, cancel");
+  await shot("cancel");
+  await click("Yes, cancel");
   await page.getByText("Cancelled", { exact: true }).waitFor();
-  await verify.reload()
-  await verify.getByText("Ticket cancelled",{exact:true}).waitFor()
-  await verify.close()
-  console.log("PASS scanned QR, downloaded PDF and verified revocation")
+  await verify.reload();
+  await verify.getByText("Ticket cancelled", { exact: true }).waitFor();
+  await verify.close();
+  console.log("PASS checkout and booking history")
+  console.log("PASS scanned QR, downloaded PDF and verified revocation");
   console.log("PASS mobile discovery, registration, booking, cancellation");
   await click("Sam");
   await click("Sign out");
@@ -113,10 +123,14 @@ try {
   await fill("Password", process.env.ADMIN_PASSWORD);
   await page.locator("dialog button.primary").click();
   await click("Manage");
-  await page.getByText('Total bookings').waitFor()
-  await page.locator('tr').filter({hasText:'Soundwave Festival'}).getByRole('button',{name:'Bookings'}).click()
-  await page.getByText('Sam Lee').waitFor()
-  await click('Close')
+  await page.getByText("Total bookings").waitFor();
+  await page
+    .locator("tr")
+    .filter({ hasText: "Soundwave Festival" })
+    .getByRole("button", { name: "Bookings" })
+    .click();
+  await page.getByText("Sam Lee").waitFor();
+  await click("Close");
   await click("Add event");
   await fill("Event name", "Demo");
   await fill("Code", "DEMO" + Date.now());
@@ -133,7 +147,7 @@ try {
   await click("Edit");
   await fill("Event name", "Revised");
   await click("Save event");
-  await page.getByRole("heading", { name: "Revised", exact: true }).waitFor();
+  await page.getByText("Revised", { exact: true }).waitFor();
   await click("Add seats");
   await fill("Additional seats", "5");
   await click("Update seats");
@@ -142,8 +156,9 @@ try {
   await click("Delete");
   await click("Yes, delete");
   await page
-    .getByRole("heading", { name: "Revised", exact: true })
+    .getByText("Revised", { exact: true })
     .waitFor({ state: "detached" });
+  await page.getByText("Total bookings").waitFor(); assert.equal(await page.getByText("Revised",{exact:true}).count(),0)
   assert.deepEqual(errors, []);
   console.log(
     "PASS desktop search, saved list, filters, login, create, edit, seats, delete",

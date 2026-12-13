@@ -1,6 +1,6 @@
 export type EventItem = {
   id: number;
-  description:string;
+  description: string;
   name: string;
   code: string;
   category: string;
@@ -11,7 +11,9 @@ export type EventItem = {
   image: number;
 };
 export type Booking = Omit<EventItem, "price" | "seats"> & {
-  eventId: number;reference:string;unitPrice:number;
+  eventId: number;
+  reference: string;
+  unitPrice: number;
   status: "confirmed" | "cancelled";
   tickets: number;
   total: number;
@@ -46,12 +48,13 @@ let guest: Promise<{ token: string }> | undefined;
 export async function api(
   path: string,
   data?: unknown,
-  method = data ? "POST" : "GET", key?:string,
+  method = data ? "POST" : "GET",
+  key?: string,
 ): Promise<any> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
-  if(key)headers["Idempotency-Key"]=key;
+  if (key) headers["Idempotency-Key"] = key;
   if (!path.startsWith("auth/") || path === "auth/logout") {
     const session = JSON.parse(localStorage.session || "null");
     if (!session)

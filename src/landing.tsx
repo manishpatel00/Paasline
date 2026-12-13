@@ -82,6 +82,7 @@ const groups = [
   ["Trail Seekers", "Spend a weekend exploring the outdoors.", "Outdoors"],
 ];
 type LandingProps = {
+  register: () => void;
   events: EventItem[];
   name?: string;
   account: () => void;
@@ -107,6 +108,7 @@ function Invitations() {
   );
 }
 export function Landing({
+  register,
   events,
   name,
   account,
@@ -122,8 +124,12 @@ export function Landing({
     <main className="landing">
       <section className="opening">
         <div className="topline">
-          <span aria-hidden="true">✦</span>
-          <button onClick={account}>{name || "Sign In"}</button>
+          <span>✦ Passline</span>
+          <div>
+            <button onClick={() => discover()}>Explore</button>
+            <button onClick={account}>{name || "Sign In"}</button>
+            {!name && <button onClick={register}>Sign up</button>}
+          </div>
         </div>
         <Invitations />
         <div className="pitch">

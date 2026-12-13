@@ -5,9 +5,6 @@ import {
   Heart,
   Ticket,
   MapPin,
-  Minus,
-  Plus,
-  CheckCircle2,
   ChevronDown,
   UserRound,
 } from "lucide-react";
@@ -29,21 +26,43 @@ import "./style.css";
 
 import { Landing } from "./landing";
 import "./landing.css";
-function route() {
-  const hash = location.hash.slice(1);
-  return (
-    ["Discover", "My bookings", "Saved", "Manage"].find(
-      (tab) => encodeURIComponent(tab) === hash,
-    ) || "Home"
-  );
-}
+import {
+  HashRouter,
+  Routes,
+  Route,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import {
+  Reservation,
+  Confirmation,
+  Pass,
+  Verify,
+  refCode,
+  EventSummary,
+} from "./ticket";
+import { Dashboard, Attendees } from "./dashboard";
+import "./forest.css";
+const client = new QueryClient();
+const credentials = z.object({
+  email: z.email(),
+  password: z.string().min(8),
+  name: z.string().trim().min(1).optional(),
+});
 const titles = {
   organizer: "Create an event",
   install: "Get Passline",
   login: "Sign in",
   register: "Create account",
-  book: "Book tickets",
-  success: "Booking confirmed",
+  book: "Event details",
+  review: "Review booking",
+  checkout: "Checkout",
+  ticket: "Your ticket",
+  attendees: "Event bookings",
+  success: "Confirmation",
   cancel: "Cancel booking?",
   filters: "Filters",
   add: "Add event",
@@ -59,8 +78,13 @@ function App() {
   );
   const [events, list] = useState<EventItem[]>([]),
     [bookings, orders] = useState<Booking[]>([]);
-  const [page, navigate] = useState(route),
-    [mode, modal] = useState<Mode | null>(null);
+  const navigate = useNavigate(),
+    location = useLocation();
+  const page = decodeURIComponent(location.pathname.slice(1)) || "Home";
+  const initialCategory = location.state?.group ?? "All events";
+  const [key, checkoutKey] = useState("");
+  const { register, reset } = useForm<z.infer<typeof credentials>>();
+  const [mode, modal] = useState<Mode | null>(null);
   const [selected, select] = useState<EventItem>(),
     [booking, setBooking] = useState<Booking>();
   const [qty, quantity] = useState(1),
@@ -97,36 +121,21 @@ function App() {
     return () => clearInterval(timer);
   }, []);
   function open(m: Mode | null, e?: EventItem) {
+    reset();
     select(e);
     quantity(1);
     fail("");
     modal(m);
   }
-  const [initialCategory, category] = useState<string>(
-    history.state?.group ?? "All events",
-  );
   useEffect(() => {
-    function back() {
-      open(null);
-      navigate(route());
-      category(history.state?.group ?? "All events");
-      window.scrollTo(0, 0);
-    }
-    window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
-  }, []);
+    window.scrollTo(0, 0);
+  }, [location.key]);
   function go(dest: string, group = "All events") {
-    history.pushState(
-      { group },
-      "",
-      location.pathname +
-        (dest === "Home" ? "" : "#" + encodeURIComponent(dest)),
-    );
-    category(group);
     if (page === "Home") filter({});
     open(null);
-    navigate(dest);
-    window.scrollTo(0, 0);
+    navigate(dest === "Home" ? "/" : "/" + encodeURIComponent(dest), {
+      state: { group },
+    });
   }
   function toggle(id: number) {
     const next = saved.includes(id)
@@ -150,11 +159,13 @@ function App() {
       switch (mode) {
         case "login":
         case "register": {
-          const result = await api("auth/" + mode, data);
+          const parsed = credentials.safeParse(data);
+          if (!parsed.success) throw Error(parsed.error.issues[0].message);
+          const result = await api("auth/" + mode, parsed.data);
           localStorage.session = JSON.stringify(result);
           auth(result);
           if (e) {
-            open("book", e);
+            modal("book");
             return;
           }
           if (page === "Home")
@@ -164,6 +175,7 @@ function App() {
         case "account":
           await api("auth/logout", {});
           localStorage.removeItem("session");
+          client.clear();
           auth(null);
           orders([]);
           go("Discover");
@@ -177,10 +189,27 @@ function App() {
           filter({ ...data, available: !!data.available });
           break;
         case "book":
-          await api(path + "/book", { tickets: qty, expectedPrice: e.price });
-          refresh((v) => v + 1);
-          open("success", e);
+          if (session) {
+            select(e);
+            checkoutKey(crypto.randomUUID());
+            modal("review");
+          }
           return;
+        case "review":
+          modal("checkout");
+          return;
+        case "checkout": {
+          const b = await api(
+            path + "/book",
+            { tickets: qty, expectedPrice: selected!.price },
+            "POST",
+            key,
+          );
+          setBooking(b);
+          refresh((v) => v + 1);
+          modal(b.status === "confirmed" ? "success" : "ticket");
+          return;
+        }
         case "cancel":
           await api("bookings/" + booking!.id + "/cancel", {});
           break;
@@ -226,12 +255,13 @@ function App() {
     <>
       {page === "Home" ? (
         <Landing
+          register={() => open("register")}
           events={events}
           name={session?.user.name}
           account={() => open(session ? "account" : "login")}
           create={() => open(admin ? "add" : "organizer")}
           discover={(group) => go("Discover", group)}
-          book={(item) => open(session ? "book" : "login", item)}
+          book={(item) => open("book", item)}
           install={() => open("install")}
         />
       ) : (
@@ -247,11 +277,11 @@ function App() {
                       width="31"
                       height="23"
                       rx="6"
-                      fill="#b298ff"
+                      fill="#9bfeb4"
                     />
                     <path
                       d="M8 12h26q4 0 4 4v4a4 4 0 0 0 0 8v3q0 4-4 4H8q-4 0-4-4v-3a4 4 0 0 0 0-8v-4q0-4 4-4"
-                      fill="#6939f5"
+                      fill="#00ac5a"
                     />
                     <path
                       d="M26 15v17"
@@ -343,10 +373,24 @@ function App() {
                         {day(b.date)} · {time(b.date)} · {b.venue}
                       </p>
                       <p>
-                        #{b.id} · {b.tickets} ticket{b.tickets === 1 ? "" : "s"}{" "}
-                        · {money(b.total)}
+                        {refCode(b)} · {b.tickets} ticket
+                        {b.tickets === 1 ? "" : "s"} · {money(b.total)}
+                      </p>
+                      <p>
+                        Booked {day(b.bookedAt)} · {time(b.bookedAt)} IST
                       </p>
                     </div>
+                    {b.status === "confirmed" && (
+                      <button
+                        className="primary"
+                        onClick={() => {
+                          setBooking(b);
+                          open("ticket");
+                        }}
+                      >
+                        View ticket
+                      </button>
+                    )}
                     {b.status === "confirmed" && !started(b.date) && (
                       <button
                         className="outlineBtn"
@@ -362,27 +406,7 @@ function App() {
                 ))}
               </section>
             ) : page === "Manage" && admin ? (
-              <section className="listing">
-                <div className="toolbar">
-                  <h2>Manage events</h2>
-                  <button className="primary" onClick={() => open("add")}>
-                    Add event
-                  </button>
-                </div>
-                {events.map((item) => (
-                  <div className="row" key={item.id}>
-                    <div className="grow">
-                      <h3>{item.name}</h3>
-                      {item.code} · {item.seats} available · {money(item.price)}
-                    </div>
-                    <button onClick={() => open("edit", item)}>Edit</button>
-                    <button onClick={() => open("seats", item)}>
-                      Add seats
-                    </button>
-                    <button onClick={() => open("delete", item)}>Delete</button>
-                  </div>
-                ))}
-              </section>
+              <Dashboard open={open} version={version} />
             ) : (
               <Discover
                 key={page}
@@ -394,14 +418,18 @@ function App() {
                 filters={filters}
                 filter={() => open("filters")}
                 reset={() => filter({})}
-                book={(item) => open(session ? "book" : "login", item)}
+                book={(item) => open("book", item)}
               />
             )}
           </main>
         </>
       )}
       {mode && (
-        <Modal title={titles[mode]} close={() => !busy && open(null)}>
+        <Modal
+          key={mode}
+          title={titles[mode]}
+          close={() => !busy && open(null)}
+        >
           <form onSubmit={submit}>
             <fieldset disabled={busy}>
               {mode === "organizer" && (
@@ -433,13 +461,17 @@ function App() {
                   {mode === "register" && (
                     <label>
                       Full name
-                      <input name="name" autoComplete="name" required />
+                      <input
+                        {...register("name")}
+                        autoComplete="name"
+                        required
+                      />
                     </label>
                   )}
                   <label>
                     Email
                     <input
-                      name="email"
+                      {...register("email")}
                       type="email"
                       required
                       autoComplete="email"
@@ -448,7 +480,7 @@ function App() {
                   <label>
                     Password
                     <input
-                      name="password"
+                      {...register("password")}
                       type="password"
                       required
                       minLength={8}
@@ -464,7 +496,7 @@ function App() {
                   <button
                     type="button"
                     onClick={() =>
-                      open(mode === "login" ? "register" : "login", e)
+                      modal(mode === "login" ? "register" : "login")
                     }
                   >
                     {mode === "login" ? "Create account" : "Back to sign in"}
@@ -486,71 +518,48 @@ function App() {
                   }}
                 />
               )}
-              {mode === "book" && (
-                <>
-                  <img
-                    className="w-full h-32 rounded-xl object-cover"
-                    src={"/" + e.image + ".jpg"}
-                    alt=""
-                  />
-                  <div>
-                    <h3>{e.name}</h3>
-                    <p>
-                      {day(e.date)} · {time(e.date)}
-                    </p>
-                    <p>{e.venue}</p>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span>{e.seats} available</span>
-                    <div className="counter">
-                      <button
-                        type="button"
-                        aria-label="Remove ticket"
-                        disabled={qty === 1}
-                        onClick={() => quantity(qty - 1)}
-                      >
-                        <Minus />
-                      </button>
-                      {qty}
-                      <button
-                        type="button"
-                        aria-label="Add ticket"
-                        disabled={qty >= e.seats}
-                        onClick={() => quantity(qty + 1)}
-                      >
-                        <Plus />
-                      </button>
-                    </div>
-                  </div>
-                  <strong>Total · {money(qty * e.price)}</strong>
-                  <button
-                    className="primary"
-                    disabled={started(e.date) || qty > e.seats}
-                  >
-                    Confirm booking
-                  </button>
-                </>
+              {mode === "attendees" && <Attendees event={e} />}
+              {(mode === "book" ||
+                mode === "review" ||
+                mode === "checkout") && (
+                <Reservation
+                  stage={mode}
+                  e={mode === "book" ? e : selected!}
+                  signedIn={!!session}
+                  login={() => modal("login")}
+                  qty={qty}
+                  set={quantity}
+                  back={() => {
+                    fail("");
+                    modal(mode === "checkout" ? "review" : "book");
+                  }}
+                />
               )}
               {mode === "success" && (
-                <>
-                  <CheckCircle2 size={42} color="#6635ef" />
-                  <h3>{e.name}</h3>
-                  <button
-                    type="button"
-                    className="primary"
-                    onClick={() => go("My bookings")}
-                  >
-                    View my bookings
-                  </button>
-                </>
+                <Confirmation
+                  b={booking!}
+                  view={() => modal("ticket")}
+                  home={() => go("Home")}
+                />
+              )}
+              {mode === "ticket" && (
+                <Pass
+                  b={bookings.find((b) => b.id === booking!.id) ?? booking!}
+                  history={() => go("My bookings")}
+                />
               )}
               {mode === "cancel" && (
                 <>
+                  <EventSummary item={booking!} />
                   <p>
-                    Release {booking!.tickets} ticket(s) for {booking!.name}?
-                    This cannot be undone.
+                    {refCode(booking!)} · Release {booking!.tickets} ticket(s)
+                    worth {money(booking!.total)}? You cannot undo this
+                    cancellation.
                   </p>
                   <button className="danger">Yes, cancel</button>
+                  <button type="button" onClick={() => open(null)}>
+                    Keep tickets
+                  </button>
                 </>
               )}
               {(mode === "add" || mode === "edit") && <EventFields event={e} />}
@@ -581,4 +590,13 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <QueryClientProvider client={client}>
+    <HashRouter>
+      <Routes>
+        <Route path="/verify/:reference" element={<Verify />} />
+        <Route path="*" element={<App />} />
+      </Routes>
+    </HashRouter>
+  </QueryClientProvider>,
+);
