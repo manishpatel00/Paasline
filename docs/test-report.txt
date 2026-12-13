@@ -2,20 +2,20 @@
 > passline@1.0.0 coverage
 > node --import tsx --experimental-test-coverage --test-coverage-include="server/*.ts" --test test/*.ts
 
-✔ register normalizes email and never accepts an elevated role (525.204199ms)
-✔ login validates credentials and payload (111.131121ms)
-✔ events require login and only admins may change inventory (27.221862ms)
-✔ create and edit reject duplicate codes even with different case (31.480748ms)
-✔ search combines text, category, inclusive date and money boundaries (27.540563ms)
-✔ inventory cannot be overwritten and increments are positive integers (26.257196ms)
-✔ invalid counts and overselling leave inventory unchanged (21.76621ms)
-✔ concurrent requests cannot sell the same seats; price is frozen (36.535318ms)
-✔ sold out and exact start boundary are enforced by server clock (20.434749ms)
-✔ guest access permits discovery only (12.661837ms)
-✔ price mismatch rejects without deducting seats (14.675779ms)
-✔ capacity accounts for existing tickets even before they are returned (17.042561ms)
-✔ malformed prices and inverted search ranges are rejected (19.252838ms)
-✔ session survives reopening the database and logout revokes it (69.91857ms)
+✔ register normalizes email and never accepts an elevated role (363.945883ms)
+✔ login validates credentials and payload (126.575851ms)
+✔ events require login and only admins may change inventory (26.619109ms)
+✔ create and edit reject duplicate codes even with different case (38.503927ms)
+✔ search combines text, category, inclusive date and money boundaries (23.151187ms)
+✔ inventory cannot be overwritten and increments are positive integers (32.664472ms)
+✔ invalid counts and overselling leave inventory unchanged (32.509559ms)
+✔ concurrent requests cannot sell the same seats; price is frozen (49.141465ms)
+✔ sold out and exact start boundary are enforced by server clock (35.322951ms)
+✔ guest access permits discovery only (24.669913ms)
+✔ price mismatch rejects without deducting seats (10.05858ms)
+✔ capacity accounts for existing tickets even before they are returned (17.501235ms)
+✔ malformed prices and inverted search ranges are rejected (20.81507ms)
+✔ session survives reopening the database and logout revokes it (72.32336ms)
 ℹ tests 14
 ℹ suites 0
 ℹ pass 14
@@ -23,7 +23,7 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2207.686838
+ℹ duration_ms 1895.932323
 ℹ start of coverage report
 ℹ -----------------------------------------------------------
 ℹ file       | line % | branch % | funcs % | uncovered lines
@@ -41,10 +41,10 @@
 
 vite v8.4.2 building client environment for production...
 transforming...
-✓ 2217 modules transformed.
+✓ 2219 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                                              0.41 kB │ gzip:  0.27 kB
+dist/index.html                                              0.41 kB │ gzip:  0.28 kB
 dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2     10.30 kB
 dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2      11.33 kB
 dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2       18.78 kB
@@ -52,10 +52,10 @@ dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2          18.90 kB
 dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2   25.98 kB
 dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2          48.36 kB
 dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2      85.16 kB
-dist/assets/index-nady_JXu.css                              16.24 kB │ gzip:  4.99 kB
-dist/assets/index-D_IajwmG.js                              245.51 kB │ gzip: 77.33 kB
+dist/assets/index-C0eQYA_I.css                              23.34 kB │ gzip:  7.04 kB
+dist/assets/index-CVk_OR6e.js                              255.43 kB │ gzip: 80.73 kB
 
-✓ built in 616ms
+✓ built in 565ms
 
 > passline@1.0.0 e2e
 > node test/e2e.mjs

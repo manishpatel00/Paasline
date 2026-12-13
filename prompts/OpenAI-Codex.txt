@@ -42,3 +42,26 @@ A fresh clone passed the production build, 14 API tests, and both Chromium journ
 I used fictional Bengaluru events, INR prices, and IST dates. The bundle includes AI co-authorship and a manual copy of the visible conversation because a native export wasn’t available.
 
 **The hiring form hasn’t been submitted.** Use the bundle for submission. The preview is private and won’t work as a public demo link.
+
+User
+
+[https://luma.com/?utm_source=chatgpt.com](https://luma.com/?utm_source=chatgpt.com)
+
+use UI exactly implementation landing page&#x20;
+&#x20;and use dark design&#x20;
+
+project name is passline don't change
+
+OpenAI Codex
+
+I’ll keep the Passline name and use your Luma screenshots as the layout reference. I’ll also check the preview server, since the first screenshot shows a ChatGPT portal sign-in screen.
+
+Passline is responding on port 3000. The sign-in screen in your first screenshot belongs to the private preview portal. I’ll match the Luma layout with a dark hero, floating invitations, and gradient headline, while keeping event creation restricted to admins.
+
+The desktop and mobile booking tests pass with the new landing page. I noticed the mobile screenshot captured the page after browser-back restored its scroll position. I’ll retake it from the top and check the headline, poster spacing, and buttons on narrow screens.
+
+**Passline now has a dark landing page** with the Luma reference layout, original invitation artwork, and Passline’s own event listings. The booking and admin screens also use the dark theme.
+
+[Open Passline]([private preview redacted]) · [Desktop screenshot](/workspace/passline/docs/landing.png) · [Mobile screenshot](/workspace/passline/docs/landing-mobile.png) · [Updated Git bundle](/workspace/Manish-Kumar.bundle)
+
+The production build, all 14 API tests, and both Chromium journeys passed. If the preview says “You’re logged out,” sign in with ChatGPT to access the private portal.

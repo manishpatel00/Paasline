@@ -2,7 +2,11 @@
 
 A Bengaluru event marketplace for the Incubyte ticket booking kata. Browse shows, save interesting events, reserve tickets and manage cancellations. Organizers can create and edit listings, release additional seats and remove events. The catalogue is fictional. Booking confirms a reservation without processing a payment.
 
-![Event discovery on desktop](docs/discover.png)
+![Passline home](docs/landing.png)
+
+The dark homepage uses [Luma](https://luma.com/) as a design reference supplied by the user. Open **Discover Events** for the full catalogue, or select a category or community to start with filtered results. Community cards are curated category shortcuts. The organizer button requires admin access. Get the App explains how to add the website to a phone’s home screen.
+
+[Mobile homepage](docs/landing-mobile.png) · [Event discovery](docs/discover.png)
 
 ## Run locally
 
@@ -97,7 +101,7 @@ Image is an optional index from 1 to 15. Errors have an error string. Validation
 
 ## My AI Usage
 
-OpenAI Codex was the development agent for this session. It read the supplied assessment, looked up references, wrote the tests and implementation, selected demo imagery, ran the browser checks, inspected screenshots, corrected defects, prepared documentation and created the commits. This was substantial AI authorship across the stack. The user provided the goals and assessment materials.
+OpenAI image generation produced the homepage invitation artwork. OpenAI Codex was the development agent for this session. It read the supplied assessment, looked up references, wrote the tests and implementation, selected demo imagery, ran the browser checks, inspected screenshots, corrected defects, prepared documentation and created the commits. This was substantial AI authorship across the stack. The user provided the goals and assessment materials.
 
 The most useful feedback came from running tests against a real database. One example was a capacity check that ignored previously reserved tickets. A failing regression test demonstrated why the constraint had to include both available and booked seats. The premature green commit also shows why a commit label alone is weak evidence. Review the diff and rerun the checks. A candidate should personally review and understand this work before submission.
 
