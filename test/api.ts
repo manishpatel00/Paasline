@@ -98,3 +98,9 @@ test('sold out and exact start boundary are enforced by server clock',async()=>{
  await post('events/'+id+'/add-seats',{seats:1})
  await book(1).expect(409)
 })
+test('guest access permits discovery only',async()=>{
+ const token='Bearer '+(await api.post('/api/auth/guest').expect(200)).body.token
+ await get('events',token).expect(200)
+ await post('events/1/book',{tickets:1},token).expect(403)
+ await get('bookings/me',token).expect(403)
+})
