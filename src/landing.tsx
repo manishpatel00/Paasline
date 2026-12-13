@@ -1,3 +1,4 @@
+import "./invitations.css";
 import { Globe as Orbit, Masthead, Waves, SeatDisplay } from "./poster";
 import {
   ArrowUpRight,
@@ -97,6 +98,22 @@ type LandingProps = {
   book: (item: EventItem) => void;
   install: () => void;
 };
+function Invitations() {
+  return (
+    <div aria-hidden="true" className="invites">
+      {Array.from({ length: 11 }, (_, i) => (
+        <div key={i} className={"invite tile" + i}>
+          <div
+            style={{
+              backgroundPosition:
+                ((i % 4) * 100) / 3 + "% " + Math.floor(i / 4) * 50 + "%",
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 export function Landing({
   children,
   register,
@@ -164,7 +181,7 @@ export function Landing({
               <button onClick={() => discover()}>
                 Discover Events <ArrowUpRight />
               </button>
-              <button onClick={create} aria-label="Create Your First Event">
+              <button onClick={create}>
                 <Plus /> Create Event
               </button>
             </div>
@@ -180,6 +197,38 @@ export function Landing({
           {Array.from({ length: 7 }, (_, i) => (
             <span key={i}>+</span>
           ))}
+        </div>
+      </section>
+      <section className="opening" aria-labelledby="collage-title">
+        <div className="topline">
+          <span>✦ Passline</span>
+          <div>
+            <button onClick={() => discover()}>Explore</button>
+            <button onClick={account}>{name || "Sign In"}</button>
+          </div>
+        </div>
+        <Invitations />
+        <div className="pitch">
+          <div className="wordmark">
+            Passline<sup>✦</sup>
+          </div>
+          <h2 id="collage-title">
+            Delightful
+            <br /> events
+            <br /> <span className="sunset">start here</span>
+          </h2>
+          <p>
+            From <button onClick={() => discover("Sports")}>run clubs</button>{" "}
+            to <button onClick={() => discover("Tech")}>launch parties</button>{" "}
+            and <button onClick={() => discover("Music")}>live shows,</button>{" "}
+            Passline makes every event feel effortless.
+          </p>
+          <button className="create" onClick={create}>
+            Create Your First Event
+          </button>
+          <button className="explore" onClick={() => discover()}>
+            Discover Events <ArrowRight />
+          </button>
         </div>
       </section>
       <div className="wrap">{children}</div>
