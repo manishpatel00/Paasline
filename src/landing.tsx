@@ -1,6 +1,12 @@
 import { Invitations, type Idea } from "./invites";
 import "./invitations.css";
-import { Globe as Orbit, Masthead, Waves, SeatDisplay } from "./poster";
+import {
+  Globe as Orbit,
+  Masthead,
+  Waves,
+  SeatDisplay,
+  CityBarcode,
+} from "./poster";
 import {
   ArrowUpRight,
   Plus,
@@ -86,6 +92,11 @@ const groups = [
     "Theatre",
   ],
   ["Screen Club", "Share a screening with fellow film fans.", "Cinema"],
+  [
+    "Acoustic Circle",
+    "Discover intimate sets from local songwriters.",
+    "Music",
+  ],
   ["Trail Seekers", "Spend a weekend exploring the outdoors.", "Outdoors"],
 ];
 type LandingProps = {
@@ -110,6 +121,7 @@ export function Landing({
   book,
   install,
 }: LandingProps) {
+  const highlights = events.filter((e) => e.seats > 0).slice(0, 4);
   const categories = [
     ...new Set([...events.map((e) => e.category), ...Object.keys(icons)]),
   ].slice(0, 12);
@@ -174,7 +186,7 @@ export function Landing({
               <span>
                 <MapPin /> Bengaluru, IN
               </span>
-              <i aria-hidden />
+              <CityBarcode />
             </div>
           </div>
         </div>
@@ -187,9 +199,6 @@ export function Landing({
       <section className="opening" aria-labelledby="collage-title">
         <Invitations create={create} />
         <div className="pitch">
-          <div className="wordmark">
-            Passline<sup>✦</sup>
-          </div>
           <h2 id="collage-title">
             Delightful
             <br /> events
@@ -204,48 +213,50 @@ export function Landing({
           <button className="create" onClick={() => create()}>
             Create Your First Event
           </button>
-          <button className="explore" onClick={() => discover()}>
-            Discover Events <ArrowRight />
-          </button>
         </div>
       </section>
       <div className="wrap">{children}</div>
       <div className="directory">
-        {events.length > 0 && (
+        {highlights.length > 0 && (
           <section>
-            <h2>Upcoming Major Events</h2>
-            <div className="directory-grid">
-              {events
-                .filter((e) => e.seats > 0)
-                .slice(0, 4)
-                .map((e) => (
-                  <button key={e.id} className="major" onClick={() => book(e)}>
-                    <img src={"/" + e.image + ".jpg"} alt="" />
-                    <div>
-                      <b>{e.name}</b>
-                      <small>
-                        {day(e.date)} · {e.venue.split(",").at(-1)}
-                      </small>
-                    </div>
-                  </button>
-                ))}
+            <h2>
+              Upcoming <em>Major Events</em>
+            </h2>
+            <div className="directory-grid highlights">
+              {highlights.map((e) => (
+                <button key={e.id} className="major" onClick={() => book(e)}>
+                  <img loading="lazy" src={"/" + e.image + ".jpg"} alt="" />
+                  <span className="major-info">
+                    <small>{day(e.date)}</small>
+                    <b>{e.name}</b>
+                    <span>{e.venue.split(",")[0]}</span>
+                  </span>
+                  <ArrowUpRight />
+                </button>
+              ))}
             </div>
           </section>
         )}
         <section>
-          <h2>Explore Global Communities</h2>
-          <div className="directory-grid">
+          <h2>
+            Explore Global <em>Communities</em>
+          </h2>
+          <div className="directory-grid clubs">
             {groups.map(([title, description, category], i) => {
               const Icon = icons[category];
               return (
                 <button
                   key={title}
                   className="community"
+                  style={
+                    { "--club": colors[i] } as import("react").CSSProperties
+                  }
                   onClick={() => discover(category)}
                 >
                   <span style={{ background: colors[i] }}>
                     <Icon />
                   </span>
+                  <ArrowUpRight className="jump" />
                   <b>{title}</b>
                   <small>{description}</small>
                 </button>
@@ -254,7 +265,9 @@ export function Landing({
           </div>
         </section>
         <section>
-          <h2 id="categories">Browse by Category</h2>
+          <h2 id="categories">
+            Browse by <em>Category</em>
+          </h2>
           <div className="directory-grid">
             {categories.map((category, i) => {
               const Icon = icons[category] ?? CalendarDays;
@@ -266,6 +279,7 @@ export function Landing({
                 >
                   <Icon color={colors[i]} />
                   {category}
+                  <ArrowUpRight className="jump" />
                 </button>
               );
             })}

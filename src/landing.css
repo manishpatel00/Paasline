@@ -56,108 +56,207 @@ select {
   overflow: hidden;
   color: white;
 }
-.directory {
-  width: min(65.5%, 1280px);
-  margin: 7vw auto 0;
-  font-size: clamp(14px, 1.08vw, 21px);
-}
 .directory section + section {
-  margin-top: 4.1em;
+  margin-top: clamp(48px, 6vw, 92px);
 }
-.directory h2 {
-  font-size: 1.25em;
-  letter-spacing: -0.025em;
-  font-weight: 660;
-  margin-bottom: 1em;
+.landing .directory section h2 {
+  font:
+    550 clamp(30px, 3.65vw, 54px)/1.1 "Geist Variable",
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin-bottom: 0.72em;
+  text-wrap: balance;
+}
+.directory h2 em {
+  font:
+    italic 460 1em "Fraunces Variable",
+    serif;
+  letter-spacing: -0.055em;
+  color: #a9f6c3;
 }
 .directory-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1em;
+  gap: clamp(12px, 1.35vw, 21px);
 }
 .directory button {
-  flex-direction: column;
-  background: #1f1f1f;
-  border: 1px solid #2b2b2b;
-  align-items: start;
+  position: relative;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  overflow: hidden;
+  white-space: normal;
+  padding: 22px;
+  align-items: flex-start;
+  justify-content: flex-start;
   text-align: left;
-  border-radius: 0.78em;
-  letter-spacing: -0.022em;
-  padding: 0.95em;
-  gap: 0.26em;
-  justify-content: start;
-  min-width: 0;
+  flex-direction: column;
+  letter-spacing: -0.02em;
+  transition:
+    transform 0.22s,
+    border-color 0.22s;
 }
 .directory button:hover {
-  border-color: #904bac;
-  background: #262328;
+  transform: translateY(-3px);
   color: white;
 }
-.directory b,
-.major div,
-.directory small {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 560;
+.directory b {
+  font-weight: 550;
+  line-height: 1.14;
+  font-size: clamp(19px, 1.55vw, 25px);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 .directory small {
-  display: block;
-  font-size: 0.89em;
-  font-weight: 450;
-  line-height: 1.42;
-  color: #999;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: var(--muted);
 }
 .directory .major {
-  flex-direction: row;
-  align-items: center;
-  gap: 0.75em;
-  padding: 0.72em;
+  isolation: isolate;
+  min-height: 245px;
+  justify-content: flex-end;
+  padding: 19px;
 }
 .major img,
-.community span {
-  width: 2.5em;
-  height: 2.5em;
+.major:before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
   object-fit: cover;
-  border-radius: 0.48em;
+  z-index: -2;
+  transition: transform 0.35s;
 }
-.major div {
+.major:before {
+  content: "";
+  background: linear-gradient(0deg, #010e08fe, #011109bf 34%, transparent 83%);
+  z-index: -1;
+}
+.major:hover img {
+  transform: scale(1.05);
+}
+.major-info {
   display: grid;
-  min-width: 0;
+  gap: 5px;
+}
+.major-info small {
+  font:
+    500 12px "Geist Mono Variable",
+    monospace;
+  color: #9affc1;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+.major-info span {
+  color: #d3e5d9;
+  font-size: 14px;
+  font-weight: 420;
+}
+.major > svg,
+.jump {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  color: #acc7b5;
+}
+.directory .major > svg {
+  width: 33px;
+  height: 33px;
+  background: #071d12ac;
+  color: white;
+  border-radius: 50%;
+  padding: 7px;
 }
 .community span {
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  width: 3em;
-  height: 3em;
-  margin-bottom: 0.5em;
-  color: #171717;
+  color: #102319;
+  margin: 0 0 14px;
+  transform: rotate(-10deg);
+  transition: transform 0.24s;
 }
-.community svg {
-  width: 1.6em;
-  height: 1.6em;
+.community:hover span {
+  transform: rotate(0) scale(1.08);
 }
-.community small {
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.community span svg {
+  width: 26px;
+  height: 26px;
+}
+.landing .directory .community {
+  background:
+    radial-gradient(
+      ellipse at 0 0,
+      color-mix(in srgb, var(--club) 15%, transparent),
+      transparent 70%
+    ),
+    #0b2116;
 }
 .directory .category {
-  height: 6.8em;
-  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  gap: 14px;
+  padding: 20px 38px 20px 18px;
+  border-radius: 12px;
 }
-.category svg {
-  height: 1.65em;
-  width: 1.65em;
-  stroke-width: 1.6;
+.category svg:first-child {
+  width: 24px;
+  height: 24px;
 }
-@media (max-width: 800px) {
+.category .jump {
+  top: auto;
+}
+.directory button:hover .jump {
+  color: var(--mint);
+}
+@media (max-width: 1050px) {
   .directory-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .directory .major {
+    min-height: 200px;
+  }
+}
+@media (max-width: 540px) {
+  .directory-grid {
     gap: 10px;
   }
-  .directory {
-    width: 91%;
+  .directory .major,
+  .directory .community {
+    padding: 14px;
+  }
+  .directory .major {
+    min-height: 205px;
+  }
+  .major-info span {
+    font-size: 12px;
+  }
+  .directory b {
+    font-size: 18px;
+  }
+  .directory small {
+    font-size: 13px;
+  }
+  .community span {
+    width: 42px;
+    margin-bottom: 7px;
+  }
+  .directory .category {
+    padding: 14px 10px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .category .jump {
+    display: none;
+  }
+  .category svg:first-child {
+    width: 19px;
+    height: 19px;
   }
 }

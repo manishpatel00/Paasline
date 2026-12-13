@@ -131,17 +131,53 @@ const digits = [
   "1111111",
   "1111011",
 ];
+// Code 128 B for PL-BLR, including the check character and stop pattern.
+const cityModules =
+  "11010010000111011101101000110111010011011100100010110001000110111011000101110100011001001100011101011";
+export function CityBarcode() {
+  return (
+    <svg
+      className="city-code"
+      role="img"
+      aria-label="Bengaluru code PL-BLR"
+      viewBox="0 0 123 26"
+    >
+      <rect width="123" height="26" rx="2" fill="#e1f6e7" />
+      <g fill="#06170e" shapeRendering="crispEdges">
+        {Array.from(cityModules.matchAll(/1+/g), (match) => (
+          <rect
+            key={match.index}
+            x={11 + match.index!}
+            y={3}
+            width={match[0].length}
+            height={20}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
 export function SeatDisplay({ count }: { count: number }) {
   const value = String(count);
+  const display = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = display.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => node.classList.toggle("lit", entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="matrix">
+    <div className="matrix" ref={display}>
       <svg
         role="img"
         aria-label={value + " available tickets"}
         viewBox={`0 0 ${6 * value.length} 7`}
       >
         {value.split("").map((char, i) => (
-          <g key={i} transform={`translate(${6 * i} 0)`}>
+          <g key={i + char} transform={`translate(${6 * i} 0)`}>
             {Array.from({ length: 35 }, (_, index) => {
               const col = index % 5,
                 row = Math.floor(index / 5);
@@ -165,6 +201,7 @@ export function SeatDisplay({ count }: { count: number }) {
               return (
                 <rect
                   key={index}
+                  style={{ animationDelay: (i * 6 + col + row) * 28 + "ms" }}
                   x={col + 0.1}
                   y={row + 0.1}
                   width=".8"

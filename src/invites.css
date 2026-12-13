@@ -102,14 +102,14 @@
   color: #142a39;
 }
 .art1 b {
-  top: -3%;
-  font-size: 39cqw;
+  top: 5%;
+  font-size: 32cqw;
   text-shadow: 1.5cqw 1cqw #ffe2b3;
 }
 .art1 svg:first-of-type {
-  width: 102cqw;
+  width: 85cqw;
   height: auto;
-  bottom: -2%;
+  bottom: 3%;
 }
 .art1 svg:last-of-type {
   width: 14cqw;

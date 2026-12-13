@@ -217,27 +217,11 @@
 .serial span {
   gap: 7px;
 }
-.serial svg {
+.serial span svg {
   width: 17px;
   color: var(--accent);
 }
-.serial i {
-  width: 126px;
-  height: 30px;
-  background: repeating-linear-gradient(
-    90deg,
-    #bdc1bd 0 1px,
-    transparent 1px 3px,
-    #bdc1bd 3px 6px,
-    transparent 6px 8px,
-    #bdc1bd 8px 10px,
-    transparent 10px 14px,
-    #bdc1bd 14px 15px,
-    transparent 15px 16px,
-    #bdc1bd 16px 20px,
-    transparent 20px 22px
-  );
-}
+
 .landing .wrap,
 .landing .directory {
   margin-top: 66px;
@@ -389,10 +373,7 @@
   .serial {
     font-size: 11px;
   }
-  .serial i {
-    height: 23px;
-    width: 90px;
-  }
+
   .landing .wrap,
   .landing .directory {
     margin-top: 36px;
@@ -477,5 +458,42 @@
       opacity: 0;
       transform: translateY(10px);
     }
+  }
+}
+
+.serial .city-code {
+  width: 123px;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .matrix.lit rect {
+    animation: light-up 0.65s cubic-bezier(0.19, 0.89, 0.35, 1.25) backwards;
+  }
+  @keyframes light-up {
+    0% {
+      opacity: 0.08;
+      transform: translateY(2px);
+    }
+    55% {
+      fill: #edfff0;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .matrix.lit:before {
+    animation: scan 3.4s ease-in-out 1;
+  }
+  @keyframes scan {
+    50% {
+      background-position: 36px -12px;
+      opacity: 0.48;
+    }
+  }
+}
+@container (min-width: 850px) {
+  .serial .city-code {
+    width: 246px;
   }
 }

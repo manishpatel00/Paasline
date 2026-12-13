@@ -31,11 +31,7 @@
   top: 11%;
   left: 17%;
 }
-.tile1 {
-  --w: 16.2%;
-  bottom: 82.5%;
-  left: 37.7%;
-}
+
 .tile2 {
   --w: 12.2%;
   top: 3%;
@@ -89,40 +85,36 @@
   text-align: center;
   font-size: clamp(48px, calc(5.84 * var(--unit)), 120px);
 }
-.wordmark {
-  font-weight: 650;
-  font-size: 0.46em;
-  color: #909090;
-  line-height: 1;
-  letter-spacing: -0.075em;
-  position: relative;
+
+.tile1 {
+  --w: min(11vw, 200px);
+  top: 2.5%;
+  left: 50%;
+  margin-left: calc(var(--w) / -2);
 }
-.wordmark sup {
-  position: absolute;
-  top: 12%;
-  font-size: 0.44em;
-  right: -0.66em;
+.pitch {
+  margin-top: 4%;
+  font-family: "Geist Variable", sans-serif;
 }
 .pitch h2 {
-  font-size: 1em;
-  font-weight: 550;
-  line-height: 0.95;
-  letter-spacing: -0.059em;
-  margin: 0.28em 0 0;
+  font-size: 0.96em;
+  line-height: 0.96;
+  font-weight: 570;
+  letter-spacing: -0.062em;
+  margin: 0;
 }
 .sunset {
-  background: linear-gradient(
-    114deg,
-    #bb49cc,
-    #ee2760 37%,
-    #f57623 57%,
-    #efae21 82%
-  );
+  display: inline-block;
+  font:
+    italic 480 1.05em/1.12 "Fraunces Variable",
+    serif;
+  padding: 0 0.12em 0.06em;
+  letter-spacing: -0.065em;
   background-clip: text;
   color: transparent;
 }
 .pitch p {
-  margin: 1.65em 0;
+  margin: 1.1em 0 1.35em;
   color: #939393;
   font-size: max(16px, 0.25em);
   font-weight: 480;
@@ -139,8 +131,7 @@
   text-decoration: underline wavy #373737 1px;
   text-underline-offset: 0.23em;
 }
-.pitch p button:hover,
-.explore:hover {
+.pitch p button:hover {
   color: white;
 }
 .create {
@@ -158,24 +149,12 @@
   color: black;
   transform: scale(1.035);
 }
-.explore {
-  color: #949494;
-  font-size: max(15px, 0.205em);
-  letter-spacing: -0.025em;
-  margin-top: 1.22em;
-}
-.explore svg {
-  width: 0.94em;
-  height: 0.94em;
-}
+
 @media (max-width: 930px) {
   .opening {
     --unit: 1.18vw;
   }
-  .tile1 {
-    --w: 24%;
-    bottom: 85%;
-  }
+
   .tile0,
   .tile2 {
     --w: 17%;
@@ -220,11 +199,7 @@
     max-width: min(80vw, 21em);
     margin: 1.6em 0;
   }
-  .tile1 {
-    --w: 28%;
-    left: 36%;
-    bottom: 83%;
-  }
+
   .tile0,
   .tile2 {
     --w: 21%;
@@ -302,15 +277,12 @@
   background: #78ffa5;
   color: #02190a;
 }
-.opening .wordmark,
-.opening .explore,
 .opening .pitch p {
   color: #a5bcae;
 }
 .pitch p button {
   text-decoration-color: #305b40;
 }
-.opening .explore:hover,
 .pitch p button:hover {
   color: white;
 }
@@ -344,5 +316,16 @@
     width: 1960px;
     left: 50%;
     transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 930px) {
+  .tile1 {
+    --w: min(18vw, 132px);
+  }
+}
+@media (max-width: 700px) {
+  .tile1 {
+    --w: min(29vw, 145px);
   }
 }
